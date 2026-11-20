@@ -179,27 +179,27 @@ dialog p{color:#cfdcdc;margin:0 0 14px}
 .bubble{position:fixed;left:0;top:0;z-index:7;transform:translate(-100%,-50%) translateX(8px);white-space:nowrap;font:600 13px/1 var(--sans);color:var(--ink);background:rgba(4,14,21,.92);border:1px solid rgba(44,245,200,.35);border-radius:12px 12px 2px 12px;padding:10px 13px;box-shadow:0 0 30px -10px rgba(44,245,200,.6);opacity:0;pointer-events:none;transition:opacity .4s,transform .4s}
 .bubble.show{opacity:1;transform:translate(-100%,-50%)}
 /* chat */
-#chat{position:fixed;right:190px;bottom:24px;z-index:9;width:360px;max-height:min(560px,calc(100vh - 110px));display:flex;flex-direction:column;background:rgba(4,13,20,.95);border:1px solid var(--line);border-radius:18px;box-shadow:0 30px 80px -20px rgba(0,0,0,.85),0 0 60px -24px rgba(44,245,200,.45);transform-origin:bottom right;transform:translateY(14px) scale(.97);opacity:0;visibility:hidden;transition:opacity .3s,transform .3s,visibility .3s}
+#chat{position:fixed;right:190px;bottom:24px;z-index:9;width:360px;max-height:min(560px,calc(100vh - 110px));display:flex;flex-direction:column;background:#040d14;border:1px solid var(--line);border-radius:18px;box-shadow:0 30px 80px -20px rgba(0,0,0,.85),0 0 60px -24px rgba(44,245,200,.45);transform-origin:bottom right;transform:translateY(14px) scale(.97);opacity:0;visibility:hidden;transition:opacity .3s,transform .3s,visibility .3s}
 #chat.open{opacity:1;visibility:visible;transform:none}
 .ch-h{display:flex;align-items:center;gap:10px;padding:13px 14px;border-bottom:1px solid rgba(255,255,255,.06)}
 .ch-av{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(44,245,200,.08);border:1px solid rgba(44,245,200,.25)}.ch-av svg{width:24px;height:24px}
 .ch-h b{font-size:15px}.ch-h small{display:block;color:var(--muted);font-size:12px}
 .ch-h .x{margin-left:auto;width:32px;height:32px;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:transparent;color:var(--muted);font-size:20px;line-height:1;cursor:pointer}
 .ch-h .x:hover{color:var(--ink)}
-.ch-log{flex:1;min-height:180px;overflow-y:auto;padding:14px 14px 6px;display:flex;flex-direction:column;gap:8px}
-.msg{max-width:88%;padding:10px 12px;border-radius:14px;font-size:14px;line-height:1.45}
+.ch-log{flex:1 1 auto;min-height:120px;overflow-y:auto;overscroll-behavior:contain;padding:14px 14px 16px;display:flex;flex-direction:column;gap:8px}
+.msg{max-width:88%;padding:10px 12px;border-radius:14px;font-size:14px;line-height:1.45;overflow-wrap:anywhere;flex:none}
 .msg.bot{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);border-top-left-radius:4px}
 .msg.me{align-self:flex-end;background:linear-gradient(90deg,rgba(44,245,200,.16),rgba(106,123,255,.18));border:1px solid rgba(44,245,200,.25);border-top-right-radius:4px}
-.msg ul{margin:6px 0 0;padding-left:18px}.msg a{color:var(--soft)}
+.msg ul{margin:6px 0 0;padding-left:18px}.msg li{margin:2px 0}.msg a{color:var(--soft)}.msg .pnote{margin:8px 0 0;font-size:12.5px;line-height:1.4;color:var(--muted)}
 .msg .wab{display:flex;justify-content:center;margin-top:10px;padding:9px 12px;border-radius:9px;background:linear-gradient(90deg,var(--mint),#8fa6ff 60%,#ff8cc4);color:#03121a;font-weight:600;text-decoration:none}
 .typing{display:flex;gap:4px;padding:13px 14px}.typing i{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:td 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
 @keyframes td{0%,100%{opacity:.25;transform:none}50%{opacity:1;transform:translateY(-3px)}}
-.ch-q{display:flex;flex-wrap:wrap;gap:6px;padding:4px 14px 10px}
+.ch-q{display:flex;flex-wrap:wrap;gap:6px;padding:8px 14px 10px;flex:none;max-height:min(260px,38vh);overflow-y:auto;overscroll-behavior:contain;border-top:1px solid rgba(255,255,255,.05)}.ch-q:empty{display:none}
 .ch-q button{font:600 12.5px/1 var(--sans);padding:8px 11px;border-radius:999px;border:1px solid rgba(44,245,200,.3);background:rgba(44,245,200,.06);color:var(--ink);cursor:pointer}
 .ch-q button:hover{background:rgba(44,245,200,.14)}
-form.ch-f{display:flex;gap:8px;margin:0;padding:10px 12px 12px;border-top:1px solid rgba(255,255,255,.06)}
-.ch-f input{flex:1;padding:10px 12px;font-size:14px}
-.ch-f button{width:42px;border-radius:10px;border:0;background:linear-gradient(135deg,var(--mint),#8fa6ff);color:#03121a;display:grid;place-items:center;cursor:pointer}.ch-f button svg{width:18px;height:18px}
+form.ch-f{display:flex;gap:8px;margin:0;padding:10px 12px 12px;border-top:1px solid rgba(255,255,255,.06);flex:none}
+.ch-f input{flex:1;min-width:0;padding:10px 12px;font-size:16px}
+.ch-f button{width:44px;min-height:44px;flex:none;border-radius:10px;border:0;background:linear-gradient(135deg,var(--mint),#8fa6ff);color:#03121a;display:grid;place-items:center;cursor:pointer}.ch-f button svg{width:18px;height:18px}
 /* pie de página */
 .site-foot{position:relative;z-index:1;border-top:1px solid var(--line);background:linear-gradient(to bottom,rgba(3,9,15,.55),rgba(3,9,15,.96));padding:44px 16px 92px}
 .site-foot .in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}
@@ -211,10 +211,16 @@ form.ch-f{display:flex;gap:8px;margin:0;padding:10px 12px 12px;border-top:1px so
 .soc a{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);display:grid;place-items:center;color:var(--muted);transition:color .2s,border-color .2s,box-shadow .2s}
 .soc a svg{width:20px;height:20px}.soc a:hover{color:var(--mint);border-color:rgba(44,245,200,.5);box-shadow:0 0 18px -6px rgba(44,245,200,.6)}
 .legal{max-width:1180px;margin:30px auto 0;padding-top:16px;border-top:1px solid rgba(255,255,255,.06);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12.5px;color:#5f7f84}
+@media (max-width:760px),(pointer:coarse){
+  .ch-q button{min-height:44px;padding:0 16px;font-size:14px}
+  .ch-h .x{width:44px;height:44px}
+  .msg .wab{min-height:44px;align-items:center;margin-top:12px}
+  .msg{max-width:92%}
+}
 @media (max-width:760px){
   .snd .lbl{display:none}.snd{padding:8px 9px}
   .logo small{font-size:8.5px}
-  #chat{left:8px;right:8px;bottom:8px;width:auto;max-height:80vh}
+  #chat{left:8px;right:8px;bottom:8px;width:auto;height:calc(100vh - 24px);height:calc(100dvh - 24px);max-height:none;border-radius:16px}
   .wa{right:14px;bottom:14px}
   .site-foot .in{grid-template-columns:1fr 1fr}.site-foot .in>div:first-child{grid-column:1/-1}
   .bubble{font-size:12px}
@@ -271,7 +277,7 @@ html[data-theme=light] .quiz{background:rgba(255,255,255,.88)}html[data-theme=li
 html[data-theme=light] .opt{border-color:rgba(14,21,38,.12);background:rgba(255,255,255,.6)}html[data-theme=light] .opt:hover{background:rgba(10,159,132,.08)}
 html[data-theme=light] .wa{background:rgba(255,255,255,.78);border-color:rgba(14,21,38,.15);color:#4b6470}html[data-theme=light] .wa .tip{background:#fff}
 html[data-theme=light] .bubble{background:rgba(255,255,255,.96)}
-html[data-theme=light] #chat{background:rgba(251,250,247,.97);box-shadow:0 30px 80px -20px rgba(30,40,80,.4)}
+html[data-theme=light] #chat{background:#fbfaf7;box-shadow:0 30px 80px -20px rgba(30,40,80,.4)}
 html[data-theme=light] .ch-h,html[data-theme=light] form.ch-f{border-color:rgba(14,21,38,.08)}html[data-theme=light] .ch-h .x{border-color:rgba(14,21,38,.12)}
 html[data-theme=light] .msg.bot{background:rgba(14,21,38,.04);border-color:rgba(14,21,38,.07)}
 html[data-theme=light] .site-foot{background:linear-gradient(to bottom,rgba(245,242,236,.6),rgba(245,242,236,.97))}html[data-theme=light] .site-foot ul{color:#26394a}
@@ -1202,7 +1208,7 @@ window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);
   <div class="ch-h"><span class="ch-av" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M20 4c3 3 4.5 8 4.5 14v8l7 6-1 2-7-3h-7l-7 3-1-2 7-6v-8C15.5 12 17 7 20 4z" stroke="#9fb6ff" stroke-width="1.6" stroke-linejoin="round"/><circle cx="20" cy="15" r="2.4" fill="#2cf5c8"/></svg></span><div><b>Nave Aurora</b><small>Asistente de Aurora Hub Perú</small></div><button class="x" id="chX" type="button" aria-label="Cerrar el asistente">×</button></div>
   <div class="ch-log" id="chLog" aria-live="polite"></div>
   <div class="ch-q" id="chQ"></div>
-  <form class="ch-f" id="chF"><input id="chI" placeholder="Escribe tu pregunta…" autocomplete="off" aria-label="Tu mensaje"><button type="submit" aria-label="Enviar mensaje"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12l16-8-6 16-2.5-6.5L4 12z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></button></form>
+  <form class="ch-f" id="chF"><input id="chI" placeholder="Escribe tu pregunta…" autocomplete="off" enterkeyhint="send" aria-label="Tu mensaje"><button type="submit" aria-label="Enviar mensaje"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12l16-8-6 16-2.5-6.5L4 12z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></button></form>
 </section>
 
 <div class="cur" id="cur" aria-hidden="true"><i class="dot"></i><i class="ring"></i><span class="lbl"></span></div>
@@ -1357,48 +1363,110 @@ const SHIP = {x: 0, y: 0, on: false, hover: false, open: false, arrive(){}};
 const $shipBtn = document.getElementById('shipBtn'), $chat = document.getElementById('chat'), $log = document.getElementById('chLog'), $qr = document.getElementById('chQ'), $bub = document.getElementById('bubble');
 $shipBtn.addEventListener('pointerenter', () => { SHIP.hover = true; SND.blip(); }); $shipBtn.addEventListener('pointerleave', () => { SHIP.hover = false; });
 let bubT = 0; SHIP.arrive = () => { if (SHIP.open) return; $bub.style.left = (SHIP.x - 58) + 'px'; $bub.style.top = (SHIP.y - 6) + 'px'; $bub.classList.add('show'); SND.msg(); clearTimeout(bubT); bubT = setTimeout(() => $bub.classList.remove('show'), 6500); };
-const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
+/* Palabras clave (ya sin tildes ni mayúsculas) → servicio del catálogo. El orden importa: gana la primera que coincide. */
 const KW = [
-  [/chat ?bot|asistente virtual|\bbot\b|responda solo|atencion automatica/, 'IA y chatbots'], [/contenido|imagenes|\bvideos?\b|\breels?\b|\bposts?\b/, 'Contenido con IA'],
-  [/publicidad|anuncio|\bads\b|meta ads|facebook ads|tiktok ads|google ads|campana/, 'Publicidad en Meta, TikTok y Google'], [/pagina web|\bweb\b|tienda|e-?commerce|landing/, 'Webs y tiendas online'],
-  [/\bapps?\b|aplicacion|android|\bios\b|movil/, 'Apps móviles'], [/n8n|kommo|\bcrm\b|embudo|salesbot/, 'n8n y Kommo'], [/automatiz|robot|repetitiv/, 'Automatizaciones'],
-  [/integra|\bapi\b|conectar|sincroniz|facturacion/, 'Integración de programas'], [/pago|culqi|niubiz|izipay|mercado ?pago|yape|cobr/, 'Pasarelas de pago'],
-  [/base de datos|excel|ordenar (mi )?informacion/, 'Bases de datos'], [/dashboard|reporte|indicador|inteligencia de negocio/, 'Dashboards e inteligencia de negocio'],
-  [/segur|virus|hacke|ransom|firewall/, 'Ciberseguridad'], [/nube|cloud|aws|azure/, 'Migración a la nube'], [/licencia|windows|office|antivirus/, 'Licencias de software'],
-  [/\bred(es)?\b|wifi|internet|correo corporativo|servidor/, 'Redes y servicios TI'], [/remoto|instalar/, 'Soporte técnico remoto'],
-  [/repar|lent[ao]|formate|\bssd\b|\bram\b|computadora|laptop|\bpc\b/, 'Servicio técnico de computadoras'], [/mantenimiento|plan mensual/, 'Mantenimiento mensual'],
-  [/comprar|que equipo|impresora|asesoria/, 'Asesoría en equipos de cómputo'], [/hotel|restaurant|turismo|reserva|booking|airbnb|delivery/, 'Restaurantes, hoteles y turismo'], [/moodle|academia|aula virtual/, 'Academias virtuales (Moodle)']
+  [/chat ?bots?|\bbots?\b|asistente virtual|responda solo|responder (solo|automatic)|atencion automatica/, 'IA y chatbots'],
+  [/publicidad|anuncio|\bads\b|meta ads|facebook ads|tiktok|google ads|campana|marketing|publicitar|promocion|mas clientes|conseguir clientes|vender mas/, 'Publicidad en Meta, TikTok y Google'],
+  [/\bseo\b|google maps|\bmaps\b|ficha de google|perfil de negocio|posicionar|posicionamiento|aparecer en google|resenas/, 'SEO y Google Maps'],
+  [/contenido|imagenes|\bvideos?\b|\breels?\b|\bposts?\b|redes sociales|mis redes|manejo de redes|community|instagram|facebook/, 'Contenido con IA'],
+  [/culqi|niubiz|izipay|mercado ?pago|pasarela|links? de pago|cobrar (con|online|a mis|a mi)|cobros? recurrentes|pagos? (online|en linea|en mi|en la|en una)/, 'Pasarelas de pago'],
+  [/pagina|\bwebs?\b|sitio|tienda|e ?commerce|landing|vender\b.*\b(internet|linea|online)\b/, 'Webs y tiendas online'],
+  [/\bapps?\b|aplicacion|android|\bios\b|movil/, 'Apps móviles'],
+  [/n8n|kommo|\bcrm\b|embudo|salesbot|\bleads?\b/, 'n8n y Kommo'],
+  [/automat|robot|repetitiv|\bflujos?\b|zapier/, 'Automatizaciones'],
+  [/integra|\bapi\b|conectar|sincroniz|facturacion|facturar|sunat/, 'Integración de programas'],
+  [/email|e ?mail marketing|newsletter|mailing|correos masivos/, 'Email marketing'],
+  [/\blogos?\b|branding|identidad de marca|brochure|diseno grafico/, 'Branding y diseño'],
+  [/talleres|taller (de|para|grupal|privado)/, 'Talleres y capacitación'],
+  [/base de datos|excel|ordenar (mi )?informacion/, 'Bases de datos'],
+  [/dashboard|reporte|indicador|inteligencia de negocio/, 'Dashboards e inteligencia de negocio'],
+  [/segur|hacke|ransom|firewall|ciberseg|phishing/, 'Ciberseguridad'],
+  [/nube|cloud|\baws\b|azure/, 'Migración a la nube'],
+  [/\bred(es)?\b|wi ?fi|internet|correo corporativo|servidor|camaras|cctv/, 'Redes y servicios TI'],
+  [/plan mensual|mantenimiento mensual|soporte mensual|mantenimiento (para|de) (mi |la |nuestra |mis )?(empresa|oficina|negocio|equipos)/, 'Mantenimiento mensual'],
+  [/formate|mantenimiento|\brepar|\bssd\b|\bram\b|disco duro/, 'Servicio técnico de computadoras'],
+  [/comprar (una? )?(laptop|pc|compu|computadora|equipo|impresora)|que (equipo|laptop|pc|compu)|asesoria (de|en) (compra|equipos)|impresora/, 'Asesoría en equipos de cómputo'],
+  [/soporte|asistencia|tecnico|arregl|\bvirus\b|\blent[ao]\b|se cuelga|se traba|se congela|no prende|no enciende|pantalla azul|remoto|instalar|ayuda con (mi|la|el|una?) (pc|compu|laptop|computadora|equipo)|diagnostico de (mi |la )?(pc|compu|laptop|equipo)/, 'Soporte técnico remoto'],
+  [/laptop|notebook|\bpcs?\b|computadora|\bcompu\b/, 'Servicio técnico de computadoras'],
+  [/licencia|windows|office|antivirus|software original/, 'Licencias de software'],
+  [/hotel|restaurant|turismo|reserva|booking|airbnb|delivery|hostal/, 'Restaurantes, hoteles y turismo'], [/moodle|academia|aula virtual/, 'Academias virtuales (Moodle)'],
+  [/\bia\b|inteligencia artificial/, 'IA y chatbots']
 ];
 const waLink = (t, label = 'Escribir por WhatsApp') => `<a class="wab" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}" target="_blank" rel="noopener">${label}</a>`;
 const esc = s => s.replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
-function add(html, who = 'bot'){ const d = document.createElement('div'); d.className = 'msg ' + who; d.innerHTML = html; $log.appendChild(d); $log.scrollTop = $log.scrollHeight; }
-function quick(list){ $qr.innerHTML = ''; list.forEach(([l, fn]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = l; b.addEventListener('click', () => { add(esc(l), 'me'); reply(fn); }); $qr.appendChild(b); }); }
-function reply(fn){ quick([]); const ty = document.createElement('div'); ty.className = 'msg bot typing'; ty.innerHTML = '<i></i><i></i><i></i>'; $log.appendChild(ty); $log.scrollTop = $log.scrollHeight;
-  setTimeout(() => { ty.remove(); fn(); SND.msg(); }, 520 + Math.random() * 380); }
+/* Mantiene el último mensaje a la vista: baja al final al agregar mensajes, al cambiar los botones y al cambiar el tamaño del panel. */
+let stick = true;
+const scrollEnd = () => { stick = true; $log.scrollTop = $log.scrollHeight; requestAnimationFrame(() => { $log.scrollTop = $log.scrollHeight; }); };
+$log.addEventListener('scroll', () => { stick = $log.scrollHeight - $log.scrollTop - $log.clientHeight < 48; }, {passive: true});
+if (window.ResizeObserver) new ResizeObserver(() => { if (stick) $log.scrollTop = $log.scrollHeight; }).observe($log);
+addEventListener('resize', () => { if (SHIP.open) scrollEnd(); });
+function add(html, who = 'bot'){ const d = document.createElement('div'); d.className = 'msg ' + who; d.innerHTML = html; $log.appendChild(d); scrollEnd(); }
+function quick(list){ $qr.innerHTML = ''; list.forEach(([l, fn]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = l; b.addEventListener('click', () => { add(esc(l), 'me'); reply(fn); }); $qr.appendChild(b); }); scrollEnd(); }
+function reply(fn){ quick([]); const ty = document.createElement('div'); ty.className = 'msg bot typing'; ty.innerHTML = '<i></i><i></i><i></i>'; $log.appendChild(ty); scrollEnd();
+  setTimeout(() => { ty.remove(); try { fn(); } catch (err) { fallback(''); } try { SND.msg(); } catch (err) {} }, 520 + Math.random() * 380); }
 const MENU = [['Ver servicios', () => groups()], ['¿Cuánto cuesta?', () => price()], ['Cursos', () => courses()], ['Hablar con una persona', () => human()]];
+const DIAG = '<a href="#diagnostico" class="go">diagnóstico de 1 minuto</a>';
 function welcome(){ add('¡Hola! Soy la nave de <b>Aurora Hub Perú</b> y te acompaño en el recorrido. ¿Qué quieres resolver hoy?'); quick(MENU); }
-function groups(){ add('Tenemos 25 servicios en cinco grupos. ¿Cuál te interesa?'); quick(Object.keys(GROUPS).map(g => [g, () => group(g)])); }
+function groups(){ add(`Tenemos ${SERV.length} servicios en ${Object.keys(GROUPS).length} grupos. ¿Cuál te interesa?`); quick(Object.keys(GROUPS).map(g => [g, () => group(g)])); }
 function group(g){ add(`En <b>${g}</b> tenemos:`); quick(SERV.filter(s => s[0] === g).map(s => [s[1], () => service(s[1])]).concat([['Volver', () => groups()]])); }
-function service(n){ const s = SERV.find(x => x[1] === n); add(`<b>${s[1]}</b><br>${s[2]}<ul>${s[3].map(b => `<li>${b}</li>`).join('')}</ul>${waLink(`Hola Aurora Hub Perú, quiero cotizar: ${s[1]}.`, 'Cotizar por WhatsApp')}`); quick([['Ver otro servicio', () => groups()], ['¿Cuánto cuesta?', () => price()]]); }
-function price(){ add('Cada proyecto se cotiza según lo que necesitas, así no pagas por lo que no usas. Si haces el <a href="#diagnostico" class="go">diagnóstico de 1 minuto</a> o nos escribes, te enviamos una propuesta clara con plazos y costo.' + waLink('Hola Aurora Hub Perú, quiero una cotización.', 'Pedir cotización')); quick(MENU.filter(m => m[0] !== '¿Cuánto cuesta?')); }
+function service(n){ const s = SERV.find(x => x[1] === n); add(`<b>${s[1]}</b><br>${s[2]}<ul>${s[3].map(b => `<li>${b}</li>`).join('')}</ul>${waLink(`Hola Aurora Hub Perú, quiero cotizar: ${s[1]}.`, 'Cotizar por WhatsApp')}`); quick([['Ver otro servicio', () => groups()], ['¿Cuánto cuesta?', () => priceFor(n)]]); }
+/* ---------- precios (modelo mixto): «desde» donde hay precio publicado, rango donde depende del alcance, cotización en lo demás ---------- */
+const NOTE = 'Precios sin IGV; los mensajes de WhatsApp que cobra Meta van aparte.';
+const PRICES = {
+  web: {btn: 'Web y tienda online', wa: 'una web o tienda online', html: '<b>Webs y tiendas online</b> (pago único):<ul><li>Landing simple: S/ 299</li><li>Landing a medida: desde S/ 950</li><li>Web corporativa (hasta 5 páginas): desde S/ 1,900</li><li>Tienda online (hasta 50 productos): desde S/ 2,600</li></ul>Sube si necesitas más páginas o productos, o un diseño a medida. Mantenimiento opcional: S/ 99 al mes.'},
+  bot: {btn: 'Chatbot de WhatsApp', wa: 'un chatbot de WhatsApp con IA', html: '<b>Chatbot de WhatsApp con IA</b>:<ul><li>Plan mensual: S/ 249 al mes, sin pago inicial (mínimo 3 meses)</li><li>Pago único: desde S/ 1,800</li><li>Con pedidos, citas y CRM: desde S/ 4,500</li></ul>Sube si el asistente debe tomar pedidos, agendar citas o conectarse a tu CRM.'},
+  soporte: {btn: 'Soporte y formateo', wa: 'soporte técnico, formateo o mantenimiento', html: '<b>Soporte técnico, formateo y mantenimiento</b>, desde S/ 49:<ul><li>Diagnóstico remoto de tu PC: S/ 49</li><li>Diagnóstico + optimización remota (hasta 1 h): S/ 129</li><li>Formateo e instalación de Windows: S/ 90 por equipo</li><li>Mantenimiento preventivo: S/ 80 por equipo</li><li>Asesoría de compra de equipos: S/ 70</li><li>Plan mensual para empresas: desde S/ 190 al mes (hasta 3 equipos)</li></ul>Visita a domicilio en Lima: S/ 120 la primera hora. Piezas y licencias van aparte.'},
+  auto: {btn: 'Automatización y CRM', wa: 'una automatización con n8n y Kommo', html: '<b>Automatización con n8n y Kommo</b>: de S/ 550 a S/ 3,200 o más, según el tamaño.<ul><li>1 flujo simple: desde S/ 550</li><li>Cada salesbot de Kommo: desde S/ 450</li><li>Implementación de Kommo: desde S/ 1,600</li><li>Conectar 2 sistemas (API o webhook): desde S/ 1,200</li><li>Proyecto de 3 a 5 flujos: desde S/ 3,200</li></ul>Depende de cuántos programas conectamos y cuántos casos distintos maneja cada flujo. Las licencias de Kommo, la API de WhatsApp y el consumo de IA van aparte.'},
+  ads: {btn: 'Anuncios y SEO', wa: 'gestión de anuncios o SEO', html: '<b>Anuncios y SEO</b>:<ul><li>Gestión de Meta Ads: desde S/ 750 al mes (hasta 2 campañas activas)</li><li>Configuración inicial de cuentas: desde S/ 350, una sola vez</li><li>SEO local y Google Maps: desde S/ 350</li><li>Gestión de tu ficha de Google: desde S/ 390 al mes</li></ul>La inversión en anuncios se paga aparte, directo a Meta.'},
+  big: {btn: 'Proyectos grandes', wa: 'un proyecto grande (app, academia virtual u hotel digital)', html: '<b>Proyectos grandes</b>: de S/ 1,800 a S/ 28,000 o más, según el alcance.<ul><li>Academia virtual con Moodle: desde S/ 1,800</li><li>Hotel digital (web con reservas): desde S/ 2,800</li><li>App móvil informativa o de catálogo: desde S/ 7,500</li><li>App con reservas o pagos: desde S/ 28,000</li></ul>Depende de las funciones, los usuarios, los pagos y los sistemas que haya que conectar. Las cuentas de Apple y Google Play y las licencias de los sistemas van aparte.'}
+};
+/* servicio del catálogo → respuesta de precio; lo que no está aquí se cotiza según el caso */
+const PT = {'IA y chatbots': 'bot', 'Webs y tiendas online': 'web', 'Publicidad en Meta, TikTok y Google': 'ads', 'SEO y Google Maps': 'ads', 'n8n y Kommo': 'auto', 'Automatizaciones': 'auto', 'Integración de programas': 'auto', 'Soporte técnico remoto': 'soporte', 'Servicio técnico de computadoras': 'soporte', 'Mantenimiento mensual': 'soporte', 'Asesoría en equipos de cómputo': 'soporte', 'Apps móviles': 'big', 'Academias virtuales (Moodle)': 'big'};
+function price(){ add('Estos son los precios <b>desde</b>, en soles: <b>web desde S/ 299</b>, <b>chatbot de WhatsApp con IA desde S/ 249 al mes</b> y <b>soporte técnico desde S/ 49</b>. En automatización y proyectos grandes damos un rango, y lo demás lo cotizamos según tu caso. ¿De qué quieres saber el precio?' + `<p class="pnote">${NOTE}</p>`); quick(Object.keys(PRICES).map(k => [PRICES[k].btn, () => priceTopic(k)]).concat([['Otro servicio', () => quote('')]])); }
+function priceTopic(k){ const p = PRICES[k]; add(p.html + `<p class="pnote">${NOTE}</p>` + waLink(`Hola Aurora Hub Perú, quiero cotizar ${p.wa}.`, 'Pedir cotización')); quick([['Otro precio', () => price()], ['Ver servicios', () => groups()], ['Hablar con una persona', () => human()]]); }
+function priceFor(name){ const k = PT[name]; return k ? priceTopic(k) : quote(name); }
+function quote(name){ add((name ? `<b>${name}</b>: ` : '') + `Lo cotizamos según tu caso, porque cada negocio necesita algo distinto. Haz el ${DIAG} o escríbenos por WhatsApp y te enviamos una propuesta clara.` + waLink(`Hola Aurora Hub Perú, quiero una cotización${name ? ': ' + name : ''}.`, 'Pedir cotización')); quick([['Ver servicios', () => groups()], ['Otro precio', () => price()]]); }
+/* plazos: solo los que ya publican las páginas de servicio */
+const TIEMPOS = {
+  web: 'Como referencia, una landing toma de 1 a 2 semanas, una web corporativa de 2 a 4 y una tienda online de 3 a 6. Depende de que tengamos tus textos y fotos a tiempo.',
+  bot: 'Un chatbot básico queda listo en 1 a 2 semanas; con pedidos, citas o CRM, en 3 a 6 semanas.',
+  auto: 'Una automatización simple toma 1 semana, una implementación de Kommo de 2 a 3 semanas y un proyecto de 3 a 5 flujos de 4 a 8 semanas.',
+  ads: 'En Meta Ads, las primeras semanas sirven para probar anuncios y públicos; luego ajustamos cada semana y te mostramos resultados cada mes. En Google Maps, la ficha suele empezar a moverse en 2 a 6 semanas; el SEO de la web, entre 3 y 6 meses.',
+  soporte: 'El diagnóstico remoto lo corres tú con una clave que te enviamos y recibes un informe con qué hacer primero. La sesión de optimización remota dura hasta 1 hora.',
+  def: 'Depende del servicio: una landing o un chatbot básico, 1 a 2 semanas; una automatización simple, 1 semana; una web corporativa, 2 a 4 semanas; una tienda online, 3 a 6. Te confirmamos el plazo exacto en el diagnóstico.'
+};
+function timing(name){ const k = PT[name]; add(TIEMPOS[k] || TIEMPOS.def); quick([['¿Cuánto cuesta?', () => price()], ['Ver servicios', () => groups()], ['Hablar con una persona', () => human()]]); }
 function courses(){ add('Los cursos llegan <b>pronto</b>: IA para negocios, n8n desde cero, Kommo y publicidad en Meta y TikTok. ¿Te avisamos cuando abran?' + waLink('Hola Aurora Hub Perú, quiero que me avisen cuando abran los cursos.', 'Avísenme')); quick(MENU.filter(m => m[0] !== 'Cursos')); }
 function human(){ add('¡Claro! Te atiende una persona del equipo por WhatsApp.' + waLink('Hola Aurora Hub Perú, quiero hablar con alguien del equipo.')); quick(MENU.filter(m => m[0] !== 'Hablar con una persona')); }
+function payHow(){ add('El diagnóstico de PC de S/ 49 se paga por Yape o Plin antes de empezar. Para los demás servicios, la forma de pago se acuerda en la propuesta, por WhatsApp. Y si lo que quieres es cobrarle a tus clientes con tarjeta, Yape o transferencia, eso lo integramos con Culqi, Niubiz, Izipay o Mercado Pago.' + waLink('Hola Aurora Hub Perú, tengo una consulta sobre formas de pago.', 'Consultar por WhatsApp')); quick([['Pasarelas de pago', () => service('Pasarelas de pago')], ['¿Cuánto cuesta?', () => price()], ['Hablar con una persona', () => human()]]); }
+function fallback(raw){ add('No estoy seguro de haber entendido tu pregunta, y prefiero no inventarte una respuesta. Puedes elegir una opción de abajo, hacer el ' + DIAG + ' o contarle tu caso al equipo por WhatsApp. Si quieres, prueba con palabras como <i>web</i>, <i>chatbot</i>, <i>precio</i>, <i>soporte</i> o <i>pagos</i>.' + waLink('Hola Aurora Hub Perú, tengo una consulta' + (raw ? ': ' + String(raw).slice(0, 200) : '.'), 'Preguntar por WhatsApp')); quick(MENU); }
 function answer(raw){ const q = norm(raw);
-  if (/^(hola|buenas|buen dia|hey|que tal|saludos)/.test(q) && q.length < 18) { add('¡Hola! ¿En qué te ayudo? Puedes preguntarme por un servicio, precios o cursos.'); quick(MENU); return; }
-  if (/gracias|genial|perfecto|ok\b|listo/.test(q) && q.length < 24) { add('¡Con gusto! Aquí sigo, acompañándote en el recorrido.'); quick(MENU); return; }
-  if (/curso|clase|aprender|capacita/.test(q)) return courses();
-  if (/precio|costo|cuanto|tarifa|cotiza|presupuesto/.test(q)) return price();
-  const hit = KW.find(k => k[0].test(q)); if (hit) return service(hit[1]);
-  if (/donde|ubica|lima|provincia|peru|oficina/.test(q)) { add('Estamos en Lima y trabajamos con negocios de todo el Perú, de forma remota o presencial en Lima.' + waLink('Hola Aurora Hub Perú, quiero coordinar una reunión.', 'Coordinar reunión')); quick(MENU); return; }
-  if (/humano|persona|asesor|whatsapp|llamar|hablar|contacto|numero/.test(q)) return human();
-  if (/no se|no estoy segur|recomienda|empezar|que necesito|ayuda/.test(q)) { add('Te recomiendo el <a href="#diagnostico" class="go">diagnóstico de 1 minuto</a>: con 4 preguntas te digo por dónde empezar.'); quick(MENU); return; }
-  add('Mmm, no estoy seguro de haber entendido. Prueba con palabras como <i>web</i>, <i>chatbot</i>, <i>Kommo</i>, <i>pagos</i> o <i>hotel</i>, o habla directo con el equipo.' + waLink(`Hola Aurora Hub Perú, tengo una consulta: ${raw}`, 'Preguntar por WhatsApp')); quick(MENU); }
-document.getElementById('chF').addEventListener('submit', e => { e.preventDefault(); const i = document.getElementById('chI'), v = i.value.trim(); if (!v) return; i.value = ''; add(esc(v), 'me'); reply(() => answer(v)); });
+  const w = q.replace(/^(hola|holi|ola|buenas( tardes| noches| dias)?|buen dia|buenos dias|hey|saludos|que tal)\b\s*/, '').replace(/^(como estas|como estan|como te va|todo bien)\b\s*/, '').trim();
+  if (!q) return fallback(raw);
+  if (!w) { add('¡Hola! ¿En qué te ayudo? Puedes preguntarme por un servicio, precios o cursos.'); quick(MENU); return; }
+  if (/^(chau|adios|bye|hasta luego|nos vemos)\b/.test(w)) { add('¡Hasta pronto! Cuando quieras volver, aquí estaré.'); quick(MENU); return; }
+  if (/\b(gracias|ok|okey|okay|vale|listo|genial|perfecto|excelente|dale|entendido|chau|adios|bye|hasta luego)\b/.test(w) && !w.replace(/\b(muchas|mil|gracias|ok|okey|okay|vale|listo|genial|perfecto|excelente|dale|entendido|chau|adios|bye|hasta|luego|por|todo|la|el|tu|su|ayuda|informacion|info)\b/g, '').trim()) { add('¡Con gusto! Aquí sigo, acompañándote en el recorrido. Si necesitas algo más, solo escríbeme.'); quick(MENU); return; }
+  if (/quien eres|que eres|con quien hablo|(eres|sos|es) (un |una )?(bot|robot|humano|persona|ia|inteligencia artificial|real)|hablo con (un |una )?(bot|robot|persona real)/.test(w)) { add('Soy la nave Aurora, un asistente automático de Aurora Hub Perú (no soy una persona). Puedo orientarte sobre servicios y precios, y si prefieres, te paso con alguien del equipo.'); quick(MENU); return; }
+  const hit = KW.find(k => k[0].test(w)), svc = hit ? hit[1] : '';
+  if (/curso|clase|aprender|capacita|tutorial|ensen/.test(w)) return courses();
+  if (/precio|costo|cuesta|cuestan|costar|tarifa|cotiz|presupuesto|barato|economic|inversion|\bvalor\b|\bplanes?\b|paquetes?\b|cuanto (es|sale|vale|cobran|cobras|pagar|debo|seria|saldria)|cuanto\b(?! (tiempo|demora|tarda))/.test(w)) return svc ? priceFor(svc) : price();
+  if (/demora|tarda|plazo|cuanto tiempo|en cuanto tiempo|cuando (estara|estaria|queda|quedaria|entregan|empiezan|termin)|entregan|duracion|semanas/.test(w)) return timing(svc);
+  if (/factura|boleta|\bigv\b/.test(w)) { add('Los precios publicados son en soles y sin IGV. Si necesitas factura, se suma el 18%.' + waLink('Hola Aurora Hub Perú, tengo una consulta sobre facturación.', 'Consultar por WhatsApp')); quick(MENU); return; }
+  if (svc) return service(svc);
+  if (/\bpagos?\b|\bpagar\b|\byape\b|\bplin\b|medios? de pago|formas? de pago|metodos? de pago|transferencia|tarjeta|deposito/.test(w)) return payHow();
+  if (/servicios|que (ofrecen|hacen|venden|tienen|ofreces)|catalogo/.test(w)) return groups();
+  if (/donde|ubica|lima|provincia|peru|oficina|direccion/.test(w)) { add('Estamos en Lima y trabajamos con negocios de todo el Perú, de forma remota o presencial en Lima.' + waLink('Hola Aurora Hub Perú, quiero coordinar una reunión.', 'Coordinar reunión')); quick(MENU); return; }
+  if (/humano|persona|asesor|hablar|llamar|llamada|contact|numero|comunicar|escrib|telefono|agente|vendedor|atencion al cliente|ejecutivo|reunion|tu whatsapp|su whatsapp|el whatsapp|dame whatsapp/.test(w)) return human();
+  if (/whatsapp|wasap|\bwsp\b|\bwhats\b/.test(w)) return service('IA y chatbots');
+  if (/no se\b|no estoy segur|recomiend|empezar|por donde|que necesito|ayuda|ayudar|orient|opciones/.test(w)) { add('Te recomiendo el ' + DIAG + ': con 4 preguntas te digo por dónde empezar.'); quick(MENU); return; }
+  fallback(raw); }
+document.getElementById('chF').addEventListener('submit', e => { e.preventDefault(); const i = document.getElementById('chI'), v = i.value.trim(); if (!v) return; i.value = ''; add(esc(v), 'me'); reply(() => { try { answer(v); } catch (err) { fallback(v); } }); });
 $log.addEventListener('click', e => { if (e.target.closest('a.go') && matchMedia('(max-width: 760px)').matches) toggleChat(false); });
 let greeted = false;
 let gaChat = false;
 function toggleChat(v){ SHIP.open = v; if (v && !gaChat) { gaChat = true; try { if (window.gtag) window.gtag('event', 'chat_open'); } catch (e) {} } $chat.classList.toggle('open', v); $chat.setAttribute('aria-hidden', !v); $shipBtn.setAttribute('aria-expanded', v); $bub.classList.remove('show');
-  if (v) { SND.power(); if (!greeted) { greeted = true; reply(welcome); } setTimeout(() => document.getElementById('chI').focus({preventScroll: true}), 350); } }
+  if (v) { SND.power(); if (!greeted) { greeted = true; reply(welcome); } if (!matchMedia('(pointer: coarse)').matches) setTimeout(() => document.getElementById('chI').focus({preventScroll: true}), 350); } }
 $shipBtn.addEventListener('click', () => toggleChat(!SHIP.open));
 document.getElementById('chX').addEventListener('click', () => { toggleChat(false); $shipBtn.focus(); });
 addEventListener('keydown', e => { if (e.key === 'Escape' && SHIP.open) toggleChat(false); });
