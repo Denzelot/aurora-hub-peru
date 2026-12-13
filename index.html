@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script defer src="/assets/medicion.js"></script>
 <meta name="facebook-domain-verification" content="iubv6m4ornb76roz38t1pf3qsfkcwt" />
 <title>Agencia de tecnología y marketing en Lima | Aurora Hub Perú</title>
 <meta name="description" content="Agencia en Lima de IA y chatbots para WhatsApp, publicidad en Meta y TikTok, automatización con n8n y Kommo, webs, apps y soporte técnico. Diagnóstico gratis.">
@@ -234,11 +235,6 @@ html.cc .faq summary{cursor:pointer!important}
 .sec[data-tone="2"] .hl{background-image:linear-gradient(90deg,#ff66b2,#ff8cc4 30%,#ff4fa3 55%,#b892ff 78%,#ff66b2);filter:drop-shadow(0 0 4px rgba(255,255,255,.4)) drop-shadow(0 0 16px rgba(255,79,163,.6)) drop-shadow(0 0 34px rgba(255,79,163,.3))}
 .sec[data-tone="3"] .hl{background-image:linear-gradient(90deg,#b892ff,#ff66b2 30%,#8e9bff 55%,#b892ff 78%,#ff66b2);filter:drop-shadow(0 0 4px rgba(255,255,255,.4)) drop-shadow(0 0 16px rgba(184,146,255,.6)) drop-shadow(0 0 34px rgba(184,146,255,.3))}
 @media (prefers-reduced-motion:reduce){.hl{animation:none}}
-/* aviso de cookies (informativo): línea fina abajo, sin tapar botones */
-.ck{position:fixed;left:0;right:0;bottom:0;z-index:9;display:flex;align-items:center;justify-content:center;gap:12px;padding:5px 12px;border-top:1px solid var(--line);background:rgba(4,14,21,.95);font-size:12px;line-height:1.3;color:var(--ink);opacity:0;transform:translateY(100%);transition:opacity .4s,transform .4s;pointer-events:none}
-.ck.on{opacity:1;transform:none;pointer-events:auto}.ck button{flex:none;font:600 12px/1 var(--sans);padding:7px 11px;border-radius:999px;border:1px solid var(--mint);background:transparent;color:var(--ink);cursor:pointer}
-.ck.on~.wa{bottom:50px}
-@media (max-width:640px){.ck{justify-content:space-between;font-size:11.5px}}
 /* nave asistente: se muestra solo con el interruptor NAVE del script */
 html:not(.con-nave) :is(#shipBtn,.bubble,#chat){display:none}
 /* portada compacta (13/12/2026) */
@@ -324,14 +320,13 @@ nav{background:linear-gradient(to bottom,rgba(3,9,15,.96) 55%,rgba(3,9,15,0))}
 <script>window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };</script>
 <!-- Meta Pixel: dos conjuntos de datos (portafolio aurorahub.pe y portafolio nuevo «Aurora Hub Perú»). fbq('track') envía cada evento a los dos. -->
 <script>
-// se carga diferido (primera interacción o 3.5 s después de cargar) para no frenar la primera vista; los eventos esperan en la cola
-!function(f,b){if(f.fbq)return;var n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];var ok=0,go=function(){if(ok)return;ok=1;var t=b.createElement('script');t.async=!0;t.src='https://connect.facebook.net/en_US/fbevents.js';b.head.appendChild(t)};['pointerdown','keydown','scroll','touchstart'].forEach(function(e){addEventListener(e,go,{once:true,passive:true})});addEventListener('load',function(){setTimeout(go,3500)})}(window,document);
+// aquí solo queda la cola: el píxel se descarga desde /assets/medicion.js si la persona acepta
+!function(f){if(f.fbq)return;var n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[]}(window);
 fbq('init', '1747129786526417'); fbq('init', '962600523591458'); fbq('track', 'PageView');
 </script>
-<!-- Google Analytics 4: diferido igual que el píxel de Meta (primera interacción o 3,5 s después de cargar) -->
+<!-- Google Analytics 4: solo la cola; se descarga si la persona acepta -->
 <script>
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}(function(){var m=/[?&]interno=([01])(?:&|$)/.exec(location.search),i=m?m[1]=='1':0;try{var s=localStorage;if(m){i?s.setItem('ah_interno','1'):s.removeItem('ah_interno')}else i=s.getItem('ah_interno')=='1'}catch(e){}if(i||navigator.webdriver)gtag('set',{traffic_type:'internal'})})();gtag('js',new Date());gtag('config','G-5MK8ED3B0G');
-!function(b){var ok=0,go=function(){if(ok)return;ok=1;var t=b.createElement('script');t.async=!0;t.src='https://www.googletagmanager.com/gtag/js?id=G-5MK8ED3B0G';b.head.appendChild(t)};['pointerdown','keydown','scroll','touchstart'].forEach(function(e){addEventListener(e,go,{once:true,passive:true})});addEventListener('load',function(){setTimeout(go,3500)})}(document);
 </script>
 <script type="application/ld+json">
 {
@@ -1102,8 +1097,6 @@ window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);
   <div><p class="fh">Contacto</p><ul><li><a href="#" data-wa="Hola Aurora Hub Perú, quiero más información.">+51 932 462 537</a></li><li><a href="https://www.aurorahubperu.com">www.aurorahubperu.com</a></li><li>Lima, Perú</li></ul></div>
 </div><div class="legal"><span>© 2026 Aurora Hub Perú. Todos los derechos reservados.</span><span>Hecho con luz en Lima</span><span>Design by Aurora Hub Perú</span><a href="/privacidad/">Privacidad</a></div></div>
 
-<div class="ck" id="ck" role="region" aria-label="Aviso de cookies"><span>Usamos cookies para medir visitas y mejorar anuncios. Si sigues navegando, aceptas.</span><button type="button" id="ckOk">Entendido</button></div>
-<script>(()=>{let v=null;try{v=localStorage.getItem("aurora-cookies")}catch(e){}if(v)return;const c=document.getElementById("ck");setTimeout(()=>c.classList.add("on"),1800);document.getElementById("ckOk").addEventListener("click",()=>{c.classList.remove("on");try{localStorage.setItem("aurora-cookies","1")}catch(e){}})})()</script>
 <a class="wa" href="#" data-wa="Hola Aurora Hub Perú, quiero más información." aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.5L3.5 20.5l1.4-4.2A8.5 8.5 0 1 1 20.5 11.6z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9.2 8.3c.2-.5.5-.6.8-.6h.5c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .5-.1.6l-.5.6c-.1.2-.1.4 0 .5.6 1.1 1.5 2 2.6 2.6.2.1.4.1.5 0l.6-.6c.2-.2.4-.2.6-.1l1.6.7c.3.1.4.3.4.5v.5c0 .3-.2.6-.6.8-.7.3-1.6.3-2.6-.1-1.8-.7-3.4-2.3-4.2-4.2-.4-1-.4-1.9-.2-2.6z" fill="currentColor"/></svg><span class="tip">Escríbenos</span></a>
 
 <button id="shipBtn" type="button" aria-label="Abrir el asistente de Aurora Hub Perú" aria-controls="chat" aria-expanded="false"><svg class="shipico" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M20 4c3 3 4.5 8 4.5 14v8l7 6-1 2-7-3h-7l-7 3-1-2 7-6v-8C15.5 12 17 7 20 4z" stroke="#9fb6ff" stroke-width="1.5" stroke-linejoin="round"/><circle cx="20" cy="15" r="2.4" fill="#2cf5c8"/><path d="M17.5 31.5l-1 4M22.5 31.5l1 4" stroke="#ff4fa3" stroke-width="1.6" stroke-linecap="round"/></svg></button>

@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script defer src="/assets/medicion.js"></script>
 <title>Proyectos: webs, campañas y automatizaciones | Aurora Hub Perú</title>
 <meta name="description" content="Webs, campañas en Meta, chatbots con IA, automatizaciones y video para marcas peruanas, más el Laboratorio de diseño con demos en vivo.">
 <link rel="canonical" href="https://www.aurorahubperu.com/proyectos/">
@@ -131,15 +132,14 @@ header.top .btn{white-space:nowrap;padding:10px 14px;font-size:.85rem}}
 main.wrap{width:min(1120px,100% - 40px)}:root{--soft:#bfe9df}.intro-p{max-width:720px;color:var(--muted)}footer{margin-top:40px}</style>
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
-<!-- Meta Pixel diferido (igual que la portada): un conjunto de datos por portafolio -->
+<!-- Meta Pixel: un conjunto de datos por portafolio. Solo la cola; se descarga si la persona acepta -->
 <script>
-!function(f,b){if(f.fbq)return;var n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];var ok=0,go=function(){if(ok)return;ok=1;var t=b.createElement('script');t.async=!0;t.src='https://connect.facebook.net/en_US/fbevents.js';b.head.appendChild(t)};['pointerdown','keydown','scroll','touchstart'].forEach(function(e){addEventListener(e,go,{once:true,passive:true})});addEventListener('load',function(){setTimeout(go,3500)})}(window,document);
+!function(f){if(f.fbq)return;var n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[]}(window);
 fbq('init', '1747129786526417'); fbq('init', '962600523591458'); fbq('track', 'PageView');
 </script>
-<!-- Google Analytics 4: diferido igual que el píxel de Meta (primera interacción o 3,5 s después de cargar) -->
+<!-- Google Analytics 4: solo la cola; se descarga si la persona acepta -->
 <script>
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}(function(){var m=/[?&]interno=([01])(?:&|$)/.exec(location.search),i=m?m[1]=='1':0;try{var s=localStorage;if(m){i?s.setItem('ah_interno','1'):s.removeItem('ah_interno')}else i=s.getItem('ah_interno')=='1'}catch(e){}if(i||navigator.webdriver)gtag('set',{traffic_type:'internal'})})();gtag('js',new Date());gtag('config','G-5MK8ED3B0G');
-!function(b){var ok=0,go=function(){if(ok)return;ok=1;var t=b.createElement('script');t.async=!0;t.src='https://www.googletagmanager.com/gtag/js?id=G-5MK8ED3B0G';b.head.appendChild(t)};['pointerdown','keydown','scroll','touchstart'].forEach(function(e){addEventListener(e,go,{once:true,passive:true})});addEventListener('load',function(){setTimeout(go,3500)})}(document);
 </script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CollectionPage", "@id": "https://www.aurorahubperu.com/proyectos/", "url": "https://www.aurorahubperu.com/proyectos/", "name": "Proyectos de Aurora Hub Perú", "inLanguage": "es-PE", "isPartOf": {"@id": "https://www.aurorahubperu.com/#website"}, "about": {"@id": "https://www.aurorahubperu.com/#organizacion"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://www.aurorahubperu.com/"}, {"@type": "ListItem", "position": 2, "name": "Proyectos", "item": "https://www.aurorahubperu.com/proyectos/"}]}]}</script>
 </head>
