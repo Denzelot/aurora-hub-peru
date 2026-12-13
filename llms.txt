@@ -37,6 +37,7 @@ Datos básicos:
 ## Guías de dinero y cobros
 
 - [¿Cuánto cuesta cobrar con tarjeta, Yape y link de pago en Perú?](https://www.aurorahubperu.com/guias/cuanto-cuesta-cobrar-con-tarjeta-yape-link-de-pago-peru/): comisiones publicadas por Culqi, Izipay, Mercado Pago, Niubiz y Yape Empresa, con ejemplos en soles (consultadas el 13/12/2026).
+- [Tipo de cambio SUNAT: cuál usar para facturar en dólares](https://www.aurorahubperu.com/guias/tipo-de-cambio-sunat-para-facturar-en-dolares/): para el IGV se usa el tipo de cambio venta de la SBS de la fecha en que nace la obligación; norma, ejemplo en soles y fuentes de la SUNAT.
 
 ## Proyectos y casos
 
