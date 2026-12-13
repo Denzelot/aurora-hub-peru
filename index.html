@@ -57,7 +57,7 @@ nav .in{max-width:1180px;margin:0 auto;padding:14px 16px;display:flex;align-item
 .logo{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:18px;letter-spacing:.08em;text-decoration:none}
 .logo svg{width:28px;height:28px}
 .logo .lgsvg{width:auto;height:38px}.logo .lgsvg.ft{height:44px}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:14px;color:var(--muted)}.dd{position:relative}.ddm{display:none;position:absolute;top:100%;left:-16px;padding:14px 0 0;min-width:250px;z-index:6}.dd:hover .ddm,.dd:focus-within .ddm{display:flex}.ddm{flex-direction:column}.ddm a{display:block;padding:9px 16px;background:rgba(3,9,15,.96);color:var(--ink);text-decoration:none;font-size:14px;border-left:1px solid var(--line);border-right:1px solid var(--line)}.ddm a:first-child{border-top:1px solid var(--line);border-radius:12px 12px 0 0;padding-top:12px}.ddm a.all{border-bottom:1px solid var(--line);border-radius:0 0 12px 12px;padding-bottom:12px;color:var(--mint);font-weight:600}.ddm a:hover{color:var(--mint)}html[data-theme=light] .ddm a{background:rgba(255,255,255,.97)}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:14px;color:var(--muted)}.dd{position:relative}.ddm{display:none;position:absolute;top:100%;left:-16px;padding:14px 0 0;min-width:250px;z-index:6}.dd:hover .ddm,.dd:focus-within .ddm{display:flex}.ddm{flex-direction:column}.ddm a{display:block;padding:9px 16px;background:rgba(3,9,15,.96);color:var(--ink);text-decoration:none;font-size:14px;border-left:1px solid var(--line);border-right:1px solid var(--line)}.ddm a:first-child{border-top:1px solid var(--line);border-radius:12px 12px 0 0;padding-top:12px}.ddm a.all{border-bottom:1px solid var(--line);border-radius:0 0 12px 12px;padding-bottom:12px;color:var(--mint);font-weight:600}.ddm a:hover{color:var(--mint)}
 nav ul a{text-decoration:none}
 nav ul a:hover{color:var(--ink)}
 .btn{display:inline-flex;align-items:center;gap:8px;font:600 14px/1 var(--sans);text-decoration:none;border-radius:10px;padding:13px 18px;border:1px solid var(--line);color:var(--ink);background:rgba(44,245,200,.07);cursor:pointer}
@@ -95,15 +95,6 @@ label{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform
 input,select,textarea{font:500 15px/1.4 var(--sans);color:var(--ink);background:rgba(6,18,26,.92);border:1px solid var(--line);border-radius:10px;padding:12px 14px;width:100%}
 textarea{min-height:84px;resize:vertical}
 footer{margin-top:34px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
-.dots{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:4;display:grid;gap:0}
-.dots a{display:flex;align-items:center;justify-content:flex-end;gap:10px;text-decoration:none;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:transparent}
-.dots a i{width:8px;height:8px;border-radius:50%;border:1px solid var(--muted);flex:none}
-.dots a{min-height:24px}
-.dots a:hover,.dots a.on{color:var(--muted)}
-.dots a.on i{background:var(--mint);border-color:var(--mint);box-shadow:0 0 10px var(--mint)}
-.shape{position:fixed;left:0;bottom:16px;z-index:4;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);pointer-events:none;width:100%;text-align:center}
-body.static .shape{display:none}
-
 .cat.t0{color:#2cf5c8}.cat.t1{color:#8e9bff}.cat.t2{color:#ff6fb4}.cat.t3{color:#c3a2ff}
 .mag{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 /* títulos con barrido de luz */
@@ -153,16 +144,6 @@ dialog p{color:#cfdcdc;margin:0 0 14px}
 .logo span{display:inline-flex;flex-direction:column;line-height:1}
 .logo small{font-family:var(--mono);font-size:9.5px;letter-spacing:.3em;color:var(--muted);font-weight:500;margin-top:3px}
 .nr{display:flex;align-items:center;gap:10px}
-.snd{display:inline-flex;align-items:center;gap:8px;background:transparent;border:1px solid var(--line);border-radius:10px;padding:8px 11px;color:var(--muted);font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
-.snd:hover{color:var(--ink)}
-.snd .eq{display:flex;gap:2px;align-items:flex-end;height:12px}
-.snd .eq i{width:2px;height:3px;background:currentColor;border-radius:1px}
-.snd.on{color:var(--mint);border-color:rgba(44,245,200,.45)}
-.snd.on .eq i{animation:eq .9s ease-in-out infinite}.snd.on .eq i:nth-child(2){animation-delay:.2s}.snd.on .eq i:nth-child(3){animation-delay:.45s}.snd.on .eq i:nth-child(4){animation-delay:.1s}
-@keyframes eq{0%,100%{height:3px}50%{height:12px}}
-.dots{gap:0}
-/* portada de entrada */
-
 /* whatsapp discreto */
 .wa{position:fixed;right:20px;bottom:20px;z-index:8;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(4,14,21,.72);border:1px solid rgba(143,179,182,.28);color:#9fbcbe;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:color .25s,border-color .25s,box-shadow .25s}
 .wa svg{width:22px;height:22px}
@@ -218,7 +199,6 @@ form.ch-f{display:flex;gap:8px;margin:0;padding:10px 12px 12px;border-top:1px so
   .msg{max-width:92%}
 }
 @media (max-width:760px){
-  .snd .lbl{display:none}.snd{padding:8px 9px}
   .logo small{font-size:8.5px}
   #chat{left:8px;right:8px;bottom:8px;width:auto;height:calc(100vh - 24px);height:calc(100dvh - 24px);max-height:none;border-radius:16px}
   .wa{right:14px;bottom:14px}
@@ -227,14 +207,9 @@ form.ch-f{display:flex;gap:8px;margin:0;padding:10px 12px 12px;border-top:1px so
 }
 
 .lgsvg.lt{display:none}
-html[data-theme=light] .lgsvg.dk{display:none}
-html[data-theme=light] .lgsvg.lt{display:inline-block}
-.thm{display:inline-grid;place-items:center;width:36px;height:34px;background:transparent;border:1px solid var(--line);border-radius:10px;color:var(--muted);cursor:pointer}
-.thm:hover{color:var(--ink)}.thm svg{width:17px;height:17px}.thm .sun{display:none}
-html[data-theme=light] .thm .sun{display:block}html[data-theme=light] .thm .moon{display:none}
 .mnu{display:none;place-items:center;width:38px;height:34px;background:transparent;border:1px solid var(--line);border-radius:10px;color:var(--ink);cursor:pointer}.mnu svg{width:18px;height:18px}.mnu .x{display:none}.mnu[aria-expanded=true] .x{display:block}.mnu[aria-expanded=true] .h{display:none}
 #mmenu{position:fixed;inset:0;z-index:4;padding:78px 20px 28px;overflow-y:auto;background:rgba(3,9,15,.97);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}#mmenu[hidden]{display:none}#mmenu ol{list-style:none;margin:0;padding:0;counter-reset:m}#mmenu li a{display:flex;align-items:baseline;gap:14px;padding:13px 4px;border-bottom:1px solid rgba(255,255,255,.07);font-size:21px;font-weight:600;text-decoration:none;color:var(--ink)}#mmenu li a::before{counter-increment:m;content:counter(m,decimal-leading-zero);font:500 11px var(--mono);letter-spacing:.14em;color:var(--mint)}#mmenu li a:active{color:var(--mint)}#mmenu .mx{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}#mmenu li.sub a{font-size:16px;font-weight:500;padding:9px 4px 9px 30px;color:var(--soft)}#mmenu li.sub a::before{content:"→";counter-increment:none;font-size:13px}#mmenu .mx .btn{flex:1 1 140px;justify-content:center}
-html[data-theme=light] #mmenu{background:rgba(245,242,236,.97)}html[data-theme=light] #mmenu li a{border-color:rgba(20,90,110,.12)}
+
 body.mopen{overflow:hidden}
 .card{will-change:transform;transition:transform .2s ease-out,border-color .25s}
 /* cursor de luz */
@@ -251,49 +226,12 @@ html.cc dialog a,html.cc dialog button{cursor:pointer!important}
 .cur.down .ring{width:22px;height:22px;margin:-11px 0 0 -11px}
 .cur .lbl{position:fixed;left:0;top:0;font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--mint);white-space:nowrap;opacity:0;transition:opacity .25s;text-shadow:0 0 12px rgba(44,245,200,.55)}
 .cur.on .lbl{opacity:.9}.cur.hov .lbl,.cur.down .lbl,.cur.txt .lbl{opacity:0}
-html[data-theme=light] .cur .lbl{color:#0a7f6a;text-shadow:none}
-/* estrella guía */
-.guide{display:contents}
-.guide .rail{position:fixed;left:-10px;top:0;width:1px;height:0;z-index:3;background:rgba(143,179,182,.16);pointer-events:none}
-.guide .rail b{position:absolute;left:0;top:0;width:1px;height:0;background:linear-gradient(var(--mint),var(--blue),var(--pink));box-shadow:0 0 8px rgba(44,245,200,.6)}
-#gstar{position:fixed;left:0;top:0;z-index:6;width:20px;height:20px;margin:-10px 0 0 -10px;pointer-events:none;transform:translate(-50px,-50px);filter:drop-shadow(0 0 5px rgba(106,123,255,.95)) drop-shadow(0 0 14px rgba(44,245,200,.65))}
-.dots a.on i{background:transparent;border-color:transparent;box-shadow:none}
-@media (max-width:760px){.guide{display:none}#gstar,.guide .rail{display:none}}
-/* ===== modo claro ===== */
-html[data-theme=light]{--bg:#f5f2ec;--ink:#0e1526;--muted:#55707a;--line:rgba(20,90,110,.2);--mint:#0a9f84;--blue:#4a55e6;--pink:#d23a85;--soft:#08806b;color-scheme:light}
-html[data-theme=light] body{background:var(--bg)}
-html[data-theme=light] nav{background:linear-gradient(to bottom,rgba(245,242,236,.95),rgba(245,242,236,0))}
-html[data-theme=light] .btn{background:rgba(10,159,132,.07)}html[data-theme=light] .btn:hover{background:rgba(10,159,132,.14)}
-html[data-theme=light] .btn.primary{color:#03121a;background:linear-gradient(90deg,#2cf5c8,#8fa6ff 60%,#ff8cc4)}
-html[data-theme=light] .copy{text-shadow:0 1px 16px rgba(245,242,236,.95)}
-html[data-theme=light] .lead{color:#26394a}html[data-theme=light] .copy p{color:#33475a}html[data-theme=light] .list li{color:#1d2b3a}
-html[data-theme=light] .hl{background:linear-gradient(90deg,#08b393,#5560f0 55%,#de3f93);-webkit-background-clip:text;background-clip:text;color:transparent}
-html[data-theme=light] .cat.t0{color:#08977d}html[data-theme=light] .cat.t1{color:#4a55e6}html[data-theme=light] .cat.t2{color:#cf3683}html[data-theme=light] .cat.t3{color:#7446d9}
-html[data-theme=light] input,html[data-theme=light] select,html[data-theme=light] textarea{background:rgba(255,255,255,.88)}
-html[data-theme=light] .chip{background:rgba(255,255,255,.75)}html[data-theme=light] .chip.on{color:#fff;background:var(--mint)}
-html[data-theme=light] .card{background:rgba(255,255,255,.8);border-color:rgba(14,21,38,.08);box-shadow:0 10px 30px -18px rgba(30,40,80,.35)}
-html[data-theme=light] dialog{background:#fbfaf7;box-shadow:0 30px 80px -20px rgba(30,40,80,.4)}html[data-theme=light] dialog p{color:#3a4b58}html[data-theme=light] dialog::backdrop{background:rgba(20,25,35,.35)}
-html[data-theme=light] .quiz{background:rgba(255,255,255,.88)}html[data-theme=light] .qbar{background:rgba(14,21,38,.08)}
-html[data-theme=light] .opt{border-color:rgba(14,21,38,.12);background:rgba(255,255,255,.6)}html[data-theme=light] .opt:hover{background:rgba(10,159,132,.08)}
-html[data-theme=light] .wa{background:rgba(255,255,255,.78);border-color:rgba(14,21,38,.15);color:#4b6470}html[data-theme=light] .wa .tip{background:#fff}
-html[data-theme=light] .bubble{background:rgba(255,255,255,.96)}
-html[data-theme=light] #chat{background:#fbfaf7;box-shadow:0 30px 80px -20px rgba(30,40,80,.4)}
-html[data-theme=light] .ch-h,html[data-theme=light] form.ch-f{border-color:rgba(14,21,38,.08)}html[data-theme=light] .ch-h .x{border-color:rgba(14,21,38,.12)}
-html[data-theme=light] .msg.bot{background:rgba(14,21,38,.04);border-color:rgba(14,21,38,.07)}
-html[data-theme=light] .site-foot{background:linear-gradient(to bottom,rgba(245,242,236,.6),rgba(245,242,236,.97))}html[data-theme=light] .site-foot ul{color:#26394a}
-html[data-theme=light] .legal{border-color:rgba(14,21,38,.08);color:#6a7f88}
-html[data-theme=light] body.static{background:radial-gradient(circle at 70% 50%,rgba(90,108,255,.12),transparent 40%),var(--bg)}
-html[data-theme=light] .cur .dot{background:#4a55e6;box-shadow:0 0 8px 1px rgba(74,85,230,.5)}html[data-theme=light] .cur .ring{border-color:rgba(74,85,230,.45)}
-html[data-theme=light] .guide .rail{background:rgba(14,21,38,.12)}
-html,body,nav,.quiz,#chat,.site-foot{transition:background-color .5s,color .5s}
 
 .wa{color:#c8fff2;border-color:rgba(44,245,200,.45);box-shadow:0 0 16px -3px rgba(44,245,200,.45),inset 0 0 12px -6px rgba(44,245,200,.5);animation:waGlow 3.2s ease-in-out infinite;transition:color .25s,border-color .25s,box-shadow .3s,background .3s,transform .3s}
 .wa svg{filter:drop-shadow(0 0 4px rgba(44,245,200,.55))}
 @keyframes waGlow{50%{box-shadow:0 0 26px -2px rgba(44,245,200,.62),inset 0 0 14px -6px rgba(44,245,200,.6)}}
 .wa:hover,.wa:focus-visible{animation:none;color:#fff;background:radial-gradient(circle at 50% 42%,rgba(44,245,200,.5),rgba(4,14,21,.85) 72%);border-color:#2cf5c8;box-shadow:0 0 0 1px rgba(44,245,200,.65),0 0 30px 6px rgba(44,245,200,.6),0 0 74px 16px rgba(106,123,255,.38);transform:scale(1.1)}
 .wa:hover svg{filter:drop-shadow(0 0 8px rgba(234,255,250,.95))}
-html[data-theme=light] .wa{color:#08977d;border-color:rgba(10,159,132,.45);box-shadow:0 0 16px -4px rgba(10,159,132,.4)}
-html[data-theme=light] .wa:hover{color:#fff;background:radial-gradient(circle at 50% 42%,#2cd4b0,#0a9f84 75%);border-color:#0a9f84;box-shadow:0 0 28px 4px rgba(10,159,132,.5),0 0 60px 12px rgba(74,85,230,.25)}
 @media (prefers-reduced-motion:reduce){.wa{animation:none}}
 @media (max-width:760px){
   .sec.wide{padding-top:84px;align-items:flex-start}
@@ -308,8 +246,6 @@ html[data-theme=light] .wa:hover{color:#fff;background:radial-gradient(circle at
   .sec{align-items:flex-end;padding:52vh 0 48px;min-height:100vh}
   .sec.hero{padding-top:44vh}
   .copy{max-width:none}
-  .dots{display:none}
-  .shape{display:none}
 }
 .faq{display:grid;gap:10px;margin-top:6px}
 .faq details{border:1px solid var(--line);border-radius:12px;background:rgba(4,14,21,.72);padding:0 16px}
@@ -318,7 +254,7 @@ html[data-theme=light] .wa:hover{color:#fff;background:radial-gradient(circle at
 .faq summary::after{content:'+';position:absolute;right:0;top:12px;font-size:20px;color:var(--mint);transition:transform .2s}
 .faq details[open] summary::after{transform:rotate(45deg)}
 .faq details p{margin:0 0 14px;color:var(--muted);font-size:14.5px;line-height:1.5}
-html[data-theme=light] .faq details{background:rgba(255,255,255,.7)}
+
 html.cc .faq summary{cursor:pointer!important}
 /* plasma: el degradado fluye y brilla en el color del grupo de cada sección */
 .hl{background-size:220% 100%;animation:plasma 7s ease-in-out infinite alternate}
@@ -328,11 +264,6 @@ html.cc .faq summary{cursor:pointer!important}
 .sec[data-tone="1"] .hl{background-image:linear-gradient(90deg,#5fd4ff,#6a7bff 30%,#b892ff 55%,#6a7bff 78%,#5fd4ff);filter:drop-shadow(0 0 4px rgba(255,255,255,.4)) drop-shadow(0 0 16px rgba(106,123,255,.65)) drop-shadow(0 0 34px rgba(106,123,255,.32))}
 .sec[data-tone="2"] .hl{background-image:linear-gradient(90deg,#ff66b2,#ff8cc4 30%,#ff4fa3 55%,#b892ff 78%,#ff66b2);filter:drop-shadow(0 0 4px rgba(255,255,255,.4)) drop-shadow(0 0 16px rgba(255,79,163,.6)) drop-shadow(0 0 34px rgba(255,79,163,.3))}
 .sec[data-tone="3"] .hl{background-image:linear-gradient(90deg,#b892ff,#ff66b2 30%,#8e9bff 55%,#b892ff 78%,#ff66b2);filter:drop-shadow(0 0 4px rgba(255,255,255,.4)) drop-shadow(0 0 16px rgba(184,146,255,.6)) drop-shadow(0 0 34px rgba(184,146,255,.3))}
-html[data-theme=light] .sec .hl{background-image:linear-gradient(90deg,#08b393,#5560f0 30%,#de3f93 55%,#5560f0 78%,#08b393);filter:drop-shadow(0 0 10px rgba(85,96,240,.18))}
-html[data-theme=light] .sec[data-tone="0"] .hl{background-image:linear-gradient(90deg,#08b393,#0aa6a0 30%,#1b8fd6 55%,#5560f0 78%,#08b393);filter:drop-shadow(0 0 10px rgba(8,179,147,.22))}
-html[data-theme=light] .sec[data-tone="1"] .hl{background-image:linear-gradient(90deg,#1b8fd6,#4a55e6 30%,#7b4ee0 55%,#4a55e6 78%,#1b8fd6);filter:drop-shadow(0 0 10px rgba(74,85,230,.22))}
-html[data-theme=light] .sec[data-tone="2"] .hl{background-image:linear-gradient(90deg,#de3f93,#cf3683 30%,#e0457a 55%,#7b4ee0 78%,#de3f93);filter:drop-shadow(0 0 10px rgba(207,54,131,.2))}
-html[data-theme=light] .sec[data-tone="3"] .hl{background-image:linear-gradient(90deg,#7b4ee0,#cf3683 30%,#5560f0 55%,#7b4ee0 78%,#cf3683);filter:drop-shadow(0 0 10px rgba(123,78,224,.2))}
 @media (prefers-reduced-motion:reduce){.hl{animation:none}}
 /* precios de referencia */
 .precios{margin-top:18px;border:1px solid var(--line);border-radius:16px;padding:16px;background:rgba(4,14,21,.72)}
@@ -343,12 +274,14 @@ html[data-theme=light] .sec[data-tone="3"] .hl{background-image:linear-gradient(
 .pr span{font-size:14px;font-weight:600;line-height:1.25;min-height:2.5em}.pr small{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:4px}
 .pr b{font-size:24px;letter-spacing:-.02em;background:linear-gradient(90deg,#3dfbd2,#8e9bff);-webkit-background-clip:text;background-clip:text;color:transparent}.pr i{font-style:normal;font-size:12px;color:var(--muted)}
 @media (max-width:900px){.pr-g{grid-template-columns:1fr 1fr}}
-html[data-theme=light] .precios{background:rgba(255,255,255,.82)}html[data-theme=light] .pr{background:rgba(255,255,255,.9);border-color:rgba(14,21,38,.08)}html[data-theme=light] .pr b{background-image:linear-gradient(90deg,#08b393,#5560f0)}
-/* aviso de cookies (informativo) */
-.ck{position:fixed;left:20px;bottom:20px;z-index:9;max-width:380px;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(4,14,21,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-size:13px;line-height:1.4;color:var(--ink);opacity:0;transform:translateY(12px);transition:opacity .4s,transform .4s;pointer-events:none}
-.ck.on{opacity:1;transform:none;pointer-events:auto}.ck button{flex:none;font:600 13px/1 inherit;padding:9px 12px;border-radius:999px;border:1px solid var(--mint);background:transparent;color:var(--ink);cursor:pointer}
-@media (max-width:640px){.ck{left:12px;right:72px;bottom:14px;max-width:none}}
-html[data-theme=light] .ck{background:rgba(255,255,255,.95)}
+
+/* aviso de cookies (informativo): línea fina abajo, sin tapar botones */
+.ck{position:fixed;left:0;right:0;bottom:0;z-index:9;display:flex;align-items:center;justify-content:center;gap:12px;padding:5px 12px;border-top:1px solid var(--line);background:rgba(4,14,21,.95);font-size:12px;line-height:1.3;color:var(--ink);opacity:0;transform:translateY(100%);transition:opacity .4s,transform .4s;pointer-events:none}
+.ck.on{opacity:1;transform:none;pointer-events:auto}.ck button{flex:none;font:600 12px/1 var(--sans);padding:7px 11px;border-radius:999px;border:1px solid var(--mint);background:transparent;color:var(--ink);cursor:pointer}
+.ck.on~.wa{bottom:50px}
+@media (max-width:640px){.ck{justify-content:space-between;font-size:11.5px}}
+/* nave asistente: se muestra solo con el interruptor NAVE del script */
+html:not(.con-nave) :is(#shipBtn,.bubble,#chat){display:none}
 /* portafolio */
 .pfs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px;width:100%}
 .pf{display:flex;flex-direction:column;border-radius:16px;overflow:hidden;background:rgba(4,14,21,.82);border:1px solid rgba(255,255,255,.08)}
@@ -372,9 +305,6 @@ html[data-theme=light] .ck{background:rgba(255,255,255,.95)}
 .pf-t li{font:600 11.5px/1 var(--sans);padding:6px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
 .pf-st{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
 @media (max-width:760px){.pfs{grid-template-columns:1fr}.pf-big{display:flex}.pf-kpi b{font-size:21px}}
-html[data-theme=light] .pf{background:rgba(255,255,255,.85);border-color:rgba(14,21,38,.08);box-shadow:0 10px 30px -18px rgba(30,40,80,.35)}
-html[data-theme=light] .pf-kpi div{background:rgba(10,159,132,.06)}
-html[data-theme=light] .pf .pf-d{color:#0a7f6a}
 .lab{margin-top:26px;width:100%}.lab-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:12px}
 .lab-h b{font-size:20px;letter-spacing:-.01em}.lab-h span{color:var(--muted);font-size:14.5px}
 .lab-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
@@ -384,7 +314,7 @@ html[data-theme=light] .pf .pf-d{color:#0a7f6a}
 .lab-k,.lab-i b,.lab-i small,.lab-i i{padding:0 14px}.lab-k{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .lab-i b{font-size:17px}.lab-i small{color:var(--muted);font-size:13px;line-height:1.4}.lab-i i{font-style:normal;font-weight:600;font-size:13px;color:var(--mint);margin-top:4px}
 @media (max-width:760px){.lab-g{grid-template-columns:1fr 1fr}.lab-i small{display:none}}
-html[data-theme=light] .lab-i{background:rgba(255,255,255,.85);border-color:rgba(14,21,38,.08)}
+
 .pf-mas{display:flex;justify-content:center;margin-top:18px;width:100%}
 </style>
 <!-- Vercel Web Analytics -->
@@ -1048,12 +978,10 @@ window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);
 <g transform="translate(252.0 29.0) scale(0.62)" stroke="#0e1526" stroke-width="16"><path d="M3 100 L50 9.6 L97 100" fill="none" stroke-linejoin="miter" stroke-miterlimit="8"/><path d="M142 0 V56 A42 42 0 0 0 226 56 V0" fill="none"/><path d="M276 100 V8 H318 A26 26 0 0 1 318 60 H276 M314 60 L356 100" fill="none"/><circle cx="442" cy="50" r="42" fill="none"/><path d="M534 100 V8 H576 A26 26 0 0 1 576 60 H534 M572 60 L614 100" fill="none"/><path d="M653 100 L700 9.6 L747 100" fill="none" stroke-linejoin="miter" stroke-miterlimit="8"/></g>
 <g transform="translate(396.5 107.0) scale(.62)" stroke="#0e1526" stroke-width="5"><path d="M2 0V40 M34 0V40 M2 20H34" fill="none"/><path d="M130 0 V24 A15 15 0 0 0 160 24 V0" fill="none"/><path d="M256 40 V2 H272 A9 9 0 0 1 272 20 H256 M272 20 A10 10 0 0 1 272 40 H256" fill="none"/></g></svg><span class="vh">Aurora Hub Perú</span></a>
   <ul><li class="dd"><a href="#servicios" aria-haspopup="true">Servicios</a><div class="ddm"><a href="/servicios/chatbot-whatsapp-ia/">Chatbot de WhatsApp con IA</a><a href="/servicios/diseno-web/">Diseño web</a><a href="/servicios/meta-ads/">Meta Ads</a><a href="/servicios/seo-google-maps/">SEO y Google Maps</a><a href="/servicios/automatizacion-n8n-kommo/">n8n y Kommo</a><a href="/servicios/soporte-tecnico-remoto/">Soporte técnico remoto</a><a class="all" href="/servicios/">Servicios con página y precio</a><a class="all" href="#servicios">Ver los 25 servicios</a></div></li><li><a href="#precios">Precios</a></li><li><a href="#proyectos">Proyectos</a></li><li><a href="#diagnostico">Diagnóstico</a></li><li><a href="#proceso">Proceso</a></li><li><a href="/guias/">Guías</a></li><li><a href="/pulse/">Pulse</a></li></ul>
-  <div class="nr"><button class="thm" id="thm" type="button" aria-label="Cambiar a modo claro"><svg class="moon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button><button class="snd" id="snd" type="button" aria-pressed="false" aria-label="Activar sonido"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="lbl">Sonido</span></button><a class="btn sm mag" href="#contacto">Cotizar</a><button class="mnu" id="mnu" type="button" aria-expanded="false" aria-controls="mmenu" aria-label="Abrir menú"><svg class="h" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
+  <div class="nr"><a class="btn sm mag" href="#contacto">Cotizar</a><button class="mnu" id="mnu" type="button" aria-expanded="false" aria-controls="mmenu" aria-label="Abrir menú"><svg class="h" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
 </div></nav>
 <div id="mmenu" hidden><ol><li><a href="#inicio">Inicio</a></li><li><a href="#crecer">Qué hacemos</a></li><li><a href="#diagnostico">Diagnóstico</a></li><li><a href="#servicios">Servicios</a></li><li class="sub"><a href="/servicios/">Todos los servicios y precios</a></li><li class="sub"><a href="/servicios/chatbot-whatsapp-ia/">Chatbot de WhatsApp con IA</a></li><li class="sub"><a href="/servicios/diseno-web/">Diseño web</a></li><li class="sub"><a href="/servicios/meta-ads/">Meta Ads</a></li><li class="sub"><a href="/servicios/seo-google-maps/">SEO y Google Maps</a></li><li class="sub"><a href="/servicios/automatizacion-n8n-kommo/">n8n y Kommo</a></li><li class="sub"><a href="/servicios/soporte-tecnico-remoto/">Soporte técnico remoto</a></li><li><a href="#precios">Precios</a></li><li><a href="#proyectos">Proyectos</a></li><li><a href="#proceso">Proceso</a></li><li><a href="#preguntas">Preguntas</a></li><li><a href="#contacto">Contacto</a></li><li><a href="/guias/">Guías de precios</a></li><li><a href="/pulse/">Aurora Pulse</a></li></ol><div class="mx"><a class="btn primary" href="#contacto">Cotizar mi proyecto</a></div></div>
 <script>(()=>{const b=document.getElementById('mnu'),m=document.getElementById('mmenu');const set=o=>{m.hidden=!o;b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Cerrar menú':'Abrir menú');document.body.classList.toggle('mopen',o);};b.onclick=()=>set(m.hidden);m.addEventListener('click',e=>{if(e.target.closest('a'))set(false);});addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden){set(false);b.focus();}});matchMedia('(min-width:761px)').addEventListener('change',e=>{if(e.matches)set(false);});})();</script>
-<aside class="dots" id="dots" aria-label="Secciones"></aside>
-<div class="shape" id="shapeLbl" aria-hidden="true"></div>
 
 <main>
 <section class="sec hero" id="inicio" data-shape="word" data-tone="-1" data-label="Inicio"><div class="wrap"><div class="copy">
@@ -1198,7 +1126,7 @@ window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);
   <div><p class="fh">Contacto</p><ul><li><a href="#" data-wa="Hola Aurora Hub Perú, quiero más información.">+51 932 462 537</a></li><li><a href="https://www.aurorahubperu.com">www.aurorahubperu.com</a></li><li>Lima, Perú</li></ul></div>
 </div><div class="legal"><span>© 2026 Aurora Hub Perú. Todos los derechos reservados.</span><span>Hecho con luz en Lima</span><span>Design by Aurora Hub Perú</span></div></div>
 
-<div class="ck" id="ck" role="region" aria-label="Aviso de cookies"><span>Usamos cookies para medir las visitas y mejorar nuestros anuncios. Al seguir navegando, aceptas su uso.</span><button type="button" id="ckOk">Entendido</button></div>
+<div class="ck" id="ck" role="region" aria-label="Aviso de cookies"><span>Usamos cookies para medir visitas y mejorar anuncios. Si sigues navegando, aceptas.</span><button type="button" id="ckOk">Entendido</button></div>
 <script>(()=>{let v=null;try{v=localStorage.getItem("aurora-cookies")}catch(e){}if(v)return;const c=document.getElementById("ck");setTimeout(()=>c.classList.add("on"),1800);document.getElementById("ckOk").addEventListener("click",()=>{c.classList.remove("on");try{localStorage.setItem("aurora-cookies","1")}catch(e){}})})()</script>
 <a class="wa" href="#" data-wa="Hola Aurora Hub Perú, quiero más información." aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.5L3.5 20.5l1.4-4.2A8.5 8.5 0 1 1 20.5 11.6z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9.2 8.3c.2-.5.5-.6.8-.6h.5c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .5-.1.6l-.5.6c-.1.2-.1.4 0 .5.6 1.1 1.5 2 2.6 2.6.2.1.4.1.5 0l.6-.6c.2-.2.4-.2.6-.1l1.6.7c.3.1.4.3.4.5v.5c0 .3-.2.6-.6.8-.7.3-1.6.3-2.6-.1-1.8-.7-3.4-2.3-4.2-4.2-.4-1-.4-1.9-.2-2.6z" fill="currentColor"/></svg><span class="tip">Escríbenos</span></a>
 
@@ -1212,7 +1140,6 @@ window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);
 </section>
 
 <div class="cur" id="cur" aria-hidden="true"><i class="dot"></i><i class="ring"></i><span class="lbl"></span></div>
-<div class="guide" id="guide" aria-hidden="true"><i class="rail"><b id="railFill"></b></i><svg id="gstar" viewBox="0 0 40 40"><defs><linearGradient id="gsg" x1="0" x2="1"><stop offset="0" stop-color="#6cf3f6"/><stop offset=".5" stop-color="#4a5cff"/><stop offset="1" stop-color="#ff6fd0"/></linearGradient></defs><path d="M20 2C21.5 13 27 18.5 38 20 27 21.5 21.5 27 20 38 18.5 27 13 21.5 2 20 13 18.5 18.5 13 20 2Z" fill="url(#gsg)"/></svg></div>
 
 <dialog id="dlg" aria-labelledby="dlgT"><div class="dg" id="dlgG"></div><h3 id="dlgT"></h3><p id="dlgD"></p><ul class="list" id="dlgB"></ul>
   <div class="cta"><a class="btn primary" href="#contacto" id="dlgC">Cotizar este servicio</a><a class="btn" id="dlgP" href="#" hidden>Ver página completa →</a><button class="btn" type="button" id="dlgX">Cerrar</button></div></dialog>
@@ -1222,7 +1149,10 @@ window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);
 (() => {
 'use strict';
 const WHATSAPP = '51932462537';
+/* INTERRUPTOR de la nave/asistente en la portada: true = vuelve a volar y se puede abrir el chat. El código sigue completo abajo. */
+const NAVE = false;
 document.documentElement.classList.add('js');
+document.documentElement.classList.toggle('con-nave', NAVE);
 const lead = (w, m) => { try { if (window.fbq) window.fbq('track', 'Lead', { content_name: w }); } catch (e) {} try { if (window.gtag) window.gtag('event', 'generate_lead', { method: m || 'whatsapp', content_name: w }); } catch (e) {} };
 const wa = (t, m) => { lead('whatsapp', m); return window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`, '_blank', 'noopener'); };
 /* ---------- catálogo de servicios ---------- */
@@ -1309,54 +1239,8 @@ if (matchMedia('(pointer: fine)').matches && !matchMedia('(prefers-reduced-motio
 /* ---------- enlaces directos a WhatsApp ---------- */
 document.querySelectorAll('[data-wa]').forEach(a => { a.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(a.dataset.wa)}`; a.target = '_blank'; a.rel = 'noopener'; a.addEventListener('click', () => lead('whatsapp-enlace')); });
 
-/* ================= sonido: ambiente galáctico + efectos (Web Audio, sin archivos) ================= */
-const SND = (() => {
-  // Sonidos: Mixkit (licencia libre, sin atribución) y Freesound CC0 (ambiente). Se cargan al activar el sonido.
-  const SRC = {hover: 'hover', hover2: 'hover2', click: 'click', open: 'open', msg: 'msg', transition: 'transition', ambient: 'ambient'};
-  const AMB_LOOP = [0.1, 35.452];
-  let ctx = null, master, wet, dry, on = false, ambSrc = null, ambGain = null, lastBlip = 0, loading = null;
-  const buf = {};
-  const now = () => ctx.currentTime;
-  function init(){ if (ctx) return true; const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false; ctx = new AC();
-    master = ctx.createGain(); master.gain.value = 0; const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -16; comp.ratio.value = 2.5; master.connect(comp); comp.connect(ctx.destination);
-    const len = ctx.sampleRate * 3 | 0, ir = ctx.createBuffer(2, len, ctx.sampleRate); for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3); }
-    const conv = ctx.createConvolver(); conv.buffer = ir; wet = ctx.createGain(); wet.gain.value = 0.22; wet.connect(conv); conv.connect(master); dry = ctx.createGain(); dry.gain.value = 1; dry.connect(master); return true; }
-  function load(){ if (loading) return loading; loading = Promise.all(Object.entries(SRC).map(([k, f]) => fetch(`assets/sfx/${f}.mp3`).then(r => r.arrayBuffer()).then(d => ctx.decodeAudioData(d)).then(b => { buf[k] = b; }).catch(() => {}))); return loading; }
-  // reproduce un sample: ganancia, envío a reverb, variación leve de tono para que no suene robótico
-  function play(k, g = 1, w = 0.4, rate = 1){ if (!on || !buf[k]) return null; const s = ctx.createBufferSource(); s.buffer = buf[k]; s.playbackRate.value = rate; const gn = ctx.createGain(); gn.gain.value = g; s.connect(gn); gn.connect(dry);
-    if (w > 0) { const sg = ctx.createGain(); sg.gain.value = w; gn.connect(sg); sg.connect(wet); } s.start(); return s; }
-  const vary = () => 0.97 + Math.random() * 0.06;
-  function ambient(){ if (ambSrc || !buf.ambient) return; ambSrc = ctx.createBufferSource(); ambSrc.buffer = buf.ambient; ambSrc.loop = true; ambSrc.loopStart = AMB_LOOP[0]; ambSrc.loopEnd = AMB_LOOP[1];
-    ambGain = ctx.createGain(); ambGain.gain.value = 0.0001; ambSrc.connect(ambGain); ambGain.connect(dry); ambSrc.start(0, AMB_LOOP[0]); ambGain.gain.exponentialRampToValueAtTime(0.55, now() + 6); }
-  // pasar el cursor por enlaces y botones
-  function blip(){ if (!on) return; const t = now(); if (t - lastBlip < 0.07) return; lastBlip = t; play('hover', 0.9, 0.35, vary()); }
-  // pasar el cursor por elementos secundarios (tarjetas, chips)
-  function blip2(){ if (!on) return; const t = now(); if (t - lastBlip < 0.07) return; lastBlip = t; play('hover2', 0.8, 0.3, vary()); }
-  // seleccionar / clic
-  function select(){ play('click', 1, 0.3, vary()); }
-  // cambio de sección e hiperespacio
-  function whoosh(){ play('transition', 0.8, 0.5); }
-  // abrir el asistente o un diálogo
-  function power(){ play('open', 0.9, 0.5); }
-  // mensaje del asistente
-  function msg(){ play('msg', 0.7, 0.4); }
-  function setOn(v){ if (v && !init()) return; on = v; if (!ctx) return; ctx.resume(); const t = now(); master.gain.cancelScheduledValues(t); master.gain.setValueAtTime(master.gain.value, t); master.gain.linearRampToValueAtTime(v ? 0.9 : 0, t + (v ? 1.2 : 0.4));
-    if (v) load().then(() => { if (on) ambient(); }); }
-  document.addEventListener('visibilitychange', () => { if (!ctx) return; if (document.hidden) ctx.suspend(); else if (on) ctx.resume(); });
-  return {setOn, get on(){ return on; }, get ready(){ return Object.keys(buf).length; }, blip, blip2, select, whoosh, power, msg};
-})();
-const $snd = document.getElementById('snd');
-const savePref = v => { try { localStorage.setItem('aurora-sound', v ? '1' : '0'); } catch (e) {} };
-function setSound(v){ SND.setOn(v); $snd.classList.toggle('on', v); $snd.setAttribute('aria-pressed', v); $snd.setAttribute('aria-label', v ? 'Silenciar' : 'Activar sonido'); }
-$snd.addEventListener('click', () => { const v = !SND.on; setSound(v); savePref(v); if (v) SND.select(); });
-// sonido: apagado al entrar; si el visitante lo activó antes, vuelve con su primer toque o tecla
-let pref = null; try { pref = localStorage.getItem('aurora-sound'); } catch (e) {}
-const testMode = /^#(hq|static)/.test(location.hash);
-if (pref === '1' && !testMode) { const arm = () => { setSound(true); removeEventListener('pointerdown', arm); removeEventListener('keydown', arm); }; addEventListener('pointerdown', arm); addEventListener('keydown', arm); }
-// efectos al pasar el cursor y al seleccionar
-const HOV = 'a,button,.card,.chip,.opt,input,select,textarea'; let lastHov = null;
-document.addEventListener('pointerover', e => { if (e.pointerType !== 'mouse') return; const el = e.target.closest(HOV); if (el && el !== lastHov) (el.matches('.card,.chip,.opt') ? SND.blip2 : SND.blip)(); lastHov = el; });
-document.addEventListener('click', e => { if (e.target.closest('#snd,#shipBtn')) return; if (e.target.closest('a,button,.card,.chip,.opt')) SND.select(); });
+/* sonido retirado (13/12/2026): quedan llamadas mudas para no tocar el resto del código */
+const SND = {blip(){}, blip2(){}, select(){}, whoosh(){}, power(){}, msg(){}};
 
 /* ================= asistente: la nave Aurora ================= */
 const SHIP = {x: 0, y: 0, on: false, hover: false, open: false, arrive(){}};
@@ -1473,17 +1357,9 @@ $shipBtn.addEventListener('click', () => toggleChat(!SHIP.open));
 document.getElementById('chX').addEventListener('click', () => { toggleChat(false); $shipBtn.focus(); });
 addEventListener('keydown', e => { if (e.key === 'Escape' && SHIP.open) toggleChat(false); });
 
-/* ================= v4: tema, hiperespacio, tarjetas 3D, cursor y estrella guía ================= */
+/* ================= v4: hiperespacio, tarjetas 3D y cursor ================= */
 const HOOK = {warp(){ return false; }, light: 0};
 const FINE = matchMedia('(pointer: fine)').matches, RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-// modo claro / oscuro
-const $thm = document.getElementById('thm');
-function setTheme(t, save = true){ document.documentElement.dataset.theme = t; HOOK.light = t === 'light' ? 1 : 0; $thm.setAttribute('aria-label', t === 'light' ? 'Cambiar a modo oscuro' : 'Cambiar a modo claro');
-  if (save) { try { localStorage.setItem('aurora-theme', t); } catch (e) {} } }
-let th0 = 'dark'; try { th0 = localStorage.getItem('aurora-theme') || 'dark'; } catch (e) {}
-if (/light/.test(location.hash)) th0 = 'light';
-setTheme(th0, false);
-$thm.addEventListener('click', () => setTheme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'));
 // salto al hiperespacio al navegar por el menú y los enlaces internos
 document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (!a || e.defaultPrevented) return; const id = a.getAttribute('href').slice(1); const el = id && document.getElementById(id); if (!el) return;
   if (HOOK.warp(el)) { e.preventDefault(); if (SHIP.open && matchMedia('(max-width: 760px)').matches) toggleChat(false); } });
@@ -1493,6 +1369,7 @@ if (FINE && !RM) $grid.querySelectorAll('.card').forEach(c => {
     c.style.transform = `perspective(700px) rotateX(${(-py * 10).toFixed(2)}deg) rotateY(${(px * 12).toFixed(2)}deg) translateY(-4px) scale(1.015)`; });
   c.addEventListener('pointerleave', () => { c.style.transform = ''; }); });
 // cursor de luz (solo con mouse)
+let curSec = 'inicio';
 if (FINE && !RM) { document.documentElement.classList.add('cc');
   const $cur = document.getElementById('cur'), $dot = $cur.children[0], $ring = $cur.children[1], $hint = $cur.children[2];
   // pista de la sección junto al cursor, con letras que se ordenan al cambiar (como un terminal)
@@ -1503,33 +1380,11 @@ if (FINE && !RM) { document.documentElement.classList.add('cc');
   document.documentElement.addEventListener('mouseleave', () => { vis = false; $cur.classList.remove('on'); });
   addEventListener('pointerdown', () => $cur.classList.add('down')); addEventListener('pointerup', () => $cur.classList.remove('down'));
   const cl = () => { rx += (mx - rx) * 0.22; ry += (my - ry) * 0.22; $dot.style.transform = `translate(${mx}px,${my}px)`; $ring.style.transform = `translate(${rx.toFixed(1)}px,${ry.toFixed(1)}px)`; $hint.style.transform = `translate(${(rx + 20).toFixed(1)}px,${(ry + 16).toFixed(1)}px)`;
-    if (typeof DOTS !== 'undefined') { const k = DOTS.findIndex(d => d.classList.contains('on')); const id = k >= 0 ? SECS[k].id : 'inicio'; setHint(HINT[id] || 'cotizar este servicio'); }
+    setHint(HINT[curSec] || 'cotizar este servicio');
     if (hP < 1 || hShown !== hTarget) { hP = Math.min(1, hP + (RM ? 1 : 0.07)); const n = hTarget.length, cut = Math.round(hP * n); let out = ''; for (let i = 0; i < n; i++) out += i < cut || hTarget[i] === ' ' ? hTarget[i] : GLY[Math.random() * GLY.length | 0]; hShown = out; $hint.textContent = out; }
     requestAnimationFrame(cl); };
   requestAnimationFrame(cl); }
-// estrella guía: recorre el riel de secciones y marca dónde estás
-const $gstar = document.getElementById('gstar'), $rail = document.querySelector('#guide .rail'), $rf = document.getElementById('railFill'); let gy = null, grot = 0;
-let GEO, gDirty = true; const gMedir = () => { gDirty = false; const D = document.getElementById('dots');
-  if (!D || getComputedStyle(D).display === 'none' || !D.children.length) { GEO = null; return; }
-  const dots = [...D.querySelectorAll('i')].map(i => { const r = i.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });
-  const secs = [...document.querySelectorAll('[data-shape]')].map(s => { const r = s.getBoundingClientRect(); return r.top + scrollY + r.height / 2; });
-  const x = dots[0][0], y0 = dots[0][1], y1 = dots[dots.length - 1][1]; GEO = { dots, secs, x, y0 };
-  $rail.style.cssText = `left:${x - 0.5}px;top:${y0}px;height:${y1 - y0}px`; };
-addEventListener('resize', () => { gDirty = true; }); addEventListener('load', () => { gDirty = true; });
-if (window.ResizeObserver) new ResizeObserver(() => { gDirty = true; }).observe(document.body);
-let gRf = -1; const gl0 = () => { if (gDirty) gMedir();
-  if (GEO) { const { dots, secs, x, y0 } = GEO, H = innerHeight, c = secs.map(y => y - scrollY - H / 2);
-    let k = 0; while (k < c.length - 1 && c[k + 1] <= 0) k++; let f = 0; if (k < c.length - 1 && c[k] <= 0) f = -c[k] / (c[k + 1] - c[k]);
-    const j = Math.min(k + 1, dots.length - 1), ty = dots[k][1] + (dots[j][1] - dots[k][1]) * f; gy = gy === null ? ty : gy + (ty - gy) * 0.16;
-    grot += RM ? 0 : 0.6 + Math.abs(ty - gy) * 0.8; const h = Math.max(0, Math.round(gy - y0)); if (h !== gRf) { gRf = h; $rf.style.height = h + 'px'; }
-    $gstar.style.transform = `translate(${x}px,${gy.toFixed(1)}px) rotate(${(grot % 360).toFixed(1)}deg)`; }
-  requestAnimationFrame(gl0); };
-requestAnimationFrame(gl0);
-
 const SECS = [...document.querySelectorAll('[data-shape]')];
-const $dots = document.getElementById('dots'), $lbl = document.getElementById('shapeLbl');
-SECS.forEach(s => { const a = document.createElement('a'); a.href = '#' + s.id; a.innerHTML = `${s.dataset.label}<i></i>`; $dots.appendChild(a); });
-const DOTS = [...$dots.children];
 
 const cv = document.getElementById('net');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1826,7 +1681,7 @@ function scrollState(){
   let k = 0; while (k < c.length - 1 && c[k + 1] <= 0) k++;
   let f = 0; if (k < c.length - 1 && c[k] <= 0) f = -c[k] / (c[k + 1] - c[k]); else if (c[0] > 0) f = 0;
   sPos = k + f; const on = f < 0.5 ? k : Math.min(k + 1, SECS.length - 1);
-  if (on !== lastOn) { if (lastOn >= 0 && !reduce) { waveR = 0; if (WJ.t < 0) SND.whoosh(); } lastOn = on; DOTS.forEach((d, i) => d.classList.toggle('on', i === on)); }
+  if (on !== lastOn) { if (lastOn >= 0 && !reduce) { waveR = 0; if (WJ.t < 0) SND.whoosh(); } lastOn = on; curSec = SECS[on].id; }
   return [SECS[k].dataset.shape, SECS[Math.min(k + 1, SECS.length - 1)].dataset.shape, f];
 }
 const smooth = x => x * x * (3 - 2 * x);
@@ -1949,6 +1804,7 @@ const INTRO = {t: -1, boom: false}, WJ = {t: -1, el: null, jumped: false};
 const LENS = {x: -9999, y: -9999, tx: -9999, ty: -9999, k: 0, tk: 0, r: 150, pulse: -1, touch: false}; let WARP = 0, WT = 0, LT = HOOK.light;
 HOOK.warp = el => { if (reduce) return false; WJ.t = 0; WJ.el = el; WJ.jumped = false; SND.whoosh(); setTimeout(() => { if (WJ.el === el && !WJ.jumped) { WJ.jumped = true; window.scrollTo({top: el.getBoundingClientRect().top + scrollY, behavior: 'instant'}); } }, 900); return true; };
 function shipStep(dt){
+  if (!NAVE) return;
   const m = W < 760, dock = m ? [W - 48, H - 150] : [W - 140, H - 212], want = scrollY > H * 0.55 && !(m && SHIP.open), from = [W * (m ? 0.5 : 0.6), H * (m ? 0.32 : 0.36)];
   if (want && SP.arr <= 0) { EXL.fill(0); SP.flash = 1; SP.arrived = false; }
   SP.arr = Math.max(0, Math.min(1, SP.arr + dt * (want ? (reduce ? 9 : 1 / 2.6) : -(reduce ? 9 : 1 / 1.4))));
@@ -2025,15 +1881,11 @@ addEventListener('pointermove', e => { if (!drag) return; yawD += (e.clientX - d
 addEventListener('pointerup', () => { drag = null; });
 
 /* ================= ciclo ================= */
-const LBL = {logo: 'forma · isotipo Aurora Hub', cap: 'forma · birrete', card: 'forma · tarjeta de pago', bars: 'forma · dashboard', stars: 'forma · constelación', bell: 'forma · campana de recepción', word: 'forma · AURORA', brain: 'forma · cerebro', megaphone: 'forma · megáfono', gears: 'forma · engranajes', flow: 'forma · flujo n8n', browser: 'forma · navegador', shield: 'forma · escudo',
-  rack: 'forma · servidores', wrench: 'forma · llave', laptop: 'forma · laptop', chain: 'forma · cadena de nodos', globe: 'forma · red global'};
-let last = performance.now(), fA = 0, fN = 0, lblT = 0;
-const fmt = n => n.toLocaleString('es-PE');
+let last = performance.now(), fA = 0, fN = 0;
 function frame(now){
   const dt = Math.min(0.05, (now - last) / 1000); last = now;
   { const f = Math.min(1, dt * 9); LENS.x += (LENS.tx - LENS.x) * f; LENS.y += (LENS.ty - LENS.y) * f; LENS.k += (LENS.tk - LENS.k) * Math.min(1, dt * 5); let ex = 0; if (LENS.pulse >= 0) { LENS.pulse += dt; const q = LENS.pulse / 0.6; if (q >= 1) LENS.pulse = -1; else ex = Math.sin(q * Math.PI); } LENS.r = (coarse ? 115 : 150) * (1 + 0.75 * ex); }
   step(dt); render();
-  lblT -= dt; if (lblT <= 0) { lblT = 0.25; const s = sPos % 1 < 0.5 ? shapeA : shapeB; $lbl.textContent = `${LBL[s]} · ${fmt(N)} nodos · ${fmt(nL)} conexiones · ${fmt(nPK)} paquetes en viaje`; }
   fA += dt; fN++; if (fA >= 1) { const fps = fN / fA; fA = 0; fN = 0; if (!HQ) { if (fps < 42 && scale > 0.55) { scale = Math.max(0.55, scale - 0.1); build(); } else if (fps > 57 && scale < 1) { scale = Math.min(1, scale + 0.05); build(); } } }
   requestAnimationFrame(frame);
 }
