@@ -68,6 +68,13 @@ details.faq summary{cursor:pointer;font-weight:600;list-style:none;display:flex;
 footer{border-top:1px solid rgba(255,255,255,.08);margin-top:60px;padding:26px 0 40px;color:var(--muted);font-size:.9rem}footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}footer a{color:var(--muted)}footer .pie-serv{flex-basis:100%;font-size:.85rem}
 @media (max-width:640px){.tabla{border:0;overflow:visible}table,tbody,tr,td{display:block;min-width:0;width:100%}thead{display:none}tr{border:1px solid rgba(255,255,255,.09);border-radius:14px;margin-bottom:10px;padding:8px 0;background:var(--card)}td{border:0;padding:5px 16px}td::before{content:attr(data-label);display:block;font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}td:first-child{font-size:1.04rem;padding-top:8px}td:first-child::before{display:none}td b{white-space:normal}}
 .botones{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0}
+/* barra fija de WhatsApp: solo en celular, en guías y páginas de servicio */
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,transparent,rgba(3,9,15,.94) 35%)}
+.barra .btn{width:100%;padding:13px 20px}
+@media (min-width:861px){.barra{display:none}}
+@media (max-width:860px){body:has(.barra) footer{padding-bottom:96px}}
+header.top .btn{white-space:nowrap}
+@media (max-width:640px){header.top img{height:28px}header.top .btn{padding:9px 13px;font-size:.82rem}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
