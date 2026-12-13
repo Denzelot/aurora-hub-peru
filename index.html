@@ -67,7 +67,8 @@ nav ul a:hover{color:var(--ink)}
 .btn.sm{padding:9px 14px;font-size:13px}
 a:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--soft);outline-offset:3px}
 
-.sec{min-height:100vh;display:flex;align-items:center;padding:90px 0 60px}
+.sec{display:flex;align-items:center;padding:60px 0 40px;scroll-margin-top:8px}
+.sec.hero{min-height:640px;padding:96px 0 40px}
 .copy{max-width:520px;text-shadow:0 1px 18px rgba(3,9,15,.95)}
 .num{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--muted)}
 .num b{color:var(--mint);font-weight:500}
@@ -105,23 +106,6 @@ footer{margin-top:34px;display:flex;justify-content:space-between;gap:12px;flex-
 .copy.in h2::after,.copy.in h1::after{content:"";position:absolute;top:-4%;bottom:-4%;width:2px;left:0;background:#eafffa;box-shadow:0 0 14px 2px var(--mint),0 0 40px 6px rgba(106,123,255,.6);animation:bar 1.1s cubic-bezier(.2,.7,.2,1) forwards;opacity:0;pointer-events:none}
 @keyframes bar{0%{left:0;opacity:1}85%{opacity:1}100%{left:100%;opacity:0}}
 @media (prefers-reduced-motion:reduce){.js .copy h1,.js .copy h2{clip-path:none!important;animation:none!important}.copy h1::after,.copy h2::after{display:none}}
-/* constelación de servicios */
-.sec.wide{align-items:flex-start;padding-top:110px}
-.sec.wide .copy{max-width:640px;margin-bottom:8px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
-.chip{font:600 13px/1 var(--sans);padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(4,14,21,.7);color:var(--muted);cursor:pointer}
-.chip:hover{color:var(--ink)}
-.chip.on{color:#03121a;background:var(--mint);border-color:var(--mint)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
-.card{position:relative;text-align:left;font:inherit;color:inherit;padding:16px 16px 15px;border-radius:14px;background:rgba(4,14,21,.8);border:1px solid rgba(255,255,255,.08);cursor:pointer;transition:transform .25s,border-color .25s}
-.card::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;background:radial-gradient(240px circle at var(--mx,50%) var(--my,0%),var(--tone),transparent 65%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .3s;pointer-events:none}
-.card::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(300px circle at var(--mx,50%) var(--my,0%),color-mix(in srgb,var(--tone) 12%,transparent),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
-.card:hover,.card:focus-visible{transform:translateY(-3px)}
-.card:hover::before,.card:hover::after,.card:focus-visible::before{opacity:1}
-.card .g{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--tone)}
-.card h3{font-size:17px;margin:7px 0 5px;line-height:1.2;font-weight:600}
-.card p{font-size:13.5px;line-height:1.45;color:var(--muted);margin:0}
-.card.hide{display:none}
 dialog{max-width:520px;width:calc(100% - 32px);background:#06121b;color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:0 30px 80px -20px rgba(0,0,0,.8),0 0 60px -20px rgba(44,245,200,.35)}
 dialog::backdrop{background:rgba(2,6,10,.72)}
 dialog h3{font-size:24px;margin:6px 0 8px;line-height:1.15}
@@ -211,7 +195,6 @@ form.ch-f{display:flex;gap:8px;margin:0;padding:10px 12px 12px;border-top:1px so
 #mmenu{position:fixed;inset:0;z-index:4;padding:78px 20px 28px;overflow-y:auto;background:rgba(3,9,15,.97);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}#mmenu[hidden]{display:none}#mmenu ol{list-style:none;margin:0;padding:0;counter-reset:m}#mmenu li a{display:flex;align-items:baseline;gap:14px;padding:13px 4px;border-bottom:1px solid rgba(255,255,255,.07);font-size:21px;font-weight:600;text-decoration:none;color:var(--ink)}#mmenu li a::before{counter-increment:m;content:counter(m,decimal-leading-zero);font:500 11px var(--mono);letter-spacing:.14em;color:var(--mint)}#mmenu li a:active{color:var(--mint)}#mmenu .mx{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}#mmenu li.sub a{font-size:16px;font-weight:500;padding:9px 4px 9px 30px;color:var(--soft)}#mmenu li.sub a::before{content:"→";counter-increment:none;font-size:13px}#mmenu .mx .btn{flex:1 1 140px;justify-content:center}
 
 body.mopen{overflow:hidden}
-.card{will-change:transform;transition:transform .2s ease-out,border-color .25s}
 /* cursor de luz */
 html.cc,html.cc *{cursor:none!important}
 html.cc input,html.cc textarea{cursor:text!important}
@@ -233,24 +216,11 @@ html.cc dialog a,html.cc dialog button{cursor:pointer!important}
 .wa:hover,.wa:focus-visible{animation:none;color:#fff;background:radial-gradient(circle at 50% 42%,rgba(44,245,200,.5),rgba(4,14,21,.85) 72%);border-color:#2cf5c8;box-shadow:0 0 0 1px rgba(44,245,200,.65),0 0 30px 6px rgba(44,245,200,.6),0 0 74px 16px rgba(106,123,255,.38);transform:scale(1.1)}
 .wa:hover svg{filter:drop-shadow(0 0 8px rgba(234,255,250,.95))}
 @media (prefers-reduced-motion:reduce){.wa{animation:none}}
-@media (max-width:760px){
-  .sec.wide{padding-top:84px;align-items:flex-start}
-  .grid{grid-template-columns:1fr 1fr;gap:8px}
-  .card{padding:13px}
-  .card p{display:none}
-  .card h3{font-size:15px}
-  .quiz{padding:16px}
-  nav ul{display:none}
-  .mnu{display:inline-grid}
-  .sec{align-items:flex-end;padding:52vh 0 48px;min-height:100vh}
-  .sec.hero{padding-top:44vh}
-  .copy{max-width:none}
-}
-.faq{display:grid;gap:10px;margin-top:6px}
+.faq{display:grid;gap:7px;margin-top:6px}
 .faq details{border:1px solid var(--line);border-radius:12px;background:rgba(4,14,21,.72);padding:0 16px}
-.faq summary{cursor:pointer;list-style:none;font-weight:600;font-size:15.5px;padding:14px 26px 14px 0;position:relative}
+.faq summary{cursor:pointer;list-style:none;font-weight:600;font-size:15.5px;padding:11px 26px 11px 0;position:relative}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:'+';position:absolute;right:0;top:12px;font-size:20px;color:var(--mint);transition:transform .2s}
+.faq summary::after{content:'+';position:absolute;right:0;top:9px;font-size:20px;color:var(--mint);transition:transform .2s}
 .faq details[open] summary::after{transform:rotate(45deg)}
 .faq details p{margin:0 0 14px;color:var(--muted);font-size:14.5px;line-height:1.5}
 
@@ -264,16 +234,6 @@ html.cc .faq summary{cursor:pointer!important}
 .sec[data-tone="2"] .hl{background-image:linear-gradient(90deg,#ff66b2,#ff8cc4 30%,#ff4fa3 55%,#b892ff 78%,#ff66b2);filter:drop-shadow(0 0 4px rgba(255,255,255,.4)) drop-shadow(0 0 16px rgba(255,79,163,.6)) drop-shadow(0 0 34px rgba(255,79,163,.3))}
 .sec[data-tone="3"] .hl{background-image:linear-gradient(90deg,#b892ff,#ff66b2 30%,#8e9bff 55%,#b892ff 78%,#ff66b2);filter:drop-shadow(0 0 4px rgba(255,255,255,.4)) drop-shadow(0 0 16px rgba(184,146,255,.6)) drop-shadow(0 0 34px rgba(184,146,255,.3))}
 @media (prefers-reduced-motion:reduce){.hl{animation:none}}
-/* precios de referencia */
-.precios{margin-top:18px;border:1px solid var(--line);border-radius:16px;padding:16px;background:rgba(4,14,21,.72)}
-.pr-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:12px}.pr-h b{font-size:17px}.pr-h span{font-size:13.5px;color:var(--muted)}.pr-h a{color:var(--mint)}
-.pr-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.pr{display:flex;flex-direction:column;gap:2px;padding:12px 13px;border-radius:12px;border:1px solid rgba(255,255,255,.08);background:rgba(2,9,14,.6);color:inherit;text-decoration:none;transition:border-color .25s,transform .25s}
-.pr:hover{border-color:var(--mint);transform:translateY(-2px)}
-.pr span{font-size:14px;font-weight:600;line-height:1.25;min-height:2.5em}.pr small{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:4px}
-.pr b{font-size:24px;letter-spacing:-.02em;background:linear-gradient(90deg,#3dfbd2,#8e9bff);-webkit-background-clip:text;background-clip:text;color:transparent}.pr i{font-style:normal;font-size:12px;color:var(--muted)}
-@media (max-width:900px){.pr-g{grid-template-columns:1fr 1fr}}
-
 /* aviso de cookies (informativo): línea fina abajo, sin tapar botones */
 .ck{position:fixed;left:0;right:0;bottom:0;z-index:9;display:flex;align-items:center;justify-content:center;gap:12px;padding:5px 12px;border-top:1px solid var(--line);background:rgba(4,14,21,.95);font-size:12px;line-height:1.3;color:var(--ink);opacity:0;transform:translateY(100%);transition:opacity .4s,transform .4s;pointer-events:none}
 .ck.on{opacity:1;transform:none;pointer-events:auto}.ck button{flex:none;font:600 12px/1 var(--sans);padding:7px 11px;border-radius:999px;border:1px solid var(--mint);background:transparent;color:var(--ink);cursor:pointer}
@@ -281,40 +241,80 @@ html.cc .faq summary{cursor:pointer!important}
 @media (max-width:640px){.ck{justify-content:space-between;font-size:11.5px}}
 /* nave asistente: se muestra solo con el interruptor NAVE del script */
 html:not(.con-nave) :is(#shipBtn,.bubble,#chat){display:none}
+/* portada compacta (13/12/2026) */
+nav{background:linear-gradient(to bottom,rgba(3,9,15,.96) 55%,rgba(3,9,15,0))}
+.sec.wide{align-items:flex-start}
+.sec.wide .copy{max-width:720px}
+.sec h2{font-size:clamp(28px,3.1vw,40px);margin:6px 0 10px}
+.desde{margin:18px 0 0;font-size:13.5px;color:var(--muted);max-width:500px}.copy p.desde{font-size:13.5px;margin:18px 0 0;color:var(--muted)}.desde b{color:var(--ink);font-weight:600}
+.anc{display:block;height:0}
+.svc-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:8px}
+.svc-c{display:flex;flex-direction:column;gap:6px;padding:16px 18px;border-radius:14px;background:rgba(4,14,21,.85);border:1px solid rgba(255,255,255,.08);text-decoration:none;color:inherit;transition:border-color .25s,transform .25s}
+.svc-c:hover{border-color:var(--mint);transform:translateY(-3px)}
+.svc-c h3{margin:0;font-size:17px;line-height:1.25}
+.svc-c p{margin:0;font-size:13.5px;line-height:1.45;color:var(--muted)}
+.svc-c b{margin-top:auto;padding-top:4px;font-size:23px;letter-spacing:-.02em;color:var(--mint)}
+.svc-c b small{font-size:12.5px;font-weight:500;letter-spacing:0;color:var(--muted)}
+.svc-c i{font-style:normal;font-size:12px;line-height:1.4;color:var(--muted)}
+.svc-c span{font-weight:600;font-size:13px;color:var(--soft)}
+.svc-n{margin:12px 0 0;font-size:13px;color:var(--muted);text-shadow:0 1px 12px var(--bg)}.svc-n a{color:var(--mint);white-space:nowrap}
+.mas{margin-top:10px;border:1px solid var(--line);border-radius:12px;background:rgba(4,14,21,.82);padding:0 16px}
+.mas summary{cursor:pointer;list-style:none;font-weight:600;font-size:15px;padding:12px 26px 12px 0;position:relative}
+.mas summary::-webkit-details-marker{display:none}
+.mas summary::after{content:'+';position:absolute;right:0;top:9px;font-size:20px;color:var(--mint)}.mas[open] summary::after{content:'–'}
+.mas-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px 18px;padding:2px 0 16px}
+.mas-g h4{margin:0 0 4px;font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.mas-g button{display:block;width:100%;text-align:left;background:none;border:0;padding:5px 0;color:var(--ink);font:500 14px/1.35 var(--sans);cursor:pointer}
+.mas-g button:hover{color:var(--mint);text-decoration:underline}
+.strip .steps{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:4px 0 0}
+.strip .steps li{display:block;background:rgba(4,14,21,.82);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:12px 14px}
+.strip .steps li::before{display:block;margin-bottom:2px}
+.strip .steps b{display:block;font-size:16px}.strip .steps span{display:block;font-size:13px;line-height:1.4}
+#diagnostico .copy,#contacto .copy,#preguntas .copy{max-width:560px}
+.quiz .opts{grid-template-columns:1fr 1fr}
+#form{grid-template-columns:1fr 1fr}#form label:nth-of-type(3),#form label:nth-of-type(4),#form button{grid-column:1/-1}
+#form textarea{min-height:72px}
 /* portafolio */
-.pfs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px;width:100%}
-.pf{display:flex;flex-direction:column;border-radius:16px;overflow:hidden;background:rgba(4,14,21,.82);border:1px solid rgba(255,255,255,.08)}
-.pf-big{grid-column:1/-1;display:grid;grid-template-columns:1.15fr 1fr}
+.pfs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px;width:100%}
+.pf{display:flex;flex-direction:column;border-radius:16px;overflow:hidden;background:rgba(4,14,21,.85);border:1px solid rgba(255,255,255,.08)}
+.pf-big{grid-column:1/-1;display:grid;grid-template-columns:1.05fr 1fr}
 .pf-m{display:grid;background:#02070b}.pf-m img,.pf-m video{width:100%;height:100%;object-fit:cover;aspect-ratio:16/10;display:block}
-.pf-m.two{grid-template-rows:1fr 1fr}
-.pf-m.vids{grid-template-columns:1fr 1fr;gap:2px}.pf-m.vids video{aspect-ratio:8/10}
-.pf-ph{aspect-ratio:16/10;display:grid;place-items:center;background:radial-gradient(circle at 30% 30%,rgba(125,139,255,.35),transparent 60%),radial-gradient(circle at 75% 70%,rgba(255,79,163,.28),transparent 60%),#050c14}
-.pf-ph span{font:600 34px/1 var(--sans);letter-spacing:-.02em;color:#eefcf8;opacity:.85}
-.pf-b{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px}
+.pf-big .pf-m img{height:0;min-height:100%;aspect-ratio:auto}
+.pf-b{padding:16px 18px 18px;display:flex;flex-direction:column;gap:9px}
 .pf-k{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.pf h3{margin:0;font-size:21px;letter-spacing:-.01em}
-.pf-b>p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.5}
-.pf-kpi{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0}
-.pf-kpi div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:rgba(44,245,200,.05)}
+.pf h3{margin:0;font-size:20px;letter-spacing:-.01em;line-height:1.2}
+.pf-b>p{margin:0;color:var(--muted);font-size:14px;line-height:1.5}
+.pf-kpi{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 0}
+.pf-kpi div{border:1px solid var(--line);border-radius:12px;padding:8px 11px;background:rgba(44,245,200,.05)}
 .pf-kpi .w{grid-column:1/-1}
-.pf-kpi b{display:block;font-size:24px;letter-spacing:-.02em;color:var(--ink)}.pf-kpi span{font-size:12.5px;color:var(--muted)}
-.pf-h{margin:0}.pf-h li{font-size:14px}
-.pf .pf-d{margin:0;font-size:14px;color:var(--soft);border-left:2px solid var(--mint);padding-left:10px}
-.pf-t{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:2px 0 0;padding:0}
-.pf-t li{font:600 11.5px/1 var(--sans);padding:6px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.pf-kpi b{display:block;font-size:22px;letter-spacing:-.02em;color:var(--ink);line-height:1.25}.pf-kpi span{display:block;font-size:12px;line-height:1.4;color:var(--muted)}
 .pf-st{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
-@media (max-width:760px){.pfs{grid-template-columns:1fr}.pf-big{display:flex}.pf-kpi b{font-size:21px}}
-.lab{margin-top:26px;width:100%}.lab-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:12px}
-.lab-h b{font-size:20px;letter-spacing:-.01em}.lab-h span{color:var(--muted);font-size:14.5px}
-.lab-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
-.lab-i{display:flex;flex-direction:column;gap:4px;padding:0 0 14px;border-radius:14px;overflow:hidden;text-decoration:none;color:inherit;background:rgba(4,14,21,.82);border:1px solid rgba(255,255,255,.08);transition:border-color .25s,transform .25s}
-.lab-i:hover{border-color:var(--mint);transform:translateY(-2px)}
-.lab-i img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;display:block;margin-bottom:8px}
-.lab-k,.lab-i b,.lab-i small,.lab-i i{padding:0 14px}.lab-k{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.lab-i b{font-size:17px}.lab-i small{color:var(--muted);font-size:13px;line-height:1.4}.lab-i i{font-style:normal;font-weight:600;font-size:13px;color:var(--mint);margin-top:4px}
-@media (max-width:760px){.lab-g{grid-template-columns:1fr 1fr}.lab-i small{display:none}}
+.pf-mini{display:grid;grid-template-columns:200px 1fr}
+.pf-mini .pf-m img{height:100%;aspect-ratio:16/11}
+.pf-mini .pf-b{padding:12px 14px;gap:6px;justify-content:center}.pf-mini h3{font-size:15.5px}.pf-mini .pf-k{font-size:10px}
+.pf-links{display:flex;gap:6px 20px;flex-wrap:wrap}
+.pf-mas{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:14px;width:100%}
+@media (max-width:1000px){.pf-mini{display:flex}.pf-mini .pf-m img{aspect-ratio:16/10}.pf-big{display:flex}.pf-big .pf-m img{height:auto;min-height:0;aspect-ratio:16/9}}
+@media (max-width:760px){.pf-big{display:flex}.pf-big .pf-m img{height:auto;min-height:0;aspect-ratio:16/9}.pf-big .pf-b>p{display:none}.pf-kpi b{font-size:19px}
+.pf-mini{display:grid;grid-template-columns:112px 1fr;grid-column:1/-1}.pf-mini .pf-m img{aspect-ratio:auto;height:0;min-height:100%}}
+/* fin portafolio */
+/* celular: sin secciones a pantalla completa */
+.site-foot{padding:32px 16px 52px}.site-foot .in{grid-template-columns:1.25fr 1fr 1.35fr .95fr}.site-foot ul{gap:5px;font-size:14px}.site-foot ul.dos{grid-template-columns:1fr 1fr;column-gap:14px;align-content:start}.legal{margin-top:20px}
+@media (max-width:760px){
+  nav ul{display:none}
+  .mnu{display:inline-grid}
 
-.pf-mas{display:flex;justify-content:center;margin-top:18px;width:100%}
+  .sec{padding:52px 0 28px}
+  .sec.hero{min-height:0;padding:max(190px,31vh) 0 32px}
+  .copy{max-width:none}
+  .quiz{padding:16px}
+  .quiz .opts{grid-template-columns:1fr}
+  .svc-g{grid-template-columns:1fr 1fr;gap:8px}
+  .svc-c{padding:12px;gap:5px}.svc-c p{display:none}.svc-c h3{font-size:14.5px}.svc-c b{font-size:19px}.svc-c i{font-size:11px}
+  .strip .steps{grid-template-columns:1fr 1fr;gap:8px}
+  #form{grid-template-columns:1fr}#form label{grid-column:1/-1}
+}
+@media (max-width:900px){.site-foot .in{grid-template-columns:1fr 1fr;gap:22px}.site-foot .in>div:first-child,.site-foot .in>div:nth-child(2),.site-foot .in>div:nth-child(3){grid-column:1/-1}.site-foot .in>div:nth-child(2) ul{grid-template-columns:1fr 1fr;column-gap:14px}}
 </style>
 <!-- Vercel Web Analytics -->
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
@@ -986,81 +986,57 @@ window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);
 <section class="sec hero" id="inicio" data-shape="word" data-tone="-1" data-label="Inicio"><div class="wrap"><div class="copy">
   <div class="eyebrow">Tecnología y marketing · Lima, Perú</div>
   <h1>Tecnología que <span class="hl">enciende tu negocio.</span></h1>
-  <p class="lead">IA, publicidad, automatización con n8n y Kommo, webs y apps, pagos online, datos, ciberseguridad y soporte técnico. Todo conectado, como una sola luz.</p>
-  <div class="cta"><a class="btn primary mag" href="#diagnostico">Hacer el diagnóstico</a><a class="btn" href="#servicios">Ver los 25 servicios</a></div>
+  <p class="lead">Páginas web, WhatsApp con IA y anuncios para que te escriban y te compren.</p>
+  <div class="cta"><a class="btn primary mag" href="#contacto" data-wa="Hola Aurora Hub Perú, quiero cotizar mi proyecto." data-where="portada-hero">Cotizar por WhatsApp</a><a class="btn" href="#servicios">Ver servicios y precios</a></div>
+  <p class="desde">Webs desde <b>S/ 299</b> · Chatbot de WhatsApp con IA desde <b>S/ 249 al mes</b> · Meta Ads desde <b>S/ 750 al mes</b>. Precios sin IGV.</p>
 </div></div></section>
-
-<section class="sec" id="crecer" data-shape="brain" data-tone="0" data-label="Crecer"><div class="wrap"><div class="copy">
-  <div class="num"><b>01</b> / 04<span class="cat t0">Crecer</span></div>
-  <h2>Más clientes con <span class="hl">IA, anuncios y webs</span></h2>
-  <p>Asistentes que atienden tu WhatsApp a toda hora, campañas con cada sol medido, webs que venden y presencia en Google. Todo conectado para que te escriban y te compren.</p>
-  <ul class="list"><li><span><a href="/servicios/chatbot-whatsapp-ia/">Chatbot de WhatsApp con IA</a>: responde, toma pedidos y agenda citas</span></li><li><span><a href="/servicios/meta-ads/">Publicidad en Meta, TikTok y Google</a> conectada a tu WhatsApp</span></li><li><span><a href="/servicios/diseno-web/">Webs, tiendas online y apps</a> rápidas y con tu marca</span></li><li><span><a href="/servicios/seo-google-maps/">SEO y Google Maps</a> para que te encuentren</span></li><li><span>Contenido con IA, email marketing, branding y talleres</span></li></ul>
-  <a class="more" href="#servicios" data-grupo="Crecer">Ver los 9 servicios de Crecer →</a> <a class="more" href="#diagnostico" style="margin-left:14px">¿Por dónde empiezo? Diagnóstico gratis&nbsp;→</a>
-</div></div></section>
-
-<section class="sec" id="automatizar" data-shape="flow" data-tone="1" data-label="Automatizar"><div class="wrap"><div class="copy">
-  <div class="num"><b>02</b> / 04<span class="cat t1">Automatizar</span></div>
-  <h2>Tu negocio <span class="hl">en piloto automático</span></h2>
-  <p>Las tareas repetitivas se hacen solas: cada mensaje, lead, pago y venta pasa por el camino correcto, y ves tus números en un solo tablero.</p>
-  <ul class="list"><li><span><a href="/servicios/automatizacion-n8n-kommo/">Automatización con n8n y Kommo CRM</a>: flujos, embudos y salesbots</span></li><li><span>Pagos online con Culqi, Izipay, Niubiz, Mercado Pago y Yape</span></li><li><span>Integración entre tienda, CRM, facturación y hojas</span></li><li><span>Bases de datos y dashboards de ventas, stock y metas</span></li><li><span>Soluciones para restaurantes, hoteles y academias (reservas, punto de venta y Moodle)</span></li></ul>
-  <a class="more" href="#servicios" data-grupo="Automatizar">Ver los 6 servicios de Automatizar →</a> <a class="more" href="#diagnostico" style="margin-left:14px">¿Por dónde empiezo? Diagnóstico gratis&nbsp;→</a>
-</div></div></section>
-
-<section class="sec" id="proteger" data-shape="shield" data-tone="2" data-label="Proteger"><div class="wrap"><div class="copy">
-  <div class="num"><b>03</b> / 04<span class="cat t2">Proteger</span></div>
-  <h2>Seguridad, nube <span class="hl">y TI en regla</span></h2>
-  <p>Protegemos tu información de virus, ransomware y robos, llevamos tus sistemas a la nube y dejamos estable la base de tu oficina.</p>
-  <ul class="list"><li><span>Antivirus empresarial, firewall, cifrado y respaldos verificados</span></li><li><span>Migración a Google Cloud, AWS o Azure sin cortes</span></li><li><span>Licencias originales, instaladas y activadas</span></li><li><span>Redes, wifi, correo corporativo y cámaras de seguridad</span></li></ul>
-  <a class="more" href="#servicios" data-grupo="Proteger">Ver los 4 servicios de Proteger →</a> <a class="more" href="#diagnostico" style="margin-left:14px">¿Por dónde empiezo? Diagnóstico gratis&nbsp;→</a>
-</div></div></section>
-
-<section class="sec" id="soporte" data-shape="wrench" data-tone="2" data-label="Soporte"><div class="wrap"><div class="copy">
-  <div class="num"><b>04</b> / 04<span class="cat t2">Soporte</span></div>
-  <h2>Soporte, <span class="hl">mantenimiento y asesoría</span></h2>
-  <p>Resolvemos a distancia en minutos o con visita cuando hace falta. Y si vas a comprar equipos, te decimos qué conviene según tu trabajo y presupuesto.</p>
-  <ul class="list"><li><span><a href="/servicios/soporte-tecnico-remoto/">Soporte técnico remoto</a> para equipos con Windows</span></li><li><span><a href="/diagnostico/">Diagnóstico remoto de tu PC</a> con informe completo</span></li><li><span>Reparación, formateo, SSD y RAM</span></li><li><span>Planes de mantenimiento mensual y asesoría de compra</span></li></ul>
-  <a class="more" href="#servicios" data-grupo="Soporte">Ver los 4 servicios de Soporte →</a> <a class="more" href="#diagnostico" style="margin-left:14px">¿Por dónde empiezo? Diagnóstico gratis&nbsp;→</a>
-</div></div></section>
-
-<section class="sec" id="diagnostico" data-shape="laptop" data-tone="-1" data-label="Diagnóstico"><div class="wrap"><div class="copy">
-  <div class="num">Diagnóstico en 1 minuto</div>
-  <h2>¿Qué necesita <span class="hl">tu negocio?</span></h2>
-  <p>Responde 4 preguntas y te decimos por dónde empezar.</p>
-  <div class="quiz" id="quiz" aria-live="polite"></div>
-</div></div></section>
-
-<section class="sec wide" id="servicios" data-shape="stars" data-tone="-1" data-label="Servicios"><div class="wrap">
-  <div class="copy">
-    <div class="num">Constelación de servicios</div>
-    <h2>25 estrellas, <span class="hl">un solo cielo.</span></h2>
-    <p>Elige un grupo o toca un servicio para ver qué incluye.</p>
-    <p><a class="more" href="/servicios/">Los 6 servicios con página, precio desde y plazo →</a> · <a class="more" href="/guias/">Guías de precios →</a></p>
-  </div>
-  <div class="chips" id="chips" role="group" aria-label="Filtrar servicios"></div>
-  <div class="grid" id="grid"><button type="button" class="card" data-g="Crecer" data-i="0" style="--tone:#2cf5c8"><span class="g">Crecer</span><h3>IA y chatbots</h3><p>Asistentes que atienden en WhatsApp, web y redes a cualquier hora, con la información de tu negocio.</p></button><button type="button" class="card" data-g="Crecer" data-i="1" style="--tone:#2cf5c8"><span class="g">Crecer</span><h3>Contenido con IA</h3><p>Imágenes, videos y textos para tus redes producidos con IA y revisados por personas.</p></button><button type="button" class="card" data-g="Crecer" data-i="2" style="--tone:#2cf5c8"><span class="g">Crecer</span><h3>Publicidad en Meta, TikTok y Google</h3><p>Campañas medidas al sol, que llevan clientes a tu WhatsApp o tienda.</p></button><button type="button" class="card" data-g="Crecer" data-i="3" style="--tone:#2cf5c8"><span class="g">Crecer</span><h3>Webs y tiendas online</h3><p>Tu local abierto en internet: rápido, claro y hecho para que te escriban o compren.</p></button><button type="button" class="card" data-g="Crecer" data-i="4" style="--tone:#2cf5c8"><span class="g">Crecer</span><h3>Apps móviles</h3><p>Apps para Android e iOS con tu marca: reservas, delivery, fidelización o uso interno.</p></button><button type="button" class="card" data-g="Crecer" data-i="5" style="--tone:#2cf5c8"><span class="g">Crecer</span><h3>SEO y Google Maps</h3><p>Que te encuentren cuando buscan lo que vendes: en Google, en Maps y en los asistentes de IA.</p></button><button type="button" class="card" data-g="Crecer" data-i="6" style="--tone:#2cf5c8"><span class="g">Crecer</span><h3>Email marketing</h3><p>Correos que traen de vuelta a tus clientes: campañas y secuencias que se envían solas.</p></button><button type="button" class="card" data-g="Crecer" data-i="7" style="--tone:#2cf5c8"><span class="g">Crecer</span><h3>Branding y diseño</h3><p>Una marca que se reconoce a primera vista: logo, colores y piezas listas para usar.</p></button><button type="button" class="card" data-g="Crecer" data-i="8" style="--tone:#2cf5c8"><span class="g">Crecer</span><h3>Talleres y capacitación</h3><p>Aprende a usar IA, Meta Ads o WhatsApp en tu negocio, en vivo y con casos reales.</p></button><button type="button" class="card" data-g="Automatizar" data-i="9" style="--tone:#7d8bff"><span class="g">Automatizar</span><h3>Automatizaciones</h3><p>Robots digitales que hacen las tareas repetitivas mientras tu equipo vende.</p></button><button type="button" class="card" data-g="Automatizar" data-i="10" style="--tone:#7d8bff"><span class="g">Automatizar</span><h3>n8n y Kommo</h3><p>Flujos en n8n y un Kommo configurado para que ningún lead se quede sin respuesta.</p></button><button type="button" class="card" data-g="Automatizar" data-i="11" style="--tone:#7d8bff"><span class="g">Automatizar</span><h3>Integración de programas</h3><p>Hacemos que tus programas se hablen: tienda, CRM, facturación y hojas en sincronía.</p></button><button type="button" class="card" data-g="Automatizar" data-i="12" style="--tone:#7d8bff"><span class="g">Automatizar</span><h3>Pasarelas de pago</h3><p>Cobra con tarjeta, Yape o transferencia, con confirmación automática de cada venta.</p></button><button type="button" class="card" data-g="Automatizar" data-i="13" style="--tone:#7d8bff"><span class="g">Automatizar</span><h3>Bases de datos</h3><p>De hojas desordenadas a una base ordenada, segura y fácil de consultar.</p></button><button type="button" class="card" data-g="Automatizar" data-i="14" style="--tone:#7d8bff"><span class="g">Automatizar</span><h3>Dashboards e inteligencia de negocio</h3><p>Ventas, stock y metas en una sola pantalla, actualizadas en tiempo real.</p></button><button type="button" class="card" data-g="Proteger" data-i="15" style="--tone:#ff4fa3"><span class="g">Proteger</span><h3>Ciberseguridad</h3><p>Blindamos tu empresa contra virus, ransomware y robo de información.</p></button><button type="button" class="card" data-g="Proteger" data-i="16" style="--tone:#ff4fa3"><span class="g">Proteger</span><h3>Migración a la nube</h3><p>Tus archivos y sistemas en Google Cloud, AWS o Azure, accesibles desde cualquier lugar.</p></button><button type="button" class="card" data-g="Proteger" data-i="17" style="--tone:#ff4fa3"><span class="g">Proteger</span><h3>Licencias de software</h3><p>Software original, instalado y activado, para trabajar en regla.</p></button><button type="button" class="card" data-g="Proteger" data-i="18" style="--tone:#ff4fa3"><span class="g">Proteger</span><h3>Redes y servicios TI</h3><p>La infraestructura de tu oficina estable: redes, wifi, correo y servidores.</p></button><button type="button" class="card" data-g="Soporte" data-i="19" style="--tone:#ff86c0"><span class="g">Soporte</span><h3>Soporte técnico remoto</h3><p>Nos conectamos de forma segura a tu equipo y lo resolvemos en minutos, sin que salgas de tu oficina.</p></button><button type="button" class="card" data-g="Soporte" data-i="20" style="--tone:#ff86c0"><span class="g">Soporte</span><h3>Servicio técnico de computadoras</h3><p>Diagnóstico honesto y reparación rápida, en taller o a domicilio.</p></button><button type="button" class="card" data-g="Soporte" data-i="21" style="--tone:#ff86c0"><span class="g">Soporte</span><h3>Mantenimiento mensual</h3><p>Un plan que cuida tus sistemas antes de que fallen: monitoreo, actualizaciones y soporte prioritario.</p></button><button type="button" class="card" data-g="Soporte" data-i="22" style="--tone:#ff86c0"><span class="g">Soporte</span><h3>Asesoría en equipos de cómputo</h3><p>Compra lo que necesitas, ni más ni menos, según tu trabajo y presupuesto.</p></button><button type="button" class="card" data-g="Industrias" data-i="23" style="--tone:#b892ff"><span class="g">Industrias</span><h3>Restaurantes, hoteles y turismo</h3><p>Reservas, pedidos, punto de venta y canales como Booking o Airbnb, conectados en un solo sistema.</p></button><button type="button" class="card" data-g="Industrias" data-i="24" style="--tone:#b892ff"><span class="g">Industrias</span><h3>Academias virtuales (Moodle)</h3><p>Tu propia plataforma de cursos: clases, exámenes, certificados y seguimiento de alumnos.</p></button></div>
-  <div class="precios" id="precios" aria-labelledby="precios-t"><div class="pr-h"><b id="precios-t">Precios de referencia</b><span>En soles, sin IGV. El precio final depende de tu proyecto: te lo confirmamos en el diagnóstico gratis. <a href="/guias/">¿Cómo se compara con el mercado? Lee nuestras guías →</a></span></div><div class="pr-g"><a class="pr" href="#" data-wa="Hola Aurora Hub Perú, quiero cotizar una landing simple de S/ 299."><span>Landing simple</span><small>pago único</small><b>S/ 299</b><i>1 página con botón a WhatsApp</i></a><a class="pr" href="#" data-wa="Hola Aurora Hub Perú, quiero cotizar un chatbot de WhatsApp con IA."><span>Chatbot de WhatsApp con IA</span><small>al mes · mín. 3 meses</small><b>S/ 249</b><i>o desde S/ 1,800 en pago único</i></a><a class="pr" href="#" data-wa="Hola Aurora Hub Perú, quiero cotizar una web corporativa."><span>Web corporativa</span><small>desde</small><b>S/ 1,900</b><i>hasta 5 páginas</i></a><a class="pr" href="#" data-wa="Hola Aurora Hub Perú, quiero cotizar la gestión de Meta Ads."><span>Gestión de Meta Ads</span><small>desde · al mes</small><b>S/ 750</b><i>la publicidad se paga aparte</i></a><a class="pr" href="#" data-wa="Hola Aurora Hub Perú, quiero cotizar SEO local y Google Maps."><span>SEO local y Google Maps</span><small>desde</small><b>S/ 350</b><i>o desde S/ 390 al mes con gestión</i></a><a class="pr" href="/diagnostico/"><span>Diagnóstico remoto de tu PC</span><small>pago único</small><b>S/ 49</b><i>con informe completo</i></a></div></div>
-</div></section>
 
 <section class="sec wide" id="proyectos" data-shape="browser" data-tone="-1" data-label="Proyectos"><div class="wrap">
   <div class="copy">
     <div class="num">Portafolio</div>
     <h2>Proyectos que <span class="hl">ya brillan.</span></h2>
-    <p>Webs, campañas, automatizaciones y video para marcas peruanas. Resultados reales, con permiso de cada cliente.</p>
+    <p>Resultados reales, con permiso de cada cliente.</p>
   </div>
-  <div class="pfs"><article class="pf pf-big" id="caso-abeejita"><div class="pf-m two"><img src="assets/portafolio/web-abeejita.webp" alt="Web de Abeejita en computadora y celular" width="960" height="600" loading="lazy" decoding="async"><img src="assets/portafolio/ads-abeejita.webp" alt="Anuncios de Abeejita para Meta" width="960" height="600" loading="lazy" decoding="async"></div><div class="pf-b"><div class="pf-k">Abeejita · Miel cruda de Oxapampa · Venta por WhatsApp</div><h3>Un sistema de ventas que trabaja día y noche</h3><p>Web de marca, campañas en Meta Ads y un asistente con IA en WhatsApp que atiende, cotiza, toma pedidos y avisa al equipo por Telegram. Todo conectado a Kommo y n8n.</p><div class="pf-kpi"><div><b>+500</b><span>ventas</span></div><div><b>+4,000</b><span>leads por WhatsApp desde anuncios</span></div><div><b>266 mil</b><span>personas alcanzadas</span></div><div><b>S/ 1.03</b><span>por lead, en promedio</span></div><div class="w"><b>129 pedidos · S/ 8,013</b><span>en ventas en los primeros 3 meses de campaña, con +2,300 leads y S/ 1,932 de inversión en anuncios</span></div></div><ul class="list pf-h"><li>Web de marca con animaciones al hacer scroll</li><li>Campañas en Meta Ads: ventas, granel para negocios, públicos similares y retargeting</li><li>Asistente con IA en WhatsApp (n8n + Claude) con memoria, catálogo y paso a una persona</li><li>Kommo CRM con embudo de ventas por etapas</li><li>Pedidos registrados en base de datos con precios validados</li><li>Alertas de pedidos por Telegram y alertas de error al equipo</li></ul><p class="pf-d">Un carrusel para juguerías y cafés trajo un pedido de 2 baldes de 30 kg y polen: S/ 1,930 + IGV.</p><ul class="pf-t"><li>Web</li><li>Meta Ads</li><li>IA y chatbots</li><li>Kommo</li><li>n8n</li><li>Telegram</li></ul><a class="more" href="https://www.abeejitamiel.com/" target="_blank" rel="noopener">Ver la web ↗</a></div></article><article class="pf" id="caso-canepa"><div class="pf-m"><img src="assets/portafolio/web-canepa.webp" alt="Web de Canepa &amp; Girbau en computadora y celular" width="960" height="600" loading="lazy" decoding="async"></div><div class="pf-b"><div class="pf-k">Canepa &amp; Girbau · Café de especialidad · Desde 1955</div><h3>Café de origen con presencia de marca de lujo</h3><p>Web con tienda y la historia de origen del café, más una serie de anuncios para Meta con el empaque original como protagonista: claroscuro, verde botella y cobre.</p><ul class="pf-t"><li>Web</li><li>Meta Ads</li><li>Contenido</li></ul><a class="more" href="https://canepagirbau.com/" target="_blank" rel="noopener">Ver la web ↗</a></div></article><article class="pf" id="caso-aura"><div class="pf-m"><img src="assets/portafolio/web-aura.webp" alt="Web de Aura en computadora y celular" width="960" height="600" loading="lazy" decoding="async"></div><div class="pf-b"><div class="pf-k">Aura · Agencia de branding e influencia</div><h3>Marcas con algo que decir</h3><p>Web de agencia con escenas a pantalla completa, transiciones al hacer scroll, sección de talentos y servicios.</p><ul class="pf-t"><li>Web</li><li>Meta Ads</li></ul><a class="more" href="https://somosauraperu.com/" target="_blank" rel="noopener">Ver la web ↗</a></div></article></div>
-  <div class="pf-mas"><a class="btn" href="/proyectos/">Ver los 16 proyectos y el Laboratorio de diseño →</a></div>
-  <script>(()=>{const vs=document.querySelectorAll(".pf-m video");const near=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.poster=x.target.dataset.poster;near.unobserve(x.target)}}),{rootMargin:"800px"});vs.forEach(v=>near.observe(v));if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const io=new IntersectionObserver(es=>es.forEach(x=>{const v=x.target;if(x.isIntersecting){v.preload="auto";v.play().catch(()=>{})}else v.pause()}),{threshold:.25});vs.forEach(v=>io.observe(v))})()</script>
+  <div class="pfs"><article class="pf pf-big" id="caso-abeejita"><div class="pf-m"><img src="assets/portafolio/web-abeejita.webp" alt="Web de Abeejita en computadora y celular" width="960" height="600" loading="lazy" decoding="async"></div><div class="pf-b"><div class="pf-k">Abeejita · Miel cruda de Oxapampa · Venta por WhatsApp</div><h3>Un sistema de ventas que trabaja día y noche</h3><p>Web de marca, campañas en Meta Ads y un asistente con IA en WhatsApp que atiende, cotiza, toma pedidos y avisa al equipo por Telegram. Todo conectado a Kommo y n8n.</p><div class="pf-kpi"><div><b>+500</b><span>ventas</span></div><div><b>+4,000</b><span>leads por WhatsApp desde anuncios</span></div><div><b>266 mil</b><span>personas alcanzadas</span></div><div><b>S/ 1.03</b><span>por lead, en promedio</span></div><div class="w"><b>129 pedidos · S/ 8,013</b><span>en ventas en los primeros 3 meses de campaña, con +2,300 leads y S/ 1,932 de inversión en anuncios</span></div></div><div class="pf-links"><a class="more" href="https://www.abeejitamiel.com/" target="_blank" rel="noopener">Ver la web ↗</a><a class="more" href="/proyectos/#caso-abeejita">Ver el caso completo →</a></div></div></article><article class="pf pf-mini" id="caso-canepa"><div class="pf-m"><img src="assets/portafolio/web-canepa.webp" alt="Web de Canepa &amp; Girbau en computadora y celular" width="960" height="600" loading="lazy" decoding="async"></div><div class="pf-b"><div class="pf-k">Canepa &amp; Girbau · Café de especialidad · Desde 1955</div><h3>Café de origen con presencia de marca de lujo</h3><a class="more" href="https://canepagirbau.com/" target="_blank" rel="noopener">Ver la web ↗</a></div></article><article class="pf pf-mini" id="caso-aura"><div class="pf-m"><img src="assets/portafolio/web-aura.webp" alt="Web de Aura en computadora y celular" width="960" height="600" loading="lazy" decoding="async"></div><div class="pf-b"><div class="pf-k">Aura · Agencia de branding e influencia</div><h3>Marcas con algo que decir</h3><a class="more" href="https://somosauraperu.com/" target="_blank" rel="noopener">Ver la web ↗</a></div></article></div>
+  <div class="pf-mas"><a class="btn primary" href="#contacto" data-wa="Hola Aurora Hub Perú, vi sus proyectos y quiero cotizar el mío." data-where="portada-prueba">Cotizar por WhatsApp</a><a class="btn" href="/proyectos/">Ver todos los proyectos →</a></div>
 </div></section>
 
-<section class="sec" id="proceso" data-shape="chain" data-tone="-1" data-label="Proceso"><div class="wrap"><div class="copy">
-  <div class="num">Cómo trabajamos</div>
-  <h2>Cuatro pasos, <span class="hl">una sola luz.</span></h2>
+<section class="sec wide" id="servicios" data-shape="stars" data-tone="-1" data-label="Servicios"><div class="wrap">
+  <span class="anc" id="crecer"></span><span class="anc" id="automatizar"></span><span class="anc" id="proteger"></span><span class="anc" id="soporte"></span>
+  <div class="copy">
+    <div class="num">Servicios</div>
+    <h2>Seis servicios, <span class="hl">precio a la vista.</span></h2>
+  </div>
+  <div class="svc-g" id="precios">
+    <a class="svc-c" href="/servicios/chatbot-whatsapp-ia/"><h3>Chatbot de WhatsApp con IA</h3><p>Responde, toma pedidos y agenda citas por WhatsApp.</p><b><small>desde</small> S/ 249<small> al mes</small></b><i>Plan mensual (mín. 3 meses) o desde S/ 1,800 en pago único</i><span>Ver planes →</span></a>
+    <a class="svc-c" href="/servicios/diseno-web/"><h3>Diseño de páginas web</h3><p>Landing pages, webs corporativas y tiendas online.</p><b><small>desde</small> S/ 299<small></small></b><i>Web corporativa desde S/ 1,900</i><span>Ver planes →</span></a>
+    <a class="svc-c" href="/servicios/meta-ads/"><h3>Gestión de Meta Ads</h3><p>Campañas en Facebook e Instagram que llevan clientes a tu chat.</p><b><small>desde</small> S/ 750<small> al mes</small></b><i>La publicidad se paga aparte</i><span>Ver planes →</span></a>
+    <a class="svc-c" href="/servicios/soporte-tecnico-remoto/"><h3>Soporte técnico remoto</h3><p>Diagnóstico de tu PC con informe y soporte en sesión remota.</p><b><small>desde</small> S/ 49<small></small></b><i>Diagnóstico remoto de tu PC, pago único</i><span>Ver planes →</span></a>
+    <a class="svc-c" href="/servicios/seo-google-maps/"><h3>SEO y Google Maps</h3><p>Que te encuentren en Google, en Maps y en los asistentes de IA.</p><b><small>desde</small> S/ 350<small></small></b><i>Con gestión, desde S/ 390 al mes</i><span>Ver planes →</span></a>
+    <a class="svc-c" href="/servicios/automatizacion-n8n-kommo/"><h3>Automatización con n8n y Kommo</h3><p>Tareas repetidas que se hacen solas y un CRM listo para vender.</p><b><small>desde</small> S/ 550<small></small></b><i>Un flujo simple</i><span>Ver planes →</span></a>
+  </div>
+  <p class="svc-n">Precios en soles, sin IGV. El precio final depende de tu proyecto: te lo confirmamos en el diagnóstico gratis. <a href="/servicios/">Todos los servicios y precios →</a> · <a href="/guias/">Guías de precios →</a></p>
+  <details class="mas" id="tambien"><summary>También hacemos…</summary><div class="mas-g"><div><h4>Crecer</h4><button type="button" data-i="1">Contenido con IA</button><button type="button" data-i="4">Apps móviles</button><button type="button" data-i="6">Email marketing</button><button type="button" data-i="7">Branding y diseño</button><button type="button" data-i="8">Talleres y capacitación</button></div><div><h4>Automatizar</h4><button type="button" data-i="9">Automatizaciones</button><button type="button" data-i="11">Integración de programas</button><button type="button" data-i="12">Pasarelas de pago</button><button type="button" data-i="13">Bases de datos</button><button type="button" data-i="14">Dashboards e inteligencia de negocio</button></div><div><h4>Proteger</h4><button type="button" data-i="15">Ciberseguridad</button><button type="button" data-i="16">Migración a la nube</button><button type="button" data-i="17">Licencias de software</button><button type="button" data-i="18">Redes y servicios TI</button></div><div><h4>Soporte</h4><button type="button" data-i="20">Servicio técnico de computadoras</button><button type="button" data-i="21">Mantenimiento mensual</button><button type="button" data-i="22">Asesoría en equipos de cómputo</button></div><div><h4>Industrias</h4><button type="button" data-i="23">Restaurantes, hoteles y turismo</button><button type="button" data-i="24">Academias virtuales (Moodle)</button></div></div></details>
+</div></section>
+
+<section class="sec wide strip" id="proceso" data-shape="chain" data-tone="-1" data-label="Proceso"><div class="wrap">
+  <div class="copy">
+    <div class="num">Cómo trabajamos</div>
+    <h2>Cuatro pasos, <span class="hl">una sola luz.</span></h2>
+  </div>
   <ol class="steps">
     <li><b>Diagnóstico</b><span>Escuchamos qué quieres lograr y revisamos lo que ya tienes.</span></li>
     <li><b>Propuesta</b><span>Plan, plazos y costo claros antes de empezar.</span></li>
     <li><b>Implementación</b><span>Lo construimos, configuramos o reparamos contigo al tanto.</span></li>
     <li><b>Acompañamiento</b><span>Medimos, ajustamos y seguimos disponibles.</span></li>
   </ol>
+</div></section>
+
+<section class="sec" id="diagnostico" data-shape="laptop" data-tone="-1" data-label="Por dónde empiezo"><div class="wrap"><div class="copy">
+  <div class="num">Cuestionario de 1 minuto</div>
+  <h2>¿Por dónde <span class="hl">empiezo?</span></h2>
+  <p>Responde 4 preguntas y te decimos qué servicio conviene primero.</p>
+  <div class="quiz" id="quiz" aria-live="polite"></div>
 </div></div></section>
 
 <section class="sec" id="preguntas" data-shape="globe" data-tone="-1" data-label="Preguntas"><div class="wrap"><div class="copy">
@@ -1075,8 +1051,8 @@ window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);
   <p>Cuéntanos qué necesitas y te respondemos con una propuesta.</p>
   <form id="form">
     <label>Nombre<input name="n" autocomplete="name" required></label>
-    <label>Servicio<select name="s" id="svc"></select></label>
     <label>¿Para cuándo?<select name="p"><option>Lo antes posible</option><option>En 1 o 2 semanas</option><option>En 1 mes</option><option>En 2 o 3 meses</option><option>Sin apuro</option></select></label>
+    <label>Servicio<select name="s" id="svc"></select></label>
     <label>Mensaje<textarea name="m" placeholder="Ej.: quiero que mi hotel reciba reservas y pagos por WhatsApp"></textarea></label>
     <button class="btn primary mag" type="submit">Enviar por WhatsApp</button>
   </form>
@@ -1121,7 +1097,7 @@ window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);
       <a href="#" data-wa="Hola Aurora Hub Perú, quiero más información." aria-label="WhatsApp de Aurora Hub Perú"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.5L3.5 20.5l1.4-4.2A8.5 8.5 0 1 1 20.5 11.6z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.2 8.3c.2-.5.5-.6.8-.6h.5c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .5-.1.6l-.5.6c-.1.2-.1.4 0 .5.6 1.1 1.5 2 2.6 2.6.2.1.4.1.5 0l.6-.6c.2-.2.4-.2.6-.1l1.6.7c.3.1.4.3.4.5v.5c0 .3-.2.6-.6.8-.7.3-1.6.3-2.6-.1-1.8-.7-3.4-2.3-4.2-4.2-.4-1-.4-1.9-.2-2.6z" fill="currentColor"/></svg></a>
     </div></div>
   <div><p class="fh">Servicios</p><ul><li><a href="/servicios/">Todos los servicios y precios</a></li><li><a href="/servicios/chatbot-whatsapp-ia/">Chatbot de WhatsApp con IA</a></li><li><a href="/servicios/diseno-web/">Diseño web</a></li><li><a href="/servicios/meta-ads/">Meta Ads</a></li><li><a href="/servicios/seo-google-maps/">SEO y Google Maps</a></li><li><a href="/servicios/automatizacion-n8n-kommo/">n8n y Kommo</a></li><li><a href="/servicios/soporte-tecnico-remoto/">Soporte técnico remoto</a></li></ul></div>
-  <div><p class="fh">Explora</p><ul><li><a href="#servicios">Servicios</a></li><li><a href="/proyectos/">Proyectos</a></li><li><a href="#diagnostico">¿Por dónde empiezo?</a></li><li><a href="#precios">Precios</a></li><li><a href="#proceso">Proceso</a></li><li><a href="#preguntas">Preguntas</a></li><li><a href="/guias/">Guías de precios</a></li><li><a href="/pulse/">Aurora Pulse · cripto y fintech</a></li><li><a href="#contacto">Contacto</a></li></ul></div>
+  <div><p class="fh">Explora</p><ul class="dos"><li><a href="#servicios">Servicios</a></li><li><a href="/proyectos/">Proyectos</a></li><li><a href="#diagnostico">¿Por dónde empiezo?</a></li><li><a href="#precios">Precios</a></li><li><a href="#proceso">Proceso</a></li><li><a href="#preguntas">Preguntas</a></li><li><a href="/guias/">Guías de precios</a></li><li><a href="/pulse/">Aurora Pulse · cripto y fintech</a></li><li><a href="#contacto">Contacto</a></li></ul></div>
   <div><p class="fh">Contacto</p><ul><li><a href="#" data-wa="Hola Aurora Hub Perú, quiero más información.">+51 932 462 537</a></li><li><a href="https://www.aurorahubperu.com">www.aurorahubperu.com</a></li><li>Lima, Perú</li></ul></div>
 </div><div class="legal"><span>© 2026 Aurora Hub Perú. Todos los derechos reservados.</span><span>Hecho con luz en Lima</span><span>Design by Aurora Hub Perú</span></div></div>
 
@@ -1190,22 +1166,17 @@ $svc.value = 'No estoy seguro, necesito asesoría';
 document.querySelectorAll('[data-svc]').forEach(a => a.addEventListener('click', () => { $svc.value = a.dataset.svc; }));
 document.getElementById('form').addEventListener('submit', e => { e.preventDefault(); const f = new FormData(e.target);
   wa(`Hola Aurora Hub Perú, soy ${f.get('n')}. Me interesa: ${f.get('s')}. Plazo: ${f.get('p')}. ${f.get('m') || ''}`.trim()); });
-const $grid = document.getElementById('grid'), $chips = document.getElementById('chips');
-$grid.innerHTML = SERV.map((s, i) => `<button type="button" class="card" data-g="${s[0]}" data-i="${i}" style="--tone:${GROUPS[s[0]]}"><span class="g">${s[0]}</span><h3>${s[1]}</h3><p>${s[2]}</p></button>`).join('');
-['Todos', ...Object.keys(GROUPS)].forEach((g, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'chip' + (i ? '' : ' on'); b.textContent = g; b.setAttribute('aria-pressed', i ? 'false' : 'true');
-  b.addEventListener('click', () => { [...$chips.children].forEach(c => { c.classList.toggle('on', c === b); c.setAttribute('aria-pressed', c === b); }); $grid.querySelectorAll('.card').forEach(c => c.classList.toggle('hide', g !== 'Todos' && c.dataset.g !== g)); });
-  $chips.appendChild(b); });
-document.querySelectorAll('[data-grupo]').forEach(a => a.addEventListener('click', () => { const c = [...$chips.children].find(b => b.textContent === a.dataset.grupo); if (c) c.click(); }));
-$grid.addEventListener('pointermove', e => { const c = e.target.closest('.card'); if (!c) return; const r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px'); });
 const $dlg = document.getElementById('dlg');
-$grid.addEventListener('click', e => { const c = e.target.closest('.card'); if (!c) return; const s = SERV[+c.dataset.i];
+const $mas = document.getElementById('tambien');
+if (location.hash === '#tambien') $mas.open = true;
+$mas.addEventListener('click', e => { const c = e.target.closest('button[data-i]'); if (!c) return; const s = SERV[+c.dataset.i];
   document.getElementById('dlgG').textContent = s[0]; document.getElementById('dlgG').style.color = GROUPS[s[0]]; document.getElementById('dlgT').textContent = s[1]; document.getElementById('dlgD').textContent = s[2];
   document.getElementById('dlgB').innerHTML = s[3].map(x => `<li>${x}</li>`).join(''); document.getElementById('dlgC').dataset.s = s[1]; const $p = document.getElementById('dlgP'); $p.hidden = !PAGES[s[1]]; $p.href = PAGES[s[1]] || '#';
   if ($dlg.showModal) $dlg.showModal(); else $dlg.setAttribute('open', ''); });
 document.getElementById('dlgX').addEventListener('click', () => $dlg.close());
 document.getElementById('dlgC').addEventListener('click', e => { $svc.value = e.currentTarget.dataset.s; $dlg.close(); });
 $dlg.addEventListener('click', e => { if (e.target === $dlg) $dlg.close(); });
-/* ---------- diagnóstico ---------- */
+/* ---------- cuestionario «¿Por dónde empiezo?» (el método de medición sigue siendo 'diagnostico') ---------- */
 const QZ = [
   ['¿Qué quieres lograr primero?', [['Vender más', ['Publicidad en Meta, TikTok y Google', 'Webs y tiendas online', 'IA y chatbots']], ['Ahorrar tiempo', ['n8n y Kommo', 'Automatizaciones', 'IA y chatbots']], ['Ordenar mi información', ['Dashboards e inteligencia de negocio', 'Bases de datos', 'Migración a la nube']], ['Proteger y cuidar mis equipos', ['Ciberseguridad', 'Mantenimiento mensual', 'Soporte técnico remoto']]]],
   ['¿Qué tipo de negocio tienes?', [['Restaurante, hotel o turismo', ['Restaurantes, hoteles y turismo', 'Pasarelas de pago']], ['Tienda o e-commerce', ['Webs y tiendas online', 'Pasarelas de pago']], ['Oficina o servicios profesionales', ['Redes y servicios TI', 'Integración de programas']], ['Educación o capacitación', ['Academias virtuales (Moodle)', 'Pasarelas de pago']]]],
@@ -1221,9 +1192,9 @@ function quiz(){ const k = ans.length;
   add(ans[0][1][0]); add(ans[1][1][0]); add(ans[0][1][1]); add(ans[2][1][0]); add(ans[1][1][1]); add(ans[0][1][2]);
   const rec = pick.map(n => SERV.find(s => s[1] === n)).filter(Boolean);
   $quiz.innerHTML = `<div class="qbar"><i style="width:100%"></i></div><div class="qn">Tu ruta recomendada</div><h3>Empieza por aquí</h3><ol class="rec">${rec.map(s => `<li style="--tone:${GROUPS[s[0]]}"><b>${s[1]}</b><span>${s[2]}</span></li>`).join('')}</ol>
-    <div class="cta"><button type="button" class="btn primary" id="qWa">Enviar mi diagnóstico por WhatsApp</button><button type="button" class="btn" id="qRe">Volver a empezar</button></div>`;
+    <div class="cta"><button type="button" class="btn primary" id="qWa">Enviar mis respuestas por WhatsApp</button><button type="button" class="btn" id="qRe">Volver a empezar</button></div>`;
   document.getElementById('qRe').addEventListener('click', () => { ans = []; quiz(); });
-  document.getElementById('qWa').addEventListener('click', () => wa(`Hola Aurora Hub Perú, hice el diagnóstico en su web. Quiero: ${ans[0][0].toLowerCase()}. Negocio: ${ans[1][0].toLowerCase()}. Hoy: ${ans[2][0].toLowerCase()}. Plazo: ${ans[3][0].toLowerCase()}. Me recomendaron: ${rec.map(s => s[1]).join(', ')}.`, 'diagnostico'));
+  document.getElementById('qWa').addEventListener('click', () => wa(`Hola Aurora Hub Perú, respondí «¿Por dónde empiezo?» en su web. Quiero: ${ans[0][0].toLowerCase()}. Negocio: ${ans[1][0].toLowerCase()}. Hoy: ${ans[2][0].toLowerCase()}. Plazo: ${ans[3][0].toLowerCase()}. Me recomendaron: ${rec.map(s => s[1]).join(', ')}.`, 'diagnostico'));
 }
 quiz();
 /* ---------- títulos que se revelan con un barrido de luz ---------- */
@@ -1236,7 +1207,7 @@ if (matchMedia('(pointer: fine)').matches && !matchMedia('(prefers-reduced-motio
     b.style.transform = d < R ? `translate(${dx * 0.18}px, ${dy * 0.25}px)` : ''; } }, {passive: true});
 }
 /* ---------- enlaces directos a WhatsApp ---------- */
-document.querySelectorAll('[data-wa]').forEach(a => { a.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(a.dataset.wa)}`; a.target = '_blank'; a.rel = 'noopener'; a.addEventListener('click', () => lead('whatsapp-enlace')); });
+document.querySelectorAll('[data-wa]').forEach(a => { a.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(a.dataset.wa)}`; a.target = '_blank'; a.rel = 'noopener'; a.addEventListener('click', () => lead(a.dataset.where ? 'whatsapp-' + a.dataset.where : 'whatsapp-enlace')); });
 
 /* sonido retirado (13/12/2026): quedan llamadas mudas para no tocar el resto del código */
 const SND = {blip(){}, blip2(){}, select(){}, whoosh(){}, power(){}, msg(){}};
@@ -1289,7 +1260,7 @@ function quick(list){ $qr.innerHTML = ''; list.forEach(([l, fn]) => { const b = 
 function reply(fn){ quick([]); const ty = document.createElement('div'); ty.className = 'msg bot typing'; ty.innerHTML = '<i></i><i></i><i></i>'; $log.appendChild(ty); scrollEnd();
   setTimeout(() => { ty.remove(); try { fn(); } catch (err) { fallback(''); } try { SND.msg(); } catch (err) {} }, 520 + Math.random() * 380); }
 const MENU = [['Ver servicios', () => groups()], ['¿Cuánto cuesta?', () => price()], ['Cursos', () => courses()], ['Hablar con una persona', () => human()]];
-const DIAG = '<a href="#diagnostico" class="go">diagnóstico de 1 minuto</a>';
+const DIAG = '<a href="#diagnostico" class="go">cuestionario de 1 minuto</a>';
 function welcome(){ add('¡Hola! Soy la nave de <b>Aurora Hub Perú</b> y te acompaño en el recorrido. ¿Qué quieres resolver hoy?'); quick(MENU); }
 function groups(){ add(`Tenemos ${SERV.length} servicios en ${Object.keys(GROUPS).length} grupos. ¿Cuál te interesa?`); quick(Object.keys(GROUPS).map(g => [g, () => group(g)])); }
 function group(g){ add(`En <b>${g}</b> tenemos:`); quick(SERV.filter(s => s[0] === g).map(s => [s[1], () => service(s[1])]).concat([['Volver', () => groups()]])); }
@@ -1362,11 +1333,6 @@ const FINE = matchMedia('(pointer: fine)').matches, RM = matchMedia('(prefers-re
 // salto al hiperespacio al navegar por el menú y los enlaces internos
 document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (!a || e.defaultPrevented) return; const id = a.getAttribute('href').slice(1); const el = id && document.getElementById(id); if (!el) return;
   if (HOOK.warp(el)) { e.preventDefault(); if (SHIP.open && matchMedia('(max-width: 760px)').matches) toggleChat(false); } });
-// tarjetas que se inclinan en 3D siguiendo el cursor
-if (FINE && !RM) $grid.querySelectorAll('.card').forEach(c => {
-  c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(), px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
-    c.style.transform = `perspective(700px) rotateX(${(-py * 10).toFixed(2)}deg) rotateY(${(px * 12).toFixed(2)}deg) translateY(-4px) scale(1.015)`; });
-  c.addEventListener('pointerleave', () => { c.style.transform = ''; }); });
 // cursor de luz (solo con mouse)
 let curSec = 'inicio';
 if (FINE && !RM) { document.documentElement.classList.add('cc');
@@ -1669,7 +1635,7 @@ const MINT = [0.16, 0.98, 0.78], BLUE = [0.36, 0.44, 1.0], PINK = [1.0, 0.3, 0.6
 const TONES = [[0.16, 0.98, 0.72], [0.38, 0.46, 1.0], [1.0, 0.3, 0.62], [0.68, 0.46, 1.0]], GC = [0.5, 0.6, 0.9]; let TAm = 0;
 let W = 0, H = 0, DPR = 1, scale = HQ ? 1 : (coarse ? 0.75 : 1), RT = null, B1 = null, B2 = null, TA = null, TB = null;
 let CX = 0, CY = 0, U = 100, t = 0, yawD = 0, pitchD = 0, mouse = null, sPos = 0, prevS = 0, vS = 0, shapeA = 'word', shapeB = 'word', mt = 0, lastOn = -1, waveR = -1, hue = 0;
-function layout(){ const m = W < 760; CX = m ? W * 0.5 : W * 0.66; CY = m ? H * 0.27 : H * 0.52; U = m ? Math.min(W * 0.34, H * 0.19) : Math.min(W * 0.2, H * 0.33); }
+function layout(){ const m = W < 760; CX = m ? W * 0.5 : W * 0.66; CY = m ? H * 0.21 : H * 0.52; U = m ? Math.min(W * 0.34, H * 0.19) : Math.min(W * 0.2, H * 0.33); }
 function build(){ [RT, B1, B2, TA, TB].forEach(free); const w = Math.max(64, Math.round(W * DPR * scale)), h = Math.max(64, Math.round(H * DPR * scale)); RT = target(w, h);
   B1 = target(Math.max(16, w >> 2), Math.max(16, h >> 2)); B2 = target(B1.w, B1.h); TA = target(w >> 1, h >> 1); TB = target(TA.w, TA.h); }
 function resize(){ DPR = Math.min(devicePixelRatio || 1, coarse ? 1.5 : 2); W = innerWidth; H = innerHeight; cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); layout(); build(); }
