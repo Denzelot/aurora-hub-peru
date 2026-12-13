@@ -1,0 +1,43 @@
+# Cada día hábil lee el tipo de cambio de la SUNAT, lo añade a pulse/datos/dolar-sunat.json,
+# lo escribe en /pulse/ y /pulse/dolarhoy/ y hace commit solo si algo cambió (Vercel publica ese commit).
+# - Solo corre cuando este archivo está en la rama por defecto (main).
+# - Necesita permiso de escritura sobre el contenido del repositorio (abajo); no usa secretos.
+# - Si la SUNAT no responde, el trabajo termina en rojo y la web se queda como estaba.
+#   Se puede lanzar a mano desde la pestaña Actions («Run workflow»).
+name: Dólar SUNAT
+
+on:
+  schedule:
+    # GitHub usa UTC; Perú es UTC-5 todo el año. Puede arrancar con algunos minutos de retraso.
+    - cron: '30 15 * * 1-5'   # 10:30 en Lima, lunes a viernes
+    - cron: '30 20 * * 1-5'   # 15:30 en Lima, segundo intento (no hace nada si ya está)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dolar-sunat
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Leer la SUNAT y actualizar las páginas
+        run: python3 scripts/actualizar_dolar.py
+
+      - name: Guardar solo si cambió
+        run: |
+          if [ -z "$(git status --porcelain -- pulse sitemap.xml)" ]; then
+            echo "Sin cambios."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pulse sitemap.xml
+          git commit -m "Dólar SUNAT: dato del $(TZ=America/Lima date +%d/%m/%Y)"
+          git pull --rebase
+          git push
