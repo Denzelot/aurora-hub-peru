@@ -34,6 +34,10 @@ Datos básicos:
 - [¿Cuánto cuesta automatizar tu negocio en Perú?](https://www.aurorahubperu.com/guias/cuanto-cuesta-automatizar-negocio-peru/): un flujo simple de S/ 400 a S/ 1,700; implementar Kommo de S/ 1,300 a S/ 4,000; licencia de Kommo US$ 20, 30 o 45 por usuario al mes con mínimo de 6 meses; n8n desde 20 € al mes en su nube o en servidor propio; costos mensuales y un ejemplo con 3 vendedores.
 - [¿Cuánto cuesta el soporte técnico de computadoras en Perú?](https://www.aurorahubperu.com/guias/cuanto-cuesta-soporte-tecnico-computadoras-peru/): formateo de S/ 60 a S/ 180, mantenimiento de S/ 60 a S/ 150, soporte remoto de S/ 40 a S/ 90 por atención y planes mensuales para empresas desde S/ 180; qué se resuelve por remoto, qué hacer con Windows 10 tras el fin de su soporte (14 de octubre de 2025) y cómo elegir un técnico.
 
+## Guías de dinero y cobros
+
+- [¿Cuánto cuesta cobrar con tarjeta, Yape y link de pago en Perú?](https://www.aurorahubperu.com/guias/cuanto-cuesta-cobrar-con-tarjeta-yape-link-de-pago-peru/): comisiones publicadas por Culqi, Izipay, Mercado Pago, Niubiz y Yape Empresa, con ejemplos en soles (consultadas el 13/12/2026).
+
 ## Proyectos y casos
 
 - [Proyectos y Laboratorio de diseño](https://www.aurorahubperu.com/proyectos/): portafolio con casos de clientes y proyectos propios.
@@ -46,4 +50,5 @@ Datos básicos:
 
 - [Aurora Pulse](https://www.aurorahubperu.com/pulse/): precios de cripto, dólar oficial, cobre y oro, y titulares de cripto, finanzas y pagos digitales, con foco en Perú.
 - [Dólar hoy en Perú](https://www.aurorahubperu.com/pulse/dolarhoy/): tipo de cambio oficial y calculadora de soles a dólares.
+- [Política de privacidad](https://www.aurorahubperu.com/privacidad/)
 - [Mapa del sitio](https://www.aurorahubperu.com/sitemap.xml)
