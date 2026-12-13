@@ -8,7 +8,7 @@ Datos básicos:
 - Contacto público: WhatsApp y teléfono +51 932 462 537 (https://wa.me/51932462537).
 - Redes: Instagram https://www.instagram.com/aurorahub.pe/ · TikTok https://www.tiktok.com/@aurorahubperu · Facebook https://www.facebook.com/profile.php?id=61594861991261
 - Moneda de los precios: soles peruanos (PEN), sin IGV. El precio final depende de cada proyecto y se confirma en un diagnóstico gratis.
-- Última actualización de este archivo: 10 de noviembre de 2026.
+- Última actualización de este archivo: 13 de diciembre de 2026.
 
 ## Servicios (cada uno con planes y precios publicados)
 
@@ -37,7 +37,7 @@ Datos básicos:
 ## Proyectos y casos
 
 - [Proyectos y Laboratorio de diseño](https://www.aurorahubperu.com/proyectos/): portafolio con casos de clientes y proyectos propios.
-- [Caso Abeejita](https://www.aurorahubperu.com/proyectos/#caso-abeejita): miel cruda de Oxapampa vendida por WhatsApp. Web de marca, campañas en Meta Ads y asistente con IA conectado a Kommo y n8n. Cifras publicadas con permiso del cliente: +500 ventas, +4,000 leads por WhatsApp desde anuncios, 266 mil personas alcanzadas y S/ 1.03 por lead en promedio; en los primeros 3 meses de campaña, 129 pedidos y S/ 8,013 en ventas con S/ 1,932 de inversión en anuncios.
+- [Caso Abeejita](https://www.aurorahubperu.com/proyectos/#caso-abeejita): miel cruda de Oxapampa vendida por WhatsApp. Web de marca, campañas en Meta Ads y asistente con IA conectado a Kommo y n8n. Cifras publicadas con permiso del cliente: 353 pedidos registrados de abril a octubre de 2026 (panel, al 19/10/2026); según Meta Ads al 13/12/2026, más de 4,500 conversaciones de WhatsApp desde anuncios, 278 mil personas alcanzadas y S/ 1.09 en promedio por conversación en los anuncios de mensajes; en los primeros 3 meses de campaña, 129 pedidos y S/ 8,013 en ventas con S/ 1,932 de inversión en anuncios.
 - [Caso Canepa & Girbau](https://www.aurorahubperu.com/proyectos/#caso-canepa): web con tienda de café de especialidad y serie de anuncios para Meta.
 - [Caso Aura](https://www.aurorahubperu.com/proyectos/#caso-aura): web de una agencia de branding e influencia.
 - [Caso Cubierto](https://www.aurorahubperu.com/proyectos/#caso-cubierto): estrategia y gestión de campañas en Facebook e Instagram para un servicio de catering.
