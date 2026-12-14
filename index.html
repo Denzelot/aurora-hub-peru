@@ -69,7 +69,7 @@ nav ul a:hover{color:var(--ink)}
 a:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--soft);outline-offset:3px}
 
 .sec{display:flex;align-items:center;padding:60px 0 40px;scroll-margin-top:8px}
-.sec.hero{min-height:640px;padding:96px 0 40px}
+.sec.hero{min-height:max(640px,100vh);min-height:max(640px,100svh);padding:96px 0 40px}
 .copy{max-width:520px;text-shadow:0 1px 18px rgba(3,9,15,.95)}
 .num{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--muted)}
 .num b{color:var(--mint);font-weight:500}
@@ -302,7 +302,7 @@ nav{background:linear-gradient(to bottom,rgba(3,9,15,.96) 55%,rgba(3,9,15,0))}
   .mnu{display:inline-grid}
 
   .sec{padding:52px 0 28px}
-  .sec.hero{min-height:0;padding:max(190px,31vh) 0 32px}
+  .sec.hero{min-height:100vh;min-height:100svh;padding:max(190px,31vh) 0 32px}
   .copy{max-width:none}
   .quiz{padding:16px}
   .quiz .opts{grid-template-columns:1fr}
