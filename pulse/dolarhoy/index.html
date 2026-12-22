@@ -75,11 +75,11 @@ input:focus{outline:2px solid var(--mint);outline-offset:1px}
 <nav class="miga" aria-label="Ruta"><a href="/">Inicio</a> / <a href="/pulse/">Aurora Pulse</a> / Dólar hoy</nav>
 <div class="eyebrow">Aurora Pulse · Tipo de cambio</div>
 <h1>Dólar hoy <span class="hl">en Perú.</span></h1>
-<p class="fecha">Tipo de cambio SUNAT del <!--dl:fecha--><time datetime="2026-12-21">lunes 21 de diciembre de 2026</time><!--/dl:fecha--></p>
+<p class="fecha">Tipo de cambio SUNAT del <!--dl:fecha--><time datetime="2026-12-22">martes 22 de diciembre de 2026</time><!--/dl:fecha--></p>
 
 <section class="top">
- <div class="kpi venta"><small>Venta · SUNAT</small><b><!--dl:venta-->S/ 3.478<!--/dl:venta--></b><span><!--dl:venta-var--><i class="up">▲ 0.12% vs. 18.Dic.26</i><!--/dl:venta-var--></span><span class="ex">Si compras dólares</span><svg class="spark" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><!--dl:spark--><defs><linearGradient id="sg" x1="0" x2="1"><stop offset="0" stop-color="#2cf5c8"/><stop offset="1" stop-color="#8e9bff"/></linearGradient></defs><polyline points="0.0,9.5 7.1,9.9 14.3,9.9 21.4,23.8 28.6,31.8 35.7,36.0 42.9,36.0 50.0,29.7 57.1,15.4 64.3,7.8 71.4,6.5 78.6,4.8 85.7,4.0 92.9,6.5 100.0,4.8" fill="none" stroke="url(#sg)" stroke-width="2" vector-effect="non-scaling-stroke"/><!--/dl:spark--></svg></div>
- <div class="kpi"><small>Compra · SUNAT</small><b><!--dl:compra-->S/ 3.470<!--/dl:compra--></b><span><!--dl:compra-var--><i class="up">▲ 0.06% vs. 18.Dic.26</i><!--/dl:compra-var--></span><span class="ex">Si vendes dólares</span></div>
+ <div class="kpi venta"><small>Venta · SUNAT</small><b><!--dl:venta-->S/ 3.481<!--/dl:venta--></b><span><!--dl:venta-var--><i class="up">▲ 0.09% vs. 21.Dic.26</i><!--/dl:venta-var--></span><span class="ex">Si compras dólares</span><svg class="spark" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><!--dl:spark--><defs><linearGradient id="sg" x1="0" x2="1"><stop offset="0" stop-color="#2cf5c8"/><stop offset="1" stop-color="#8e9bff"/></linearGradient></defs><polyline points="0.0,10.2 7.1,10.2 14.3,23.9 21.4,31.8 28.6,36.0 35.7,36.0 42.9,29.8 50.0,15.6 57.1,8.2 64.3,6.9 71.4,5.2 78.6,4.4 85.7,6.9 92.9,5.2 100.0,4.0" fill="none" stroke="url(#sg)" stroke-width="2" vector-effect="non-scaling-stroke"/><!--/dl:spark--></svg></div>
+ <div class="kpi"><small>Compra · SUNAT</small><b><!--dl:compra-->S/ 3.470<!--/dl:compra--></b><span><!--dl:compra-var--><i>= 0.00% vs. 21.Dic.26</i><!--/dl:compra-var--></span><span class="ex">Si vendes dólares</span></div>
 </section>
 
 <div class="grid">
@@ -95,16 +95,16 @@ input:focus{outline:2px solid var(--mint);outline-offset:1px}
   <div class="chips" id="chips"></div>
   <label id="lblTc">Tipo de cambio</label>
   <div class="tasa" role="group" aria-label="Tipo de cambio">
-   <button type="button" aria-pressed="true" data-t="oficial">Tipo de cambio SUNAT<b id="tOf"><!--dl:tof-->S/ 3.478 · venta<!--/dl:tof--></b></button>
+   <button type="button" aria-pressed="true" data-t="oficial">Tipo de cambio SUNAT<b id="tOf"><!--dl:tof-->S/ 3.481 · venta<!--/dl:tof--></b></button>
    <button type="button" aria-pressed="false" data-t="propia">Mi tipo de cambio<b>banco o casa de cambio</b></button>
   </div>
   <div id="propia"><div class="monto"><span>S/</span><input id="tc" type="number" min="0" step="0.001" inputmode="decimal" placeholder="3.450"></div></div>
-  <div class="res" aria-live="polite"><small id="rLbl">Recibes aproximadamente</small><b id="rVal"><!--dl:res-->US$ 287.52<!--/dl:res--></b><p id="rTxt"><!--dl:restxt-->Con S/ 3.478 por dólar.<!--/dl:restxt--></p></div>
+  <div class="res" aria-live="polite"><small id="rLbl">Recibes aproximadamente</small><b id="rVal"><!--dl:res-->US$ 287.27<!--/dl:res--></b><p id="rTxt"><!--dl:restxt-->Con S/ 3.481 por dólar.<!--/dl:restxt--></p></div>
   <div class="acc"><button type="button" class="btn" id="copiar">Copiar resultado</button><a class="btn" id="compartir" href="#" target="_blank" rel="noopener">Compartir por WhatsApp</a></div>
  </section>
  <section class="box">
   <h2>Últimos cierres <small>SUNAT · S/ por US$</small></h2>
-  <table class="tabla"><thead><tr><th scope="col">Fecha</th><th scope="col">Compra</th><th scope="col">Venta</th><th scope="col">Var. venta</th></tr></thead><tbody><!--dl:filas--><tr><th scope="row">21.Dic.26</th><td>3.470</td><td><b>3.478</b></td><td><i class="up">▲ 0.12%</i></td></tr><tr><th scope="row">18.Dic.26</th><td>3.468</td><td><b>3.474</b></td><td><i class="down">▼ 0.17%</i></td></tr><tr><th scope="row">17.Dic.26</th><td>3.473</td><td><b>3.480</b></td><td><i class="up">▲ 0.06%</i></td></tr><tr><th scope="row">16.Dic.26</th><td>3.471</td><td><b>3.478</b></td><td><i class="up">▲ 0.12%</i></td></tr><tr><th scope="row">15.Dic.26</th><td>3.464</td><td><b>3.474</b></td><td>—</td></tr><tr><th scope="row">13.Dic.26</th><td>3.466</td><td><b>3.471</b></td><td>—</td></tr><tr><th scope="row">22.Nov.26</th><td>3.447</td><td><b>3.453</b></td><td>—</td></tr><tr><th scope="row">17.Nov.26</th><td>3.408</td><td><b>3.419</b></td><td><i class="up">▲ 0.44%</i></td></tr><tr><th scope="row">16.Nov.26</th><td>3.398</td><td><b>3.404</b></td><td><i>= 0.00%</i></td></tr><tr><th scope="row">15.Nov.26</th><td>3.398</td><td><b>3.404</b></td><td>—</td></tr><!--/dl:filas--></tbody></table>
+  <table class="tabla"><thead><tr><th scope="col">Fecha</th><th scope="col">Compra</th><th scope="col">Venta</th><th scope="col">Var. venta</th></tr></thead><tbody><!--dl:filas--><tr><th scope="row">22.Dic.26</th><td>3.470</td><td><b>3.481</b></td><td><i class="up">▲ 0.09%</i></td></tr><tr><th scope="row">21.Dic.26</th><td>3.470</td><td><b>3.478</b></td><td><i class="up">▲ 0.12%</i></td></tr><tr><th scope="row">18.Dic.26</th><td>3.468</td><td><b>3.474</b></td><td><i class="down">▼ 0.17%</i></td></tr><tr><th scope="row">17.Dic.26</th><td>3.473</td><td><b>3.480</b></td><td><i class="up">▲ 0.06%</i></td></tr><tr><th scope="row">16.Dic.26</th><td>3.471</td><td><b>3.478</b></td><td><i class="up">▲ 0.12%</i></td></tr><tr><th scope="row">15.Dic.26</th><td>3.464</td><td><b>3.474</b></td><td>—</td></tr><tr><th scope="row">13.Dic.26</th><td>3.466</td><td><b>3.471</b></td><td>—</td></tr><tr><th scope="row">22.Nov.26</th><td>3.447</td><td><b>3.453</b></td><td>—</td></tr><tr><th scope="row">17.Nov.26</th><td>3.408</td><td><b>3.419</b></td><td><i class="up">▲ 0.44%</i></td></tr><tr><th scope="row">16.Nov.26</th><td>3.398</td><td><b>3.404</b></td><td><i>= 0.00%</i></td></tr><!--/dl:filas--></tbody></table>
   <p class="nota">Solo aparecen los días que tenemos guardados; si falta una fecha, no la rellenamos. La variación se muestra cuando también está el día hábil anterior.</p>
  </section>
 </div>
@@ -116,10 +116,10 @@ input:focus{outline:2px solid var(--mint);outline-offset:1px}
   <p>Integramos pasarelas de pago, Yape y cobros automáticos en tu web o WhatsApp para que cada venta se confirme sola.</p>
   <a class="btn primary" href="/#servicios">Ver servicios</a> <a class="btn" href="/pulse/">Volver a Aurora Pulse</a></section>
 </div>
-<p class="aviso"><b>Referencial.</b> Tipo de cambio oficial publicado por la SUNAT. Bancos y casas de cambio aplican su propio margen. No es asesoría financiera. <!--dl:pie-->Último dato SUNAT: 21.Dic.26.<!--/dl:pie--> <a href="/privacidad/" style="color:inherit">Privacidad</a></p>
+<p class="aviso"><b>Referencial.</b> Tipo de cambio oficial publicado por la SUNAT. Bancos y casas de cambio aplican su propio margen. No es asesoría financiera. <!--dl:pie-->Último dato SUNAT: 22.Dic.26.<!--/dl:pie--> <a href="/privacidad/" style="color:inherit">Privacidad</a></p>
 </main>
 <script>
-const D=/*dl:datos*/{"compra": 3.47, "venta": 3.478, "fecha": "21.Dic.26"}/*/dl:datos*/;
+const D=/*dl:datos*/{"compra": 3.47, "venta": 3.481, "fecha": "22.Dic.26"}/*/dl:datos*/;
 const fmt=(n,d=2)=>Number(n).toLocaleString('es-PE',{minimumFractionDigits:d,maximumFractionDigits:d});
 const $=id=>document.getElementById(id);
 let modo='comprar',tipo='oficial';
