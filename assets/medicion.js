@@ -1,3 +1,79 @@
+/* Origen de la visita y conversión de Google Ads (26/12/2026).
+   - Añade al mensaje de WhatsApp un código corto que dice de dónde vino la visita: (G-WEB), (SEO), (IA), (RED).
+     No guarda nada en el navegador: el código viaja en la dirección al pasar de una página a otra y se borra de la barra.
+   - Anuncios de Google: poner en «Sufijo de URL final» utm_source=google&utm_medium=cpc&utm_campaign=web&utm_content=WEB
+     (utm_content = grupo: WEB, TIENDA o BOT).
+   - Conversión: vacía hasta tener la cuenta. Con ADS y ADS_CLIC llenos se envía junto a cada generate_lead,
+     y solo a quien aceptó las cookies (el resto se cuenta por el código del mensaje). */
+(function () {
+  var ADS = '';        // 'AW-XXXXXXXXXX'
+  var ADS_CLIC = '';   // etiqueta de la conversión «Clic en WhatsApp»
+  var CLICS = ['gclid', 'gbraid', 'wbraid'];
+
+  var q = new URLSearchParams(location.search);
+  var clics = CLICS.filter(function (k) { return q.get(k); });
+  var corto = function (t) { return (t || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6); };
+
+  function origen() {
+    var fuente = (q.get('utm_source') || '').toLowerCase(), previo = q.get('o') || '', ref = '';
+    if (clics.length || (fuente === 'google' && /^(cpc|ppc|paid)/i.test(q.get('utm_medium') || ''))) {
+      // al cambiar de página se conserva el grupo del anuncio, que ya viene en «o»
+      if (/^G(-[A-Z0-9]{1,6})?$/.test(previo)) return previo;
+      var grupo = corto(q.get('utm_content'));
+      return grupo ? 'G-' + grupo : 'G';
+    }
+    if (/^(G(-[A-Z0-9]{1,6})?|SEO|IA|RED)$/.test(previo)) return previo;
+    try { ref = new URL(document.referrer).hostname.toLowerCase(); } catch (e) {}
+    if (ref === location.hostname) ref = '';
+    var de = fuente || ref;
+    if (/chatgpt|openai|perplexity|gemini|copilot|claude/.test(de)) return 'IA';
+    if (/facebook|instagram|tiktok|linkedin|youtube|^(fb|ig)$/.test(de)) return 'RED';
+    if (/(^|\.)(google|bing|duckduckgo|yahoo|brave|ecosia)(\.|$)/.test(de)) return 'SEO';
+    return '';
+  }
+  var O = origen();
+
+  if (q.has('o')) {
+    q.delete('o');
+    var resto = q.toString();
+    try { history.replaceState(history.state, '', location.pathname + (resto ? '?' + resto : '') + location.hash); } catch (e) {}
+  }
+
+  // la usa también wa() de la portada (formulario, cuestionario y asistente)
+  window.ahMarcar = function (texto) {
+    if (!O || !texto || texto.slice(-O.length - 2) === '(' + O + ')') return texto;
+    return texto.replace(/\s+$/, '') + ' (' + O + ')';
+  };
+
+  function preparar(e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || !O) return;
+    var u; try { u = new URL(a.href); } catch (x) { return; }
+    if (/(^|\.)wa\.me$/.test(u.hostname)) {
+      var texto = u.searchParams.get('text');
+      if (texto) a.href = u.origin + u.pathname + '?text=' + encodeURIComponent(window.ahMarcar(texto));
+      return;
+    }
+    if (u.origin !== location.origin || a.hasAttribute('download')) return;
+    if (u.pathname === location.pathname && u.hash) return;   // ancla de la misma página
+    u.searchParams.set('o', O);
+    clics.forEach(function (k) { u.searchParams.set(k, q.get(k)); });
+    a.href = u.href;
+  }
+  ['pointerdown', 'click'].forEach(function (t) { document.addEventListener(t, preparar, true); });
+
+  if (ADS && window.gtag) {
+    var original = window.gtag;
+    original('config', ADS);
+    window.gtag = function (tipo, nombre) {
+      original.apply(window, arguments);
+      if (ADS_CLIC && tipo === 'event' && nombre === 'generate_lead') original('event', 'conversion', { send_to: ADS + '/' + ADS_CLIC });
+    };
+  }
+  // quien llega de un anuncio y ya había aceptado: medir desde el primer momento, sin esperar 3,5 s
+  window.ahPagado = O.charAt(0) === 'G' && O !== '';
+})();
+
 /* Aviso de cookies y consentimiento (13/12/2026).
    Cada página deja preparadas las colas de Google Analytics (gtag) y del píxel de Meta (fbq), pero no descarga nada.
    Aquí se descargan solo si la persona pulsa «Aceptar». La elección se guarda en este navegador. */
@@ -21,6 +97,7 @@
 
   // como antes del aviso: con la primera interacción o 3,5 s después de cargar, para no frenar la primera vista
   function cargarPronto() {
+    if (window.ahPagado) { cargar(); return; }
     ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function (e) { addEventListener(e, cargar, { once: true, passive: true }); });
     if (document.readyState === 'complete') setTimeout(cargar, 3500);
     else addEventListener('load', function () { setTimeout(cargar, 3500); });

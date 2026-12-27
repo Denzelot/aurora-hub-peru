@@ -1140,7 +1140,7 @@ const NAVE = false;
 document.documentElement.classList.add('js');
 document.documentElement.classList.toggle('con-nave', NAVE);
 const lead = (w, m) => { try { if (window.fbq) window.fbq('track', 'Lead', { content_name: w }); } catch (e) {} try { if (window.gtag) window.gtag('event', 'generate_lead', { method: m || 'whatsapp', content_name: w }); } catch (e) {} };
-const wa = (t, m) => { lead('whatsapp', m); return window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`, '_blank', 'noopener'); };
+const wa = (t, m) => { lead('whatsapp', m); if (window.ahMarcar) t = window.ahMarcar(t); return window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`, '_blank', 'noopener'); };
 /* ---------- catálogo de servicios ---------- */
 const GROUPS = {Crecer: '#2cf5c8', Automatizar: '#7d8bff', Proteger: '#ff4fa3', Soporte: '#ff86c0', Industrias: '#b892ff'};
 const PAGES = {"IA y chatbots": "/servicios/chatbot-whatsapp-ia/", "Publicidad en Meta, TikTok y Google": "/servicios/meta-ads/", "Webs y tiendas online": "/servicios/diseno-web/", "SEO y Google Maps": "/servicios/seo-google-maps/", "n8n y Kommo": "/servicios/automatizacion-n8n-kommo/", "Automatizaciones": "/servicios/automatizacion-n8n-kommo/", "Soporte técnico remoto": "/servicios/soporte-tecnico-remoto/", "Mantenimiento mensual": "/servicios/soporte-tecnico-remoto/"};
