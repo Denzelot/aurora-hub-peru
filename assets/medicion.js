@@ -4,10 +4,13 @@
    - Anuncios de Google: poner en «Sufijo de URL final» utm_source=google&utm_medium=cpc&utm_campaign=web&utm_content=WEB
      (utm_content = grupo: WEB, TIENDA o BOT).
    - Conversión: vacía hasta tener la cuenta. Con ADS y ADS_CLIC llenos se envía junto a cada generate_lead,
-     y solo a quien aceptó las cookies (el resto se cuenta por el código del mensaje). */
+     y solo a quien aceptó las cookies (el resto se cuenta por el código del mensaje).
+   - Registro propio: cada clic en WhatsApp avisa a n8n (flujo «Aurora Hub · Clics de WhatsApp en la web») con página, botón,
+     código de origen y tipo de dispositivo. Sin cookies ni datos de la persona. Si n8n está apagado no pasa nada: la web sigue igual. */
 (function () {
   var ADS = '';        // 'AW-XXXXXXXXXX'
   var ADS_CLIC = '';   // etiqueta de la conversión «Clic en WhatsApp»
+  var REGISTRO = 'https://n8n.aurorahubperu.com/webhook/aurora-clic-87f7cab1019e';   // '' = no registrar
   var CLICS = ['gclid', 'gbraid', 'wbraid'];
 
   var q = new URLSearchParams(location.search);
@@ -62,12 +65,30 @@
   }
   ['pointerdown', 'click'].forEach(function (t) { document.addEventListener(t, preparar, true); });
 
-  if (ADS && window.gtag) {
+  // solo en la web publicada, sin las visitas del equipo (?interno=1) ni las pruebas automáticas
+  function registrable() {
+    if (!REGISTRO || !navigator.sendBeacon || navigator.webdriver || location.hostname !== 'www.aurorahubperu.com') return false;
+    try { return localStorage.getItem('ah_interno') !== '1'; } catch (e) { return true; }
+  }
+  var ultimo = 0;
+  function registrar(boton) {
+    if (!registrable() || Date.now() - ultimo < 2000) return;   // un doble toque cuenta una vez
+    ultimo = Date.now();
+    try {
+      navigator.sendBeacon(REGISTRO, new URLSearchParams({ o: O, p: location.pathname.toLowerCase().slice(0, 120),
+        c: (boton || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 60), d: matchMedia('(pointer:coarse)').matches ? 'c' : 'p' }));
+    } catch (e) {}
+  }
+
+  // todos los botones de WhatsApp de la web pasan por generate_lead
+  if (window.gtag) {
     var original = window.gtag;
-    original('config', ADS);
-    window.gtag = function (tipo, nombre) {
+    if (ADS) original('config', ADS);
+    window.gtag = function (tipo, nombre, datos) {
       original.apply(window, arguments);
-      if (ADS_CLIC && tipo === 'event' && nombre === 'generate_lead') original('event', 'conversion', { send_to: ADS + '/' + ADS_CLIC });
+      if (tipo !== 'event' || nombre !== 'generate_lead') return;
+      if (ADS && ADS_CLIC) original('event', 'conversion', { send_to: ADS + '/' + ADS_CLIC });
+      registrar((datos || {}).content_name);
     };
   }
   // quien llega de un anuncio y ya había aceptado: medir desde el primer momento, sin esperar 3,5 s
