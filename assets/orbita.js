@@ -73,7 +73,7 @@ const soltar = e => { if (!arr) return; const a = arr; arr = null; cv.style.curs
 cv.addEventListener('pointerup', soltar); cv.addEventListener('pointercancel', soltar); cv.addEventListener('pointerleave', () => { if (!arr) { inclM = 0; pedir(); } });
 cv.addEventListener('webglcontextlost', () => { vis = false; no(); });
 
-caja.classList.add('on'); new ResizeObserver(medida).observe(caja); medida(); textos();
+caja.classList.remove('no'); caja.classList.add('on'); new ResizeObserver(medida).observe(caja); medida(); textos();
 new IntersectionObserver((es, o) => { if (!es.some(e => e.isIntersecting)) return; o.disconnect(); cerca = true; cargar(caja.dataset.mini, mini, () => {}); for (const k of [0, 1, -1]) grande(ficha + k); }, {rootMargin: '80px'}).observe(caja);
 new IntersectionObserver(es => { vis = es[es.length - 1].isIntersecting; if (vis) { espera = Math.max(espera, performance.now() + 1200); pedir(); } }, {threshold: .05}).observe(caja);
 })();
