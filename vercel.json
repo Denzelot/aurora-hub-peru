@@ -16,6 +16,11 @@
       "source": "/contact-us/",
       "destination": "/#contacto",
       "permanent": false
+    },
+    {
+      "source": "/demos/corazon-de-dragon/",
+      "destination": "/proyectos/",
+      "permanent": false
     }
   ]
 }
