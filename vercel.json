@@ -3,17 +3,17 @@
   "trailingSlash": true,
   "redirects": [
     {
-      "source": "/contacto",
+      "source": "/contacto/",
       "destination": "/#contacto",
       "permanent": false
     },
     {
-      "source": "/contact",
+      "source": "/contact/",
       "destination": "/#contacto",
       "permanent": false
     },
     {
-      "source": "/contact-us",
+      "source": "/contact-us/",
       "destination": "/#contacto",
       "permanent": false
     }
