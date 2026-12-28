@@ -1,4 +1,21 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "trailingSlash": true
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/contacto",
+      "destination": "/#contacto",
+      "permanent": false
+    },
+    {
+      "source": "/contact",
+      "destination": "/#contacto",
+      "permanent": false
+    },
+    {
+      "source": "/contact-us",
+      "destination": "/#contacto",
+      "permanent": false
+    }
+  ]
 }
