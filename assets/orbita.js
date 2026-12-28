@@ -2,7 +2,7 @@
    Fuente: aurora-hub-negocio/portafolio/orbita.js (lo copia seccion_web.py) */
 (() => {
 const caja = document.getElementById('orbita'); if (!caja) return;
-const cv = caja.querySelector('canvas'), gl = cv.getContext('webgl2', {antialias: false, alpha: true, depth: false, powerPreference: 'low-power'}); if (!gl) return;
+const cv = caja.querySelector('canvas'), gl = cv.getContext('webgl2', {antialias: false, alpha: true, depth: false, powerPreference: 'low-power'}), no = () => { caja.classList.remove('on'); caja.classList.add('no'); }; if (!gl) return no();
 const items = [...caja.querySelectorAll('.orb-l a')], N = items.length, $ = s => caja.querySelector(s);
 const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches, fino = matchMedia('(pointer: fine)').matches, CICLO = 4600;
 const W = 3.2, H = 2, RA = N * (W + .42) / (2 * Math.PI), PASO = 2 * Math.PI / N, F = 1 / Math.tan(17 * Math.PI / 180);
@@ -21,7 +21,7 @@ void main(){ vec2 s=vec2(1.6,1.), u=cara>0.?v:vec2(1.-v.x,v.y), q=abs((v-.5)*s)-
  float a=(1.-smoothstep(-aa,aa,d))*op*(ref>.5?pow(1.-v.y,2.2)*.38:1.); o=vec4(c*a,a); }`;
 const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); return x; };
 const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr);
-if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
+if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return no();
 const U = {}; for (const n of ['ang', 'ra', 'asp', 'ref', 'cam', 'pit', 'mini', 'full', 'rec', 'luz', 'op', 'act', 'mez']) U[n] = gl.getUniformLocation(pr, n);
 const SEG = 28, vb = []; for (let i = 0; i <= SEG; i++) vb.push(i / SEG, 0, i / SEG, 1);
 gl.useProgram(pr); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(vb), gl.STATIC_DRAW);
@@ -71,9 +71,9 @@ cv.addEventListener('pointermove', e => { if (!arr) { if (fino) { const [x, y] =
 const soltar = e => { if (!arr) return; const a = arr; arr = null; cv.style.cursor = ''; if (a.mov) { const b = Math.round(a.p); let n = Math.round(pos - a.v * 160); if (n === b && Math.abs(pos - b) > .16) n = b + Math.sign(pos - b); ir(n, true); return; }
   if (e.type !== 'pointerup') return; const [x, y] = xy(e), i = tocada(x, y); if (i < 0) return; const k = mod(i - Math.round(meta) + N / 2, N) - N / 2; if (Math.abs(k) < .5) $('.orb-ir').click(); else ir(meta + k, true); };
 cv.addEventListener('pointerup', soltar); cv.addEventListener('pointercancel', soltar); cv.addEventListener('pointerleave', () => { if (!arr) { inclM = 0; pedir(); } });
-cv.addEventListener('webglcontextlost', () => { vis = false; caja.classList.remove('on'); });
+cv.addEventListener('webglcontextlost', () => { vis = false; no(); });
 
 caja.classList.add('on'); new ResizeObserver(medida).observe(caja); medida(); textos();
-new IntersectionObserver((es, o) => { if (!es.some(e => e.isIntersecting)) return; o.disconnect(); cerca = true; cargar(caja.dataset.mini, mini, () => {}); for (const k of [0, 1, -1]) grande(ficha + k); }, {rootMargin: '500px'}).observe(caja);
+new IntersectionObserver((es, o) => { if (!es.some(e => e.isIntersecting)) return; o.disconnect(); cerca = true; cargar(caja.dataset.mini, mini, () => {}); for (const k of [0, 1, -1]) grande(ficha + k); }, {rootMargin: '80px'}).observe(caja);
 new IntersectionObserver(es => { vis = es[es.length - 1].isIntersecting; if (vis) { espera = Math.max(espera, performance.now() + 1200); pedir(); } }, {threshold: .05}).observe(caja);
 })();
