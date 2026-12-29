@@ -1,0 +1,396 @@
+/* Los colores del negocio llegan desde js/datos.js; estos son los de respaldo. */
+:root {
+  --principal: #0B5D43;
+  --acento: #F6C21C;
+  --oscuro: #1E2422;
+  --claro: #FFFFFF;
+  --titulos: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --texto: "Barlow", system-ui, sans-serif;
+  --lado: max(20px, calc((100vw - 1200px) / 2));
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--claro);
+  color: var(--oscuro);
+  font: 400 18px/1.5 var(--texto);
+}
+
+h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+img { display: block; max-width: 100%; }
+
+h2 {
+  font: 700 clamp(42px, 11.5vw, 72px)/.95 var(--titulos);
+  letter-spacing: -.01em;
+  text-wrap: balance;
+}
+
+:focus-visible {
+  outline: 3px solid var(--claro);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 8px var(--oscuro);
+}
+
+.boton, .flotante {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 54px;
+  padding: 10px 24px;
+  background: var(--acento);
+  color: var(--oscuro);
+  font: 600 19px/1.2 var(--texto);
+  text-decoration: none;
+}
+.boton {
+  border-radius: 6px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55), inset 0 -2px 0 rgba(0, 0, 0, .16), 0 10px 22px -8px rgba(0, 0, 0, .55);
+}
+.boton:hover { background: var(--claro); }
+.boton:focus-visible { box-shadow: 0 0 0 8px var(--oscuro); }
+[hidden] { display: none !important; }
+.boton svg, .flotante svg { flex: none; width: 24px; height: 24px; fill: currentColor; }
+
+.cabeza { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+
+.nota {
+  padding: 3px 10px;
+  border: 1.5px solid currentColor;
+  border-radius: 4px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* ---------- Portada ---------- */
+.portada {
+  --ancho: 114vw;                              /* ancho del dibujo */
+  --piso: calc(var(--ancho) * .125 + 10px);    /* el piso crece con el dibujo */
+  position: relative;
+  overflow: hidden;
+  /* Pared pintada: luz cálida detrás de la bici y bordes en sombra */
+  background:
+    radial-gradient(90% 46% at 58% 68%, rgba(255, 233, 184, .3), transparent),
+    linear-gradient(rgba(0, 0, 0, .3), rgba(0, 0, 0, .08) 45%, rgba(0, 0, 0, .3)),
+    var(--principal);
+  color: var(--claro);
+}
+.portada__fondo {
+  position: absolute;
+  right: 0;
+  bottom: var(--piso);
+  width: 100%;
+  height: calc(var(--ancho) * .62);
+  object-fit: cover;
+  object-position: 62% 100%;
+  opacity: .72;
+  -webkit-mask-image: linear-gradient(transparent, #000 38%);
+  mask-image: linear-gradient(transparent, #000 38%);
+}
+/* Piso de cemento pulido, con el reflejo de la lámpara */
+.portada::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--piso);
+  border-top: 2px solid rgba(0, 0, 0, .45);
+  background:
+    radial-gradient(52% 95% at 62% 12%, rgba(255, 233, 184, .4), transparent),
+    linear-gradient(rgba(255, 255, 255, .2), rgba(255, 255, 255, .07) 55%, transparent),
+    var(--oscuro);
+}
+.portada__texto { position: relative; z-index: 2; padding: 16px 20px 0; }
+
+.marca { display: flex; align-items: center; gap: 10px; }
+.marca img { width: 48px; height: 48px; object-fit: contain; }
+.marca h1 { font: 700 30px/1 var(--titulos); }
+
+.frase {
+  margin-top: 16px;
+  font: 700 clamp(46px, 13.6vw, 92px)/.93 var(--titulos);
+  letter-spacing: -.012em;
+  text-wrap: balance;
+}
+.apoyo { max-width: 25em; margin-top: 12px; line-height: 1.35; }
+.portada .boton { margin-top: 18px; }
+
+.portada__dibujo {
+  position: relative;
+  z-index: 1;
+  width: var(--ancho);
+  max-width: none;
+  height: auto;
+  margin: 14px 0 0 -2%;
+  padding-bottom: 10px;
+}
+
+/* ---------- Servicios: tablero de tarifas ---------- */
+.servicios {
+  padding: 44px var(--lado) 56px;
+  background: linear-gradient(rgba(0, 0, 0, .28), transparent 220px), var(--oscuro);
+  color: var(--claro);
+}
+.servicios__boton { width: 100%; margin-top: 26px; }
+.servicios .nota { color: var(--acento); }
+.tablero { margin-top: 20px; }
+.fila {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 0;
+  border-top: 1px solid rgba(255, 255, 255, .28);
+}
+/* La pieza, como en una mesa de fotos: fondo claro con luz de arriba */
+.fila__imagen {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  border-radius: 6px;
+  background: radial-gradient(110% 100% at 35% 15%, #fff, #dfe3e0 55%, #aab2ad);
+  object-fit: cover;
+}
+.fila__nombre { flex: 1; font: 600 25px/1.1 var(--titulos); }
+.fila__nombre small { display: block; margin-top: 3px; font: 400 16px/1.2 var(--texto); }
+.fila__precio {
+  flex: none;
+  color: var(--acento);
+  font: 700 42px/1 var(--titulos);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ---------- Pasos: la ciclovía ---------- */
+.pasos { padding: 56px 0 60px; }
+.pasos h2 { padding: 0 var(--lado); }
+.ruta { position: relative; margin: 26px 20px 0; }
+.ruta::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 76px;
+  background: linear-gradient(100deg, rgba(255, 255, 255, .1), rgba(0, 0, 0, .2)), var(--principal);
+}
+.paso { position: relative; min-height: 158px; padding: 16px 0 20px 98px; }
+.paso:last-child { min-height: 128px; }
+.paso__numero {
+  position: absolute;
+  top: 10px;
+  left: 0;
+  width: 76px;
+  color: var(--claro);
+  font: 700 76px/.95 var(--titulos);
+  text-align: center;
+}
+/* Línea discontinua que une un número con el siguiente */
+.paso::after {
+  content: "";
+  position: absolute;
+  top: 90px;
+  bottom: -4px;
+  left: 35px;
+  width: 6px;
+  background: repeating-linear-gradient(var(--claro) 0 16px, transparent 16px 27px);
+}
+.paso:last-child::after { bottom: 0; }
+.paso h3 { font: 700 32px/1.05 var(--titulos); }
+.paso p { margin-top: 6px; line-height: 1.4; }
+
+/* ---------- Horario y zona ---------- */
+.horario { padding: 48px var(--lado) 54px; background: radial-gradient(80% 120% at 25% 0, rgba(255, 255, 255, .28), transparent), var(--acento); }
+.horario__datos { display: grid; gap: 22px; margin-top: 24px; }
+.horario__datos p { padding-top: 14px; border-top: 4px solid var(--oscuro); }
+.horario__datos span { display: block; }
+.horario__datos strong { display: block; margin-top: 2px; font: 700 38px/1 var(--titulos); text-wrap: balance; }
+
+/* ---------- Pie ---------- */
+.pie {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 24px;
+  padding: 24px var(--lado);
+  background: var(--oscuro);
+  color: var(--claro);
+  font-size: 16px;
+}
+.pie__nombre { font: 700 22px/1.2 var(--titulos); }
+
+/* ---------- Botón flotante: solo en celular ----------
+   Va de borde a borde para no tapar letras a medias. */
+.flotante {
+  position: fixed;
+  z-index: 5;
+  inset: auto 0 0;
+  min-height: 58px;
+  padding-bottom: calc(10px + env(safe-area-inset-bottom));
+  border-top: 3px solid var(--oscuro);
+}
+.flotante--oculto { visibility: hidden; }
+
+@media (max-width: 767px) {
+  .pie { padding-bottom: calc(82px + env(safe-area-inset-bottom)); }
+}
+@media (min-width: 768px) {
+  .flotante { display: none; }
+}
+
+/* ---------- Aurora Hub Perú: franja y cierre ---------- */
+.franja, .aurora {
+  --noche: #07101c;
+  --turquesa: #2cf5c8;
+  --rosa: #ff4fa3;
+  background: var(--noche);
+  color: #e8eef6;
+}
+.franja { padding: 7px 10px; font-size: 12px; line-height: 18px; text-align: center; }
+.franja b { color: var(--turquesa); font-weight: 600; }
+
+.aurora { display: grid; gap: 28px; padding: 56px var(--lado) 60px; }
+.aurora__firma { color: var(--turquesa); font-weight: 600; }
+.aurora__firma::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 9px;
+  border-radius: 50%;
+  background: var(--rosa);
+}
+.aurora h2 { margin-top: 12px; font: 600 clamp(29px, 8vw, 46px)/1.12 var(--texto); letter-spacing: -.02em; }
+.aurora__precio { margin-top: 18px; font-size: 20px; }
+.aurora__precio strong { color: var(--turquesa); font-size: 58px; font-weight: 600; line-height: 1; letter-spacing: -.03em; }
+.aurora ul { margin: 8px 0 26px; }
+.aurora li { position: relative; padding: 7px 0 7px 30px; }
+.aurora li::before {
+  content: "";
+  position: absolute;
+  top: 13px;
+  left: 3px;
+  width: 8px;
+  height: 14px;
+  border: solid var(--turquesa);
+  border-width: 0 2.5px 2.5px 0;
+  transform: rotate(42deg);
+}
+.boton--aurora { background: var(--turquesa); color: var(--noche); border-radius: 999px; }
+.boton--aurora:hover { background: #e8eef6; }
+
+/* ---------- Tablet ---------- */
+@media (min-width: 600px) {
+  .portada__texto { padding: 28px 40px 0; }
+  .fila { gap: 22px; }
+  .fila__imagen { width: 88px; height: 88px; }
+  .servicios__boton { width: auto; }
+  .fila__nombre { font-size: 32px; }
+  .fila__nombre small { display: inline; }
+  .fila__precio { font-size: 52px; }
+  .franja { font-size: 14px; }
+  .servicios, .horario, .aurora, .pie { padding-left: max(40px, var(--lado)); padding-right: max(40px, var(--lado)); }
+  .pasos h2 { padding: 0 max(40px, var(--lado)); }
+  .ruta { margin-left: 40px; margin-right: 40px; }
+  .horario__datos { grid-template-columns: 1fr 1fr; gap: 40px; }
+}
+
+/* ---------- PC ---------- */
+@media (min-width: 900px) {
+  .portada {
+    --ancho: min(62vw, 1020px);
+    min-height: clamp(600px, calc(100vh - 32px), 780px);
+    background:
+      radial-gradient(48% 75% at 72% 48%, rgba(255, 233, 184, .26), transparent),
+      linear-gradient(90deg, rgba(0, 0, 0, .3), transparent 60%, rgba(0, 0, 0, .25)),
+      var(--principal);
+  }
+  .portada__fondo {
+    top: 0;
+    bottom: auto;
+    width: 66%;
+    height: calc(100% - var(--piso));
+    object-position: 100% 0;
+    opacity: .85;
+    -webkit-mask-image: linear-gradient(90deg, transparent 4%, #000 42%);
+    mask-image: linear-gradient(90deg, transparent 4%, #000 42%);
+  }
+  .portada__texto { width: 54%; padding: 40px 0 120px max(40px, var(--lado)); }
+  .marca img { width: 64px; height: 64px; }
+  .marca h1 { font-size: 40px; }
+  .frase { margin-top: 44px; font-size: clamp(76px, 7.4vw, 112px); }
+  .apoyo { margin-top: 20px; font-size: 21px; }
+  .portada .boton { margin-top: 30px; }
+  .portada__dibujo {
+    position: absolute;
+    right: -6vw;
+    bottom: 0;
+    margin: 0;
+  }
+
+  .servicios { display: grid; grid-template-columns: 1fr 2fr; grid-template-rows: auto 1fr; gap: 28px 48px; padding-top: 72px; padding-bottom: 84px; }
+  .servicios .cabeza { flex-direction: column; align-items: flex-start; align-self: start; }
+  .tablero { grid-area: 1 / 2 / span 2; margin-top: 0; }
+  .servicios__boton { align-self: start; justify-self: start; margin-top: 0; }
+  .fila { padding: 14px 0; }
+  .fila__nombre { font-size: 36px; }
+  .fila__precio { font-size: 60px; }
+
+  /* La ciclovía se acuesta y cruza la pantalla de lado a lado */
+  .pasos { padding: 80px 0 84px; }
+  .ruta {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr 1fr;
+    margin: 36px 0 0;
+    padding: 0 max(40px, var(--lado));
+    overflow: hidden;
+  }
+  .ruta::before { inset: 0 0 auto; width: auto; height: 128px; }
+  .paso, .paso:last-child { min-height: 0; padding: 150px 40px 0 0; }
+  .paso__numero { top: 0; width: auto; font-size: 124px; line-height: 126px; }
+  .paso::after, .paso:last-child::after {
+    top: 61px;
+    bottom: auto;
+    left: 78px;
+    right: 22px;
+    width: auto;
+    height: 7px;
+    background: repeating-linear-gradient(90deg, var(--claro) 0 34px, transparent 34px 62px);
+  }
+  .paso:last-child::after { right: -50vw; }
+  .paso h3 { font-size: 40px; }
+
+  .horario { display: grid; grid-template-columns: 1fr 2fr; gap: 48px; padding-top: 72px; padding-bottom: 76px; }
+  .horario .cabeza { flex-direction: column; align-items: flex-start; align-self: start; }
+  .horario__datos { margin-top: 0; }
+  .horario__datos strong { font-size: 50px; }
+
+  .aurora { grid-template-columns: 1.2fr 1fr; gap: 72px; align-items: center; padding-top: 84px; padding-bottom: 88px; }
+  .aurora__precio strong { font-size: 84px; }
+}
+
+/* ---------- Barra de index.html?preparar (solo la vemos nosotros) ---------- */
+.preparar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 20px;
+  padding: 12px 20px;
+  border-bottom: 3px solid #1b1b1b;
+  background: #fff;
+  color: #1b1b1b;
+  font-size: 16px;
+}
+.preparar button {
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 0;
+  border-radius: 6px;
+  background: #1b1b1b;
+  color: #fff;
+  font: 600 16px/1.2 var(--texto);
+  cursor: pointer;
+}

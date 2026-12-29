@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" stroke="#1E2422" stroke-linecap="round" stroke-linejoin="round">
+  <title>Señal amarilla con una bicicleta</title>
+  <rect x="11" y="11" width="42" height="42" rx="5" transform="rotate(45 32 32)" fill="#F6C21C" stroke="none"/>
+  <rect x="14" y="14" width="36" height="36" rx="3" transform="rotate(45 32 32)" stroke-width="2"/>
+  <g stroke-width="2.800">
+    <circle cx="21.500" cy="37" r="7"/>
+    <circle cx="42.500" cy="37" r="7"/>
+    <path d="M21.500 37L28 26H38.500L42.500 37M27.500 24.500L31.500 37H21.500M31.500 37L38.500 26M25 22.500H30M38.500 26L37 21H41.500"/>
+  </g>
+</svg>

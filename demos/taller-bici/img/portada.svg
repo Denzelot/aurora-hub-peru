@@ -1,0 +1,257 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" width="960" height="620" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Bicicleta amarilla en un soporte de taller</title>
+  <style>
+    .gira { transform-box: fill-box; transform-origin: center; animation: girar 2.6s cubic-bezier(.2, .55, .2, 1) .3s 1; }
+    @keyframes girar { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { .gira { animation: none; } }
+  </style>
+  <defs>
+    <!-- La luz llega de arriba a la izquierda en todas las piezas -->
+    <linearGradient id="aro" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/><stop offset=".22" stop-color="#C3CBCD"/><stop offset=".42" stop-color="#7C878A"/>
+      <stop offset=".6" stop-color="#D5DBDC"/><stop offset=".8" stop-color="#6A7477"/><stop offset="1" stop-color="#A9B2B4"/>
+    </linearGradient>
+    <linearGradient id="goma" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4B4F50"/><stop offset=".4" stop-color="#1F2223"/><stop offset="1" stop-color="#0B0C0D"/>
+    </linearGradient>
+    <linearGradient id="costado" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E3B67C"/><stop offset=".5" stop-color="#B98650"/><stop offset="1" stop-color="#7C5228"/>
+    </linearGradient>
+    <linearGradient id="brillo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".6"/><stop offset=".34" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="poste" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#4D575A"/><stop offset=".25" stop-color="#E9EEEF"/><stop offset=".5" stop-color="#9BA5A8"/><stop offset="1" stop-color="#363E40"/>
+    </linearGradient>
+    <linearGradient id="barra" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6D777A"/><stop offset=".28" stop-color="#EFF3F4"/><stop offset=".55" stop-color="#98A2A5"/><stop offset="1" stop-color="#333A3C"/>
+    </linearGradient>
+    <linearGradient id="negro" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5B6163"/><stop offset=".35" stop-color="#2A2E2F"/><stop offset="1" stop-color="#0E1011"/>
+    </linearGradient>
+    <linearGradient id="cuero" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#DDA069"/><stop offset=".3" stop-color="#A9653A"/><stop offset=".75" stop-color="#6B3A1C"/><stop offset="1" stop-color="#3A1D0C"/>
+    </linearGradient>
+    <linearGradient id="termo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#C9CFCC"/><stop offset=".25" stop-color="#FFFFFF"/><stop offset=".6" stop-color="#DDE2DF"/><stop offset="1" stop-color="#8A9490"/>
+    </linearGradient>
+    <linearGradient id="lata" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#D9432F"/><stop offset="1" stop-color="#7E1C12"/>
+    </linearGradient>
+    <linearGradient id="tapa" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F48A72"/><stop offset=".3" stop-color="#D9432F"/><stop offset="1" stop-color="#A32A1B"/>
+    </linearGradient>
+    <filter id="suave" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="9 4"/></filter>
+    <filter id="pegada" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="4 2"/></filter>
+
+    <!-- 32 rayos cruzados: un par repetido 16 veces -->
+    <g id="r1"><path d="M12 0V-134M-12 0V-134"/><path d="M12-127V-134M-12-127V-134" stroke-width="3.500"/></g>
+    <g id="r2"><use href="#r1"/><use href="#r1" transform="rotate(22.500)"/></g>
+    <g id="r4"><use href="#r2"/><use href="#r2" transform="rotate(45)"/></g>
+    <g id="r8"><use href="#r4"/><use href="#r4" transform="rotate(90)"/></g>
+
+    <!-- Lo que no gira a la vista: llanta, aro y disco -->
+    <g id="rueda-fija">
+      <circle r="160" stroke="url(#goma)" stroke-width="20"/>
+      <circle r="151" stroke="url(#costado)" stroke-width="8"/>
+      <circle r="155.500" stroke="#0B0C0D" stroke-opacity=".5" stroke-width="1.500"/>
+      <circle r="140" stroke="url(#aro)" stroke-width="13"/>
+      <circle r="146.500" stroke="#23282A" stroke-width="1.500"/>
+      <circle r="133.500" stroke="#3A4244" stroke-width="1.200"/>
+      <circle r="140" stroke="#23282A" stroke-opacity=".35" stroke-width="1"/>
+      <circle r="38" stroke="#7F8A8D" stroke-width="9"/>
+      <circle r="38" stroke="#2B3133" stroke-width="4" stroke-dasharray="3 7" stroke-linecap="butt"/>
+      <circle r="42.500" stroke="#E4E9EA" stroke-width="1"/>
+    </g>
+    <!-- Lo que sí gira: tacos, rayos y válvula -->
+    <g id="rueda-gira">
+      <circle r="169" stroke="#141617" stroke-width="5" stroke-dasharray="5.500 3.349" stroke-linecap="butt"/>
+      <g stroke="#E6ECED" stroke-width="1.700"><use href="#r8"/><use href="#r8" transform="rotate(180)"/></g>
+      <path d="M0-133V-112" stroke="#D9B45B" stroke-width="4.500"/>
+      <path d="M0-116V-108" stroke="#1B1E1F" stroke-width="6"/>
+    </g>
+    <g id="maza">
+      <circle r="17" fill="url(#aro)" stroke="#2B3133" stroke-width="1.500"/>
+      <circle r="10" fill="url(#negro)"/>
+    </g>
+
+    <!-- Tubos del cuadro -->
+    <path id="vainas" d="M230 400L436 429M230 400L369 197"/>
+    <path id="tubos" d="M443 430L367 181M369 191L636 166M650 208L443 430"/>
+    <path id="direccion" d="M633 155L651 211"/>
+    <path id="horquilla" d="M656 226L700 334C710 359 722 382 735 400"/>
+    <path id="manubrio" d="M664 117C680 114 694 115 705 121C723 131 726 152 713 166C703 176 690 177 668 176"/>
+    <path id="cadena" d="M444 388L231 378A22 22 0 1 0 240 420L252 441A9 9 0 0 1 251 453L249 485A9 9 0 0 0 259 499L436 471.500A42 42 0 1 0 444 388Z"/>
+  </defs>
+
+  <g transform="translate(0 -50)">
+    <!-- Sombras en el piso -->
+    <ellipse cx="500" cy="624" rx="290" ry="13" fill="#000" fill-opacity=".5" filter="url(#suave)"/>
+    <ellipse cx="129" cy="641" rx="82" ry="6" fill="#000" fill-opacity=".75" filter="url(#pegada)"/>
+    <g fill="#000" fill-opacity=".7" filter="url(#pegada)">
+      <ellipse cx="408" cy="642" rx="26" ry="4"/><ellipse cx="612" cy="642" rx="26" ry="4"/>
+    </g>
+
+    <!-- Soporte de taller: queda detrás de la bici -->
+    <g>
+      <path d="M510 566L410 634M510 566L610 634" stroke="#30383A" stroke-width="16"/>
+      <path d="M510 565L410 633M510 565L610 633" stroke="#8D989B" stroke-width="10"/>
+      <path d="M509 562L409 630M511 562L611 630" stroke="#E6EBEC" stroke-width="2.500"/>
+      <path d="M399 640L418 627M621 640L602 627" stroke="#111314" stroke-width="17"/>
+      <rect x="500" y="146" width="20" height="440" rx="4" fill="url(#poste)"/>
+      <rect x="494" y="330" width="32" height="260" rx="5" fill="url(#poste)"/>
+      <rect x="489" y="318" width="42" height="28" rx="6" fill="url(#negro)"/>
+      <path d="M531 332H549" stroke="#2A2E2F" stroke-width="7"/>
+      <circle cx="553" cy="332" r="9" fill="url(#negro)"/>
+      <rect x="487" y="548" width="46" height="26" rx="6" fill="url(#negro)"/>
+      <rect x="368" y="137" width="142" height="18" rx="4" fill="url(#barra)"/>
+      <rect x="488" y="126" width="44" height="42" rx="9" fill="url(#negro)"/>
+      <circle cx="510" cy="147" r="10" fill="url(#aro)"/>
+      <circle cx="510" cy="147" r="4" fill="#2A2E2F"/>
+    </g>
+
+    <!-- Caja de herramientas -->
+    <path d="M102 588V572Q102 566 108 566H150Q156 566 156 572V588" stroke="#22282A" stroke-width="9"/>
+    <path d="M101 586V572Q102 565 108 565H150" stroke="#B9C2C4" stroke-width="2.500"/>
+    <rect x="62" y="600" width="134" height="41" rx="4" fill="url(#lata)"/>
+    <path d="M62 611H196" stroke="#000" stroke-opacity=".35" stroke-width="5" stroke-linecap="butt"/>
+    <rect x="56" y="584" width="146" height="22" rx="5" fill="url(#tapa)"/>
+    <path d="M62 587.500H196" stroke="#FFD9CF" stroke-opacity=".8" stroke-width="1.500"/>
+    <rect x="80" y="598" width="16" height="18" rx="2.500" fill="url(#barra)"/>
+    <rect x="162" y="598" width="16" height="18" rx="2.500" fill="url(#barra)"/>
+
+    <!-- Biela y pedal del otro lado -->
+    <path d="M443 430L369 387" stroke="#23282A" stroke-width="13"/>
+    <path d="M442 427L370 385" stroke="#737E81" stroke-width="4"/>
+    <rect x="344" y="380" width="50" height="14" rx="4" fill="url(#negro)"/>
+
+    <!-- Ruedas iguales; gira la de atrás -->
+    <g transform="translate(735 400)">
+      <use href="#rueda-fija"/><use href="#rueda-gira" transform="rotate(100)"/>
+      <circle r="163" stroke="url(#brillo)" stroke-width="5"/>
+      <use href="#maza"/>
+    </g>
+    <g transform="translate(230 400)">
+      <use href="#rueda-fija"/><g class="gira"><use href="#rueda-gira" transform="rotate(-24)"/></g>
+      <circle r="163" stroke="url(#brillo)" stroke-width="5"/>
+      <!-- Piñones -->
+      <circle r="34" fill="#4A5356" stroke="#AEB8BA" stroke-width="4" stroke-dasharray="3.400 2.534" stroke-linecap="butt"/>
+      <circle r="29" fill="#6D787B" stroke="#CDD4D6" stroke-width="3" stroke-dasharray="3 2.522" stroke-linecap="butt"/>
+      <circle r="24" fill="#4A5356" stroke="#DDE3E4" stroke-width="3" stroke-dasharray="3 2.386" stroke-linecap="butt"/>
+      <circle r="17" fill="url(#aro)"/>
+    </g>
+
+    <!-- Tija del asiento -->
+    <path d="M367 181L347 116" stroke="#121415" stroke-width="13"/>
+    <path d="M364 180L344 115" stroke="#7B8588" stroke-width="3"/>
+
+    <!-- Potencia, separadores y timón de carrera -->
+    <path d="M633 155L627 135" stroke="#101213" stroke-width="19" stroke-linecap="butt"/>
+    <path d="M628 139L664 118" stroke="#121415" stroke-width="16"/>
+    <path d="M626 134L662 113" stroke="#7B8588" stroke-width="3"/>
+    <path d="M722 101C752 78 716 196 672 230M714 104C704 142 668 128 644 186" stroke="#0F1112" stroke-width="3"/>
+    <use href="#manubrio" stroke="#4A2611" stroke-width="16"/>
+    <use href="#manubrio" stroke="#935430" stroke-width="12"/>
+    <use href="#manubrio" stroke="#D0935F" stroke-width="4" transform="translate(-1.500 -3)"/>
+    <use href="#manubrio" stroke="#3A1D0C" stroke-opacity=".55" stroke-width="15" stroke-dasharray="1.400 8" stroke-linecap="butt"/>
+    <path d="M664 176H669" stroke="#111314" stroke-width="17" stroke-linecap="butt"/>
+    <path d="M728 104C740 122 740 146 729 168" stroke="#2B3133" stroke-width="7"/>
+    <path d="M727 105C738 122 738 146 727 166" stroke="#D5DBDC" stroke-width="3"/>
+    <path d="M692 112C706 109 715 101 721 91C726 83 736 86 735 96C734 110 728 121 716 129Z" fill="url(#negro)"/>
+    <path d="M702 109C713 105 719 98 724 90" stroke="#A5AEB0" stroke-width="2"/>
+
+    <!-- Horquilla -->
+    <use href="#horquilla" stroke="#7D5200" stroke-width="15"/>
+    <use href="#horquilla" stroke="#E0A00E" stroke-width="12"/>
+    <use href="#horquilla" stroke="#F9C524" stroke-width="7" transform="translate(-1.500 -.5)"/>
+    <use href="#horquilla" stroke="#FFF0B0" stroke-width="2" transform="translate(-3.200 -.5)"/>
+
+    <!-- Cuadro: del borde en sombra al reflejo -->
+    <use href="#vainas" stroke="#7D5200" stroke-width="12"/>
+    <use href="#vainas" stroke="#E0A00E" stroke-width="9"/>
+    <use href="#vainas" stroke="#FFDC66" stroke-width="3" transform="translate(-1 -1.800)"/>
+    <use href="#tubos" stroke="#7D5200" stroke-width="21"/>
+    <use href="#direccion" stroke="#7D5200" stroke-width="26"/>
+    <use href="#tubos" stroke="#D8960A" stroke-width="18"/>
+    <use href="#direccion" stroke="#D8960A" stroke-width="22"/>
+    <use href="#tubos" stroke="#F6BF17" stroke-width="12.500" transform="translate(-1.300 -1.600)"/>
+    <use href="#direccion" stroke="#F6BF17" stroke-width="15" transform="translate(-2 -.5)"/>
+    <!-- Franjas crema pintadas -->
+    <g stroke="#F7F1DF" stroke-width="18" stroke-linecap="butt">
+      <path d="M396 276L405 305.500M409.500 320L412 328"/>
+      <path d="M612 248.700L590 272.300M584 278.800L579 284.100"/>
+    </g>
+    <g stroke="#6B5C3A" stroke-opacity=".45" stroke-width="5" stroke-linecap="butt">
+      <path d="M402.500 274L411.500 303.500M416 318L418.500 326"/>
+      <path d="M617 253.300L595 277M589 283.500L584 288.700"/>
+    </g>
+    <use href="#tubos" stroke="#FFE27A" stroke-width="4.500" transform="translate(-2.400 -3)"/>
+    <use href="#direccion" stroke="#FFE27A" stroke-width="5" transform="translate(-5 0)"/>
+    <use href="#tubos" stroke="#FFFDF0" stroke-width="1.500" transform="translate(-2.800 -3.600)"/>
+    <use href="#direccion" stroke="#FFFDF0" stroke-width="1.700" transform="translate(-5.500 0)"/>
+    <!-- Juego de dirección y abrazadera -->
+    <path d="M618.500 153L643.500 145M641 219L666.500 211" stroke="#15181A" stroke-width="7"/>
+    <path d="M619 151L642 143.700M641.500 217L664 210" stroke="#A5AEB0" stroke-width="1.500"/>
+    <path d="M356 177L376 171" stroke="#15181A" stroke-width="8"/>
+
+    <!-- Caramañola -->
+    <g transform="translate(526 301) rotate(-47)">
+      <path d="M-46 19H40" stroke="#1B1F20" stroke-width="4"/>
+      <rect x="-46" y="-17" width="80" height="34" rx="7" fill="url(#termo)"/>
+      <rect x="-22" y="-17" width="26" height="34" fill="#0B5D43" fill-opacity=".85"/>
+      <rect x="-22" y="-11" width="26" height="5" fill="#FFFFFF" fill-opacity=".35"/>
+      <rect x="32" y="-15" width="13" height="30" rx="3" fill="url(#negro)"/>
+      <rect x="45" y="-6" width="11" height="12" rx="3" fill="url(#termo)"/>
+      <path d="M-49 17V-12Q-48 -19-40 -19M12 19V-14Q12-20 6-20" stroke="#1B1F20" stroke-width="4"/>
+    </g>
+
+    <!-- Asiento de cuero -->
+    <path d="M302 108C316 128 372 124 400 99" stroke="#2B3133" stroke-width="5"/>
+    <path d="M302 107C316 126 372 122 400 98" stroke="#C8D0D2" stroke-width="2"/>
+    <rect x="338" y="110" width="22" height="13" rx="4" fill="url(#negro)" transform="rotate(-10 349 116)"/>
+    <path d="M280 84C283 74 298 73 318 76C350 81 388 83 412 86C425 88 425 97 412 99C386 101 364 103 346 110C322 119 297 118 286 106C280 99 278 91 280 84Z" fill="url(#cuero)"/>
+    <path d="M288 80C300 76 316 80 336 82C362 85 390 86 411 89" stroke="#F6CFA2" stroke-opacity=".75" stroke-width="2.200"/>
+    <path d="M290 105C304 113 324 111 342 104C364 97 388 96 410 95" stroke="#E2B07E" stroke-opacity=".7" stroke-width="1.200" stroke-dasharray="4 3"/>
+    <g fill="#E8B873" stroke="#5B3015" stroke-width="1"><circle cx="291" cy="90" r="3"/><circle cx="294" cy="99" r="3"/><circle cx="409" cy="92" r="2.500"/></g>
+
+    <!-- Mordaza del soporte, por delante de la tija -->
+    <g transform="rotate(-17 356 146)">
+      <rect x="337" y="128" width="42" height="36" rx="7" fill="url(#negro)"/>
+      <rect x="341" y="143" width="34" height="5" rx="2" fill="#D9432F"/>
+      <path d="M343 131H372" stroke="#A5AEB0" stroke-width="1.500"/>
+    </g>
+
+    <!-- Ejes -->
+    <circle cx="735" cy="400" r="9" fill="url(#aro)" stroke="#23282A" stroke-width="2"/>
+    <circle cx="735" cy="400" r="3.500" fill="#23282A"/>
+    <path d="M230 400L240 424" stroke="#23282A" stroke-width="12"/>
+    <circle cx="230" cy="400" r="10" fill="url(#aro)" stroke="#23282A" stroke-width="2"/>
+    <circle cx="230" cy="400" r="3.500" fill="#23282A"/>
+
+    <!-- Cambio trasero -->
+    <path d="M240 424L246 447" stroke="#15181A" stroke-width="15"/>
+    <path d="M237 424L242 443" stroke="#8D989B" stroke-width="3"/>
+    <path d="M246 447L258 490" stroke="#23282A" stroke-width="9"/>
+    <g fill="#4A5356" stroke="#15181A" stroke-width="3"><circle cx="244" cy="447" r="8"/><circle cx="258" cy="490" r="8"/></g>
+
+    <!-- Plato, cadena, biela y pedal -->
+    <circle cx="443" cy="430" r="17" fill="url(#negro)"/>
+    <circle cx="443" cy="430" r="33" stroke="url(#aro)" stroke-width="9"/>
+    <circle cx="443" cy="430" r="40" stroke="#8D989B" stroke-width="5" stroke-dasharray="3.500 2.784" stroke-linecap="butt"/>
+    <circle cx="443" cy="430" r="28" stroke="#23282A" stroke-width="1.500"/>
+    <path d="M443 430V398M443 430L473.400 420.100M443 430L461.800 455.900M443 430L424.200 455.900M443 430L412.600 420.100" stroke="#23282A" stroke-width="10"/>
+    <path d="M442 429V399M442 429L472 419M442 429L461 455M442 429L423 455M442 429L413 419" stroke="#A9B2B4" stroke-width="4"/>
+    <use href="#cadena" stroke="#17191A" stroke-width="7"/>
+    <use href="#cadena" stroke="#8D989B" stroke-width="4.500" stroke-dasharray="5.500 3" stroke-linecap="butt"/>
+    <use href="#cadena" stroke="#F1F4F4" stroke-width="1.300" stroke-dasharray="4 4.500" stroke-linecap="butt" transform="translate(-.5 -1)"/>
+    <path d="M437.500 441L511.500 481A8.500 8.500 0 0 0 520.500 466L450 419.500A13 13 0 1 0 437.500 441Z" fill="#23282A"/>
+    <path d="M438.500 438.500L512.500 478.500A6 6 0 0 0 518.500 467.500L449 421.500A10.500 10.500 0 1 0 438.500 438.500Z" fill="url(#aro)"/>
+    <path d="M456 433L504 463" stroke="#5E686B" stroke-width="3.500"/>
+    <circle cx="443" cy="430" r="6.500" fill="#23282A"/>
+    <circle cx="442" cy="429" r="2.500" fill="#8D989B"/>
+    <rect x="490" y="465" width="54" height="16" rx="4" fill="url(#negro)"/>
+    <path d="M495 467.500H539" stroke="#C8D0D2" stroke-width="1.800"/>
+    <path d="M496 465V462M506 465V462M528 465V462M538 465V462" stroke="#C8D0D2" stroke-width="2.500"/>
+    <circle cx="517" cy="473" r="4" fill="url(#aro)"/>
+  </g>
+</svg>

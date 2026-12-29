@@ -1,0 +1,1848 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>nácar · Odontología con calma</title>
+<meta name="description" content="Clínica dental en Miraflores. Te atiende la Dra. Lucía Paredes: ves tu plan en pantalla, exploras un diente en 3D y reservas tu cita. Concepto de diseño.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3CradialGradient id='g' cx='35%25' cy='30%25' r='75%25'%3E%3Cstop offset='0' stop-color='%23fff'/%3E%3Cstop offset='.4' stop-color='%23F4C9D6'/%3E%3Cstop offset='.72' stop-color='%23C9B8F5'/%3E%3Cstop offset='1' stop-color='%23A8E6E0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='16' cy='16' r='14' fill='url(%23g)' stroke='%231668E3' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&family=Newsreader:ital,opsz,wght@1,6..72,400&family=Sacramento&display=swap" rel="stylesheet">
+<style>
+:root{--azul:#1668E3;--azul-h:#0F52BA;--prof:#0E2A47;--sec:#4A6076;--linea:#D5E3EC;--celeste:#E3F2FA;--menta-s:#DDF3EE;--nube:#F4F9FC;--menta:#19B79C;--lila:#8E7CF0;
+  --iris:linear-gradient(90deg,#1668E3,#19B79C,#8E7CF0,#1668E3);--sombra-t:0 12px 40px rgba(14,42,71,.08)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip}
+body{font-family:Figtree,system-ui,sans-serif;background:#fff;color:var(--prof);line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:800;line-height:1.02;letter-spacing:-.035em;text-wrap:balance}
+h1 em,h2 em{font-family:Newsreader,Georgia,serif;font-weight:400;letter-spacing:-.02em;font-size:1.08em;color:var(--azul)}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--azul);outline-offset:3px}
+
+.logo{position:relative;font-size:28px;font-weight:700;letter-spacing:-.045em;line-height:1;display:inline-block;padding:6px 0;color:var(--prof)}
+.logo .perla{position:relative}
+.logo .perla::after{content:"";position:absolute;left:50%;top:.06em;width:.28em;height:.28em;border-radius:50%;
+  background:radial-gradient(circle at 34% 30%,#fff 0 14%,transparent 44%),conic-gradient(from 200deg,#F4C9D6,#8FD9D0,#8E7CF0,#F4C9D6);box-shadow:0 0 0 1px rgba(22,104,227,.45),0 0 10px rgba(142,124,240,.55)}
+.cabecera{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:11px clamp(18px,4.2vw,64px);
+  background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid rgba(213,227,236,.8);transition:transform .35s}
+.cabecera nav{display:flex;align-items:center;gap:30px;font-size:14px;font-weight:500}
+.cabecera nav a:not(.btn){color:var(--sec);padding:12px 0}
+.cabecera nav a:not(.btn):hover{color:var(--azul)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;border-radius:999px;background:var(--azul);color:#fff;font-weight:700;font-size:15px;transition:transform .25s,box-shadow .25s,background .25s;white-space:nowrap}
+.btn:hover{background:var(--azul-h);transform:translateY(-2px);box-shadow:0 16px 30px -14px rgba(22,104,227,.75)}
+.btn.linea{background:#fff;color:var(--azul);box-shadow:inset 0 0 0 1.5px var(--azul)}
+.btn.linea:hover{background:var(--celeste);color:var(--azul-h)}
+.btn.mini-btn{min-height:44px;padding:0 20px;font-size:14px}
+
+/* ===== escena: hero + explorar sobre un mismo canvas fijo ===== */
+.escena{display:grid;grid-template-columns:minmax(0,1fr);background:var(--nube);position:relative;isolation:isolate}
+.atras,.frente{grid-area:1/1;align-self:start;position:sticky;top:0;height:100svh;pointer-events:none;overflow:hidden}
+.atras{z-index:1}
+.flujo{grid-area:1/1;min-width:0}
+.frente{z-index:4}
+#lienzo{position:absolute;inset:0;width:100%;height:100%;display:block}
+
+/* disco de tono medio: el diente nunca va directo sobre blanco */
+.disco{position:absolute;left:0;top:0;width:700px;height:700px;transform:translate(70vw,50vh) translate(-50%,-50%)}
+.disco .halo{position:absolute;inset:2%;border-radius:50%;background:conic-gradient(from 40deg,#9FD3F2,#A9E8DA,#CBC2FA,#BFDDF2,#9FD3F2);filter:blur(60px);opacity:.5;animation:girar 26s linear infinite}
+.disco .centro{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle closest-side,#BFDDF2 0%,#D6EAF7 45%,rgba(214,234,247,0) 70%)}
+@keyframes girar{to{transform:rotate(360deg)}}
+.disco b{position:absolute;width:var(--t);height:var(--t);margin:calc(var(--t) / -2);filter:drop-shadow(0 0 1.5px var(--azul)) drop-shadow(0 0 3px rgba(22,104,227,.55));animation:titilar 3.4s ease-in-out infinite}
+.disco b::after,.chispa::after{content:"";position:absolute;inset:0;background:#fff;clip-path:polygon(50% 0,59% 41%,100% 50%,59% 59%,50% 100%,41% 59%,0 50%,41% 41%)}
+@keyframes titilar{0%,100%{transform:scale(.45) rotate(0);opacity:.45}50%{transform:scale(1) rotate(20deg);opacity:1}}
+.sombra{position:absolute;left:0;top:0;width:380px;height:64px;transform:translate(-100vw,0);background:radial-gradient(closest-side,rgba(14,42,71,.26),rgba(14,42,71,.14) 55%,rgba(14,42,71,0));filter:blur(6px)}
+@media (min-width:861px){#lienzo{filter:drop-shadow(0 28px 36px rgba(23,80,140,.22))}}
+
+.hero{min-height:100svh;display:grid;grid-template-columns:minmax(0,47fr) minmax(0,53fr);grid-template-rows:1fr auto auto 1fr;column-gap:24px;padding:84px clamp(18px,4.2vw,64px) 122px;position:relative;z-index:2}
+.escena::before{content:"";grid-area:1/1;align-self:start;height:125svh;background:linear-gradient(180deg,rgba(244,249,252,0) 62%,#F4F9FC),linear-gradient(96deg,#fff 30%,#F3F9FD 52%,#E3F2FA)}
+.h-titulo{grid-column:1;grid-row:2;min-width:0}
+.h-pie{grid-column:1;grid-row:3;min-width:0}
+.sobre,.etiqueta{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:700;color:var(--azul);margin-bottom:18px}
+.sobre::before,.etiqueta::before{content:"";width:34px;height:2px;background:var(--iris);flex:none}
+h1{font-size:clamp(40px,min(5.9vw,11svh),92px);line-height:.98}
+h1 em{display:block;padding:0 .08em .1em 0}
+.bajada{font-size:clamp(16px,1.3vw,18.5px);color:var(--sec);max-width:44ch;margin:18px 0 26px}
+.barra{display:flex;align-items:center;gap:0;padding:8px;border-radius:999px;background:#fff;border:1px solid var(--linea);box-shadow:0 24px 50px -22px rgba(14,42,71,.3);max-width:640px}
+.barra label{flex:1 1 0;min-width:0;padding:2px 12px 2px 16px;border-right:1px solid var(--linea)}
+.barra .btn{border:0}
+.barra label:first-child{flex-grow:1.35}
+.barra label:last-of-type{border-right:0;flex-grow:.8}
+.barra span{display:block;font-size:11.5px;font-weight:700;color:var(--sec)}
+.barra select{width:100%;border:0;background:transparent;font:700 15px Figtree,system-ui,sans-serif;color:var(--prof);min-height:28px;cursor:pointer;text-overflow:ellipsis}
+.acciones{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:14px}
+.solo-cel{display:none}
+.ver-diente{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:700;font-size:14.5px;color:var(--azul);padding-left:4px}
+.ver-diente:hover{text-decoration:underline;text-underline-offset:5px}
+
+/* retrato con arco, el diente montado en su esquina y dos tarjetas */
+.retrato{--h:min(100svh - 214px, 700px, 54vw);--px:0;--py:0;grid-column:2;grid-row:1/-1;align-self:center;justify-self:end;position:relative;height:var(--h);width:calc(var(--h) * .74);margin-right:3%}
+.retrato::before{content:"";position:absolute;inset:-7% -20% -9% -24%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,#C9E4F6,#DCEFFA 62%,rgba(227,242,250,0))}
+.foto{position:absolute;inset:0;border-radius:300px 300px 28px 28px;box-shadow:0 36px 70px -30px rgba(14,42,71,.4);background:var(--celeste);animation:descubre 1.3s .1s cubic-bezier(.7,0,.2,1) both;transform:translate(calc(var(--px) * 6px),calc(var(--py) * 6px))}
+.foto img{width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block}
+@keyframes descubre{from{clip-path:inset(100% -90px -90px -90px)}to{clip-path:inset(-90px)}}
+.hueco{position:absolute;left:calc(var(--h) * -.23);bottom:-1%;width:calc(var(--h) * .44);height:calc(var(--h) * .56);display:grid;place-items:center}
+.respaldo{display:none;width:72%;height:auto;filter:drop-shadow(0 24px 24px rgba(23,80,140,.3))}
+.flota{position:absolute;display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.96);border:1px solid var(--linea);box-shadow:0 18px 40px -16px rgba(14,42,71,.35);line-height:1.25;font-size:12.5px;color:var(--sec);text-align:left;
+  transform:translate(calc(var(--px) * 28px),calc(var(--py) * 16px));animation:surgir .7s cubic-bezier(.2,.8,.2,1) both,flotar 6s ease-in-out infinite}
+.flota b{display:block;color:var(--prof);font-size:17px;letter-spacing:-.01em}
+.proxima{right:calc(var(--h) * -.07);top:23%;border-radius:18px;padding:13px 18px 13px 16px;cursor:pointer;font-family:inherit;animation-delay:1.1s,1.8s}
+.proxima small{display:block;font-size:11px}
+.proxima:hover{border-color:var(--azul);animation-play-state:paused}
+.doc{right:calc(var(--h) * -.035);bottom:8%;border-radius:999px;padding:7px 20px 7px 7px;animation-delay:1.35s,-1.2s}
+.doc img{width:46px;height:46px;border-radius:50%;object-fit:cover;display:block}
+.punto{flex:none;width:11px;height:11px;border-radius:50%;background:var(--menta);box-shadow:0 0 0 0 rgba(25,183,156,.5);animation:latir 1.8s infinite}
+@keyframes latir{70%{box-shadow:0 0 0 10px rgba(25,183,156,0)}100%{box-shadow:0 0 0 0 rgba(25,183,156,0)}}
+@keyframes surgir{from{opacity:0;scale:.86}}
+@keyframes flotar{50%{translate:0 -9px}}
+
+/* franja de confianza */
+.franja{position:relative;z-index:2}
+@media (min-width:861px){.franja{margin-top:-106px;min-height:106px;border-top:1px solid rgba(21,86,150,.13)}section.franja ul{padding:14px 0 52px}}
+.franja ul{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;width:min(1180px,100% - clamp(36px,8vw,128px));margin-inline:auto;padding:26px 0}
+.franja li{display:flex;align-items:center;gap:12px;font-weight:700;font-size:14.5px;line-height:1.3}
+.franja svg{flex:none;color:var(--azul)}
+.explorar{position:relative;z-index:2}
+
+/* pasos */
+.paso{min-height:100svh;display:grid;grid-template-columns:minmax(0,55fr) minmax(0,45fr);align-items:center;padding:0 clamp(18px,4.2vw,64px)}
+.columna{grid-column:2;max-width:480px}
+.titulo-exp{font-size:clamp(32px,3.9vw,60px);margin-bottom:34px}
+.titulo-exp em{display:block}
+.tarjeta{position:relative;padding:30px 32px;border-radius:26px;background:#fff;border:1px solid var(--linea);box-shadow:var(--sombra-t)}
+.tarjeta::before{content:"";position:absolute;left:32px;right:32px;top:-1px;height:2px;background:var(--iris);background-size:200% 100%;opacity:0;transition:opacity .5s}
+.activo .tarjeta::before{opacity:1;animation:iris 6s linear infinite}
+@keyframes iris{to{background-position:200% 0}}
+.num{font-size:13px;font-weight:700;color:var(--azul)}
+.tarjeta h3{font-size:clamp(26px,2.6vw,38px);margin:8px 0 12px}
+.tarjeta p{color:var(--sec);font-size:16.5px}
+.enlace{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-weight:700;font-size:14px;color:var(--azul);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px;text-decoration-color:rgba(22,104,227,.35)}
+
+/* capa del diente */
+.zona{position:absolute;pointer-events:auto;touch-action:pan-y;cursor:grab;border-radius:40%}
+.zona:active{cursor:grabbing}
+[data-modo="2"] .zona{cursor:ew-resize}
+.lineas{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.lineas path{stroke:#7FA3C4;stroke-width:1.25}
+.lineas circle{fill:var(--azul);stroke:#fff;stroke-width:2}
+.lineas g{opacity:0;transition:opacity .5s}
+.lineas g.ya{opacity:1}
+#punteada{stroke:var(--azul);stroke-dasharray:2 7;stroke-width:2;stroke-linecap:round;transition:opacity .5s}
+.etq{position:absolute;opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s;line-height:1.25;white-space:nowrap;text-shadow:0 0 8px #fff,0 0 3px #fff}
+.etq.ya{opacity:1;transform:none}
+.etq.i{text-align:right}
+.etq b{display:block;font-size:17px;font-weight:700;letter-spacing:-.01em;color:var(--prof)}
+.etq span{font-size:13px;color:var(--sec)}
+
+.division{position:absolute;left:0;top:0;width:44px;margin-left:-22px;pointer-events:auto;touch-action:none;cursor:ew-resize;visibility:hidden;opacity:0;transition:opacity .4s}
+.division::before{content:"";position:absolute;left:21px;top:0;bottom:0;width:2px;background:linear-gradient(rgba(22,104,227,0),var(--azul) 12%,var(--azul) 88%,rgba(22,104,227,0));box-shadow:0 0 0 1px rgba(255,255,255,.8)}
+.division i{position:absolute;left:0;bottom:6%;width:44px;height:44px;border-radius:50%;background:var(--azul);border:3px solid #fff;box-shadow:0 10px 24px -6px rgba(14,42,71,.45)}
+.division i::before{content:"";position:absolute;inset:-3px;background:#fff;clip-path:polygon(18% 50%,36% 34%,36% 66%,18% 50%,82% 50%,64% 66%,64% 34%,82% 50%)}
+.rot{position:absolute;top:0;font-size:13px;font-weight:700;white-space:nowrap;padding:7px 14px;border-radius:999px;background:#fff;color:var(--prof);border:1px solid var(--linea);line-height:1.2;box-shadow:var(--sombra-t)}
+.rot small{font-weight:500;opacity:.85;font-size:11px}
+.rot.antes{right:34px}
+.rot.despues{left:34px;background:var(--azul);color:#fff;border-color:transparent}
+.chispa{position:absolute;width:var(--t);height:var(--t);margin:calc(var(--t) / -2);pointer-events:none;filter:drop-shadow(0 0 2px var(--azul));animation:chispa .75s ease-out forwards}
+@keyframes chispa{0%{transform:scale(0) rotate(0);opacity:0}35%{transform:scale(1) rotate(30deg);opacity:1}100%{transform:scale(.2) rotate(80deg);opacity:0}}
+
+.pista{position:absolute;left:0;top:0;display:flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.92);box-shadow:0 8px 18px -10px rgba(14,42,71,.4);font-size:13px;font-weight:700;color:var(--azul);white-space:nowrap;transition:opacity .5s}
+.pista.fuera,.pista.usada{opacity:0}
+
+.pestanas{position:absolute;left:29.5%;bottom:max(76px,4svh);transform:translate(-50%,16px);display:flex;gap:4px;padding:5px;border-radius:999px;background:var(--celeste);border:1px solid var(--linea);opacity:0;visibility:hidden;transition:opacity .4s,transform .4s,visibility .4s;pointer-events:auto}
+.explorando .pestanas{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.pestana{min-height:44px;padding:0 18px;border:0;border-radius:999px;background:transparent;color:var(--prof);font-size:14px;font-weight:700;white-space:nowrap;transition:background .25s,color .25s}
+.pestana[aria-pressed=true]{background:var(--azul);color:#fff}
+.fichero{display:none}
+
+.sinwebgl #lienzo,.sinwebgl .zona,.sinwebgl .pista,.sinwebgl .lineas,.sinwebgl #etiquetas,.sinwebgl .division,.sinwebgl .pestanas{display:none}
+.sinwebgl .respaldo{display:block}
+.sinwebgl .paso{display:block;min-height:0;padding:28px 18px}
+.sinwebgl .columna{max-width:560px;margin-inline:auto}
+.sinwebgl .paso:last-child{padding-bottom:80px}
+.sinwebgl .atras,.sinwebgl .frente{display:none}
+.sinwebgl .mini{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 260'%3E%3Cpath fill='%23fff' stroke='%231668E3' stroke-width='7' d='M40 52C46 30 66 22 80 36c8 8 14 8 20 0 6 8 14 8 22 0 14-14 36-6 42 16 8 30-6 50-14 64-6 12-4 20-6 40-3 40-10 84-24 84-14 0-6-58-20-62-14 4-6 62-20 62s-23-44-25-84c-1-20-2-28-8-40-10-18-15-34-7-64z'/%3E%3C/svg%3E") center/54% no-repeat,var(--celeste)}
+
+/* ===== tratamientos ===== */
+.marco{width:min(1180px,100% - clamp(36px,8vw,128px));margin-inline:auto}
+.tratamientos{position:relative;z-index:5;padding:clamp(84px,11vw,150px) 0 clamp(60px,8vw,110px);background:#fff}
+.tratamientos h2,.agenda h2{font-size:clamp(34px,4.8vw,70px)}
+.intro{color:var(--sec);font-size:17px;margin:16px 0 44px;max-width:52ch}
+.lista{list-style:none;border-top:1px solid var(--linea)}
+.fila{position:relative;display:grid;grid-template-columns:88px minmax(0,1fr) 90px 140px 40px;gap:24px;align-items:center;padding:18px 6px;border-bottom:1px solid var(--linea);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.fila::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--iris);background-size:200% 100%;transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.fila:hover,.fila:focus-visible{transform:translateX(8px)}
+.fila:hover::after,.fila:focus-visible::after{transform:scaleX(1);animation:iris 3s linear infinite}
+.mini{width:88px;height:96px;border-radius:20px;background-color:var(--celeste);background-size:cover;background-position:center;box-shadow:inset 0 0 0 1px rgba(22,104,227,.14);transition:transform .35s}
+.lista li:nth-child(even) .mini{background-color:var(--menta-s)}
+.fila:hover .mini{transform:scale(1.08) rotate(-3deg)}
+.nom b{display:block;font-size:clamp(21px,2.4vw,34px);letter-spacing:-.03em;line-height:1.1}
+.nom span{color:var(--sec);font-size:15px}
+.citas{font-size:14px;font-weight:700}
+.precio{font-size:14px;color:var(--sec);text-align:right}
+.precio b{display:block;font-size:22px;color:var(--prof);letter-spacing:-.02em;white-space:nowrap}
+.flecha{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--linea);color:var(--azul);transition:background .3s,color .3s}
+.fila:hover .flecha{background:var(--azul);border-color:var(--azul);color:#fff}
+
+/* ===== doctora ===== */
+section h2{font-size:clamp(34px,4.6vw,66px)}
+.doctora{position:relative;z-index:5;background:#fff;padding:clamp(56px,8vw,120px) 0;border-top:1px solid var(--linea)}
+.dos{display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);gap:clamp(36px,7vw,110px);align-items:center}
+.retratos{position:relative;padding:0 46px 56px 0}
+.retratos .grande{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:28px;display:block}
+.retratos .chica{position:absolute;right:0;bottom:0;width:52%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:22px;border:7px solid #fff;box-shadow:0 24px 46px -20px rgba(14,42,71,.4)}
+.ficha-doc h2{font-size:clamp(32px,3.9vw,56px)}
+.ficha-doc h2 em{display:block}
+.cop{font-size:13.5px;color:var(--sec);margin:14px 0 18px}
+.texto{font-size:17.5px;max-width:52ch}
+.checks{list-style:none;margin:22px 0 14px;display:grid;gap:12px}
+.checks li{position:relative;padding-left:36px;font-weight:500}
+.checks li::before{content:"";position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:var(--menta-s) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.5 12.5l3.6 3.6 7.4-8' fill='none' stroke='%230E8F79' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100%}
+.firma{display:block;width:240px;height:auto;margin:4px 0 16px;overflow:visible}
+.firma text{font:400 52px Sacramento,"Segoe Script",cursive;fill:var(--prof)}
+.firma path{fill:none;stroke:var(--azul);stroke-width:1.6;stroke-linecap:round;opacity:.55}
+.js .ficha-doc .firma{clip-path:inset(-20px 100% -20px -10px);transition:clip-path 1.8s .5s cubic-bezier(.45,0,.3,1)}
+.js .ficha-doc.visto .firma{clip-path:inset(-20px -20px -20px -10px)}
+
+/* ===== primera cita y agenda ===== */
+.agenda{position:relative;z-index:5;padding:clamp(60px,8vw,110px) 0;background:var(--menta-s)}
+.pasos-cita{list-style:none;counter-reset:p;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px;margin:40px 0 46px}
+.pasos-cita li{counter-increment:p;position:relative;padding-top:62px}
+.pasos-cita li::before{content:counter(p);position:absolute;top:0;left:0;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--azul);font-weight:800;font-size:19px;box-shadow:var(--sombra-t)}
+.pasos-cita li:not(:last-child)::after{content:"";position:absolute;top:22px;left:56px;right:-16px;height:2px;background:linear-gradient(90deg,var(--azul),var(--menta));opacity:.35}
+.pasos-cita b{display:block;font-size:18px;line-height:1.25;margin-bottom:4px;letter-spacing:-.015em}
+.pasos-cita span{display:block;font-size:14.5px;color:var(--sec)}
+.caja{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:clamp(22px,3vw,40px);align-items:start;border-radius:36px;padding:clamp(20px,3vw,40px);background:#fff;border:1px solid var(--linea);box-shadow:var(--sombra-t);scroll-margin-top:90px}
+fieldset{border:0;margin-bottom:28px;min-width:0}
+fieldset:last-child{margin-bottom:0}
+legend{font-size:17px;font-weight:800;letter-spacing:-.015em;margin-bottom:12px}
+.fichas{display:flex;flex-wrap:wrap;gap:9px}
+.pildora{min-height:46px;padding:0 17px;border-radius:999px;border:1.5px solid transparent;background:var(--celeste);color:var(--prof);font-weight:700;font-size:14.5px;font-variant-numeric:tabular-nums;transition:background .2s,color .2s,border-color .2s}
+.pildora small{font-weight:500;font-size:12px;color:var(--sec);margin-left:8px}
+.pildora i{font-style:normal;font-size:10.5px;font-weight:800;color:#0B7A68;background:#fff;border-radius:999px;padding:2px 7px;margin-left:5px}
+.pildora:hover:not(:disabled){border-color:var(--azul)}
+.pildora[aria-pressed=true],.dia[aria-pressed=true]{background:var(--azul);border-color:var(--azul);color:#fff}
+.pildora[aria-pressed=true] small,.dia[aria-pressed=true] small,.dia[aria-pressed=true] em{color:#fff}
+.pildora:disabled{background:#F1F4F7;color:#7C8DA0;text-decoration:line-through;cursor:not-allowed}
+.interes{font-size:13.5px;color:var(--sec);margin-top:10px}
+.semana{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.semana span{margin-right:auto;font-size:13.5px;color:var(--sec);font-weight:700}
+.semana button{width:44px;height:44px;border-radius:50%;border:1px solid var(--linea);background:#fff;color:var(--azul);font-size:24px;line-height:1}
+.semana button:disabled{opacity:.35;cursor:default}
+.dias{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.dia{display:flex;flex-direction:column;align-items:center;padding:10px 2px;border-radius:18px;border:1.5px solid transparent;background:var(--celeste);color:var(--prof);line-height:1.2;transition:background .2s,color .2s,border-color .2s}
+.dia:hover:not(:disabled){border-color:var(--azul)}
+.dia b{font-size:27px;font-weight:800;letter-spacing:-.04em}
+.dia small{font-size:12px;color:var(--sec)}
+.dia em{font-style:normal;font-size:11px;font-weight:700;color:#0B7A68}
+.dia:disabled{background:#F1F4F7;color:#7C8DA0;cursor:not-allowed}
+.dia:disabled em,.dia:disabled small{color:#6C7D90}
+.turno+.turno{margin-top:14px}
+.turno h4{font-size:12.5px;color:var(--sec);margin-bottom:8px}
+.vacio{font-size:14px;color:var(--sec)}
+.resumen{position:sticky;top:86px;border-radius:26px;padding:24px 22px;background:var(--nube);border:1px solid var(--linea)}
+.resumen h3{font-size:26px;margin-bottom:14px}
+.quien{display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--linea);line-height:1.25}
+.quien img{width:52px;height:52px;border-radius:50%;object-fit:cover}
+.quien b{display:block}
+.quien small{font-size:12px;color:var(--sec)}
+dl{margin:8px 0 16px}
+dl div{display:flex;justify-content:space-between;gap:16px;padding:7px 0;font-size:14px}
+dt{color:var(--sec)}
+dd{font-weight:700;text-align:right}
+.confirmar-wa[aria-disabled=true]{background:#C3D2E2;color:#2F4560;cursor:not-allowed;transform:none;box-shadow:none}
+.resumen .btn{width:100%;padding:0 12px}
+.falta{font-size:13px;font-weight:700;color:var(--azul);margin-top:8px;text-align:center;min-height:1.4em}
+.repro{font-size:12.5px;color:var(--sec);margin-top:8px;text-align:center}
+.barra-cita{display:none}
+
+/* ===== testimonios ===== */
+.testimonios{position:relative;z-index:5;background:#fff;padding:clamp(60px,8vw,110px) 0 clamp(40px,5vw,70px)}
+.carril{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;width:min(1180px,100% - clamp(36px,8vw,128px));margin:40px auto 0}
+.testimonio{display:flex;flex-direction:column;border-radius:28px;background:#fff;border:1px solid var(--linea);box-shadow:var(--sombra-t);overflow:hidden}
+.cara{position:relative}
+.cara img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:50% 25%}
+.ejemplo{position:absolute;top:12px;right:12px;font-size:12px;font-weight:700;color:#3F5165;background:#EDF1F5;border:1px solid #D3DCE6;border-radius:999px;padding:5px 11px}
+.testimonio blockquote{font-size:19px;font-weight:700;letter-spacing:-.015em;line-height:1.35;padding:22px 24px 0;text-wrap:balance}
+.testimonio p{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:18px 24px 22px;margin-top:auto}
+.testimonio p span{font-size:13px;font-weight:700;color:var(--azul);background:var(--celeste);border-radius:999px;padding:6px 12px}
+.nota{font-size:13px;color:var(--sec);margin-top:22px;text-align:center}
+
+/* ===== preguntas y pie ===== */
+.preguntas{position:relative;z-index:5;background:var(--nube);padding:clamp(56px,7vw,100px) 0}
+.angosta{width:min(820px,100% - 36px)}
+.preguntas h2{margin-bottom:30px}
+details{border-bottom:1px solid var(--linea)}
+summary{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;font-weight:700;font-size:18px;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#fff;border:1px solid var(--linea);color:var(--azul);font-size:21px;transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--sec);padding:0 44px 20px 0}
+.pie{position:relative;z-index:5;background:#fff;padding:48px 0 92px;border-top:1px solid var(--linea)}
+footer .marco{display:grid;grid-template-columns:auto 1fr;gap:22px 56px;align-items:start;font-size:14px;color:var(--sec)}
+footer .logo{font-size:44px;padding-top:2px}
+.datos{display:grid;grid-template-columns:1fr 1fr;gap:24px;justify-self:end;max-width:560px;width:100%}
+.datos b{display:block;color:var(--prof);margin-bottom:4px}
+footer .aviso{grid-column:1/-1;border-top:1px solid rgba(14,42,71,.14);padding-top:18px;font-size:13px}
+#chispas{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:50;display:none}
+
+.js .aparece{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
+.js .aparece.visto{opacity:1;transform:none}
+
+/* ===== escritorio bajo ===== */
+@media (min-width:861px) and (max-height:700px){.titulo-exp{margin-bottom:20px;font-size:40px}.tarjeta{padding:22px 26px}}
+
+@media (min-width:861px) and (max-width:1180px){
+  .barra{flex-wrap:wrap;border-radius:26px;row-gap:8px}
+  .barra label{flex:1 1 40%;border:0}
+  .barra label:first-child{flex:1 1 100%}
+  .retrato{--h:min(100svh - 214px,700px,47vw)}
+  .hueco{left:calc(var(--h) * -.17)}
+  .barra .btn{flex:1 1 100%;min-height:46px}
+  .franja ul{gap:12px}
+  .franja li{font-size:12.5px;gap:8px}
+  .franja svg{width:24px;height:24px}
+  .caja{grid-template-columns:minmax(0,1fr) 290px}
+  .dias{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (min-width:861px) and (max-height:700px){.sobre{margin-bottom:10px}.bajada{margin:10px 0 14px;font-size:15px}.proxima{top:18%}}
+
+/* ===== celular y tablet ===== */
+@media (max-width:860px){
+  .cabecera nav a:not(.btn){display:none}
+  .cabecera{padding:9px 18px}
+  .sin-cabecera .cabecera{transform:translateY(-105%)}
+  .hero{display:flex;flex-direction:column;padding:72px 18px 66px;min-height:100svh}
+  .escena::before{height:125svh;background:linear-gradient(180deg,#fff 14%,#E3F2FA 56%,#F4F9FC)}
+  .sobre{margin-bottom:8px;font-size:13px}
+  h1{font-size:clamp(34px,10.4vw,62px)}
+  .bajada{font-size:14.5px;margin:8px 0 0;line-height:1.45}
+  .retrato{--h:clamp(230px,100svh - 450px,52svh);order:2;align-self:stretch;width:auto;margin:14px 0 16px;height:var(--h)}
+  .retrato::before{inset:-5% -10%}
+  .h-pie{order:3}
+  .foto{border-radius:190px 190px 24px 24px;transform:none}
+  .foto img{object-position:50% 22%}
+  .hueco{left:auto;right:-10px;bottom:-6px;width:40%;height:calc(var(--h) * .54)}
+  .flota{transform:none}
+  .proxima{right:auto;left:-6px;top:auto;bottom:16px;padding:10px 14px 10px 12px;gap:9px;font-size:11.5px}
+  .proxima b{font-size:15px}
+  .proxima small{display:none}
+  .doc{display:none}
+  .barra{display:none}
+  .acciones{flex-direction:column;gap:2px;margin-top:0}
+  .solo-cel{display:inline-flex;width:100%}
+  .franja ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px;width:calc(100% - 32px);padding:20px 0}
+  .franja li{flex-direction:column;align-items:flex-start;gap:8px;font-size:13.5px}
+
+  /* explorar: diente arriba (44svh), pestañas pegadas debajo y la tarjeta del paso activo */
+  .explorar .paso{display:block;min-height:0;height:70svh;padding:0}
+  .explorar .paso:last-child{height:100svh}
+  .pestanas{left:50%;top:44svh;bottom:auto}
+  .pestana{padding:0 14px;font-size:13px}
+  .fichero{display:grid;position:absolute;left:14px;right:14px;top:calc(44svh + 66px);max-width:560px;margin-inline:auto}
+  .ficha{grid-area:1/1;align-self:start;max-width:none;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .4s,transform .4s,visibility .4s}
+  .ficha.activo{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+  .titulo-exp{font-size:26px;margin-bottom:12px;text-align:center}
+  .titulo-exp em{display:inline}
+  .tarjeta{padding:18px 20px 12px;border-radius:22px}
+  .tarjeta h3{font-size:23px;margin:2px 0 6px}
+  .tarjeta p{font-size:15px;line-height:1.5}
+  .enlace{margin-top:4px}
+  .sinwebgl .explorar .paso{height:auto;padding:14px}
+
+  .etq b{font-size:14px}
+  .etq span{display:none}
+  .rot{font-size:12px;padding:6px 10px}
+  .rot small{display:none}
+  .rot.antes{right:30px}.rot.despues{left:30px}
+
+  /* la sección siguiente sube sobre el hueco que deja la tarjeta y evita el vacío al salir */
+  .tratamientos{margin-top:calc(-1 * max(0px, 56svh - 300px));padding-top:38px;box-shadow:0 -1px 0 var(--linea)}
+  .sinwebgl .tratamientos{margin-top:0}
+  .fila{grid-template-columns:64px minmax(0,1fr) auto;gap:6px 14px;padding:16px 0}
+  .fila:hover,.fila:focus-visible{transform:none}
+  .mini{width:64px;height:76px;grid-row:1/3;border-radius:16px}
+  .nom{grid-column:2/4}
+  .nom span{font-size:14px;display:block;line-height:1.4}
+  .citas{grid-column:2}
+  .precio{grid-column:3;text-align:right}
+  .precio b{display:inline;font-size:17px}
+  .flecha{display:none}
+  .marco{width:calc(100% - 28px)}
+  .dos{grid-template-columns:1fr;gap:34px}
+  .retratos{padding:0 22px 40px 0}
+  .retratos .chica{width:54%;border-width:5px}
+  .texto{font-size:16px}
+  .ficha-doc .btn{width:100%}
+  .pasos-cita{grid-template-columns:1fr;gap:22px;margin:30px 0 32px}
+  .pasos-cita li{padding:2px 0 0 64px;min-height:46px}
+  .pasos-cita li:not(:last-child)::after{top:52px;bottom:-18px;left:22px;right:auto;width:2px;height:auto}
+  .caja{grid-template-columns:minmax(0,1fr);border-radius:28px;padding:20px 14px}
+  .dias{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .dia b{font-size:24px}
+  .fichas{gap:7px}
+  .pildora{padding:0 13px}
+  .resumen{position:static;padding:20px 16px}
+  .barra-cita{display:flex;position:fixed;left:10px;right:10px;bottom:64px;z-index:40;align-items:center;justify-content:space-between;gap:10px;padding:9px 9px 9px 16px;border-radius:22px;background:rgba(255,255,255,.97);border:1px solid var(--linea);box-shadow:0 18px 40px -12px rgba(14,42,71,.4);opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .3s,transform .3s,visibility .3s}
+  .barra-cita.ver{opacity:1;visibility:visible;transform:none}
+  .barra-cita p{min-width:0;line-height:1.25}
+  .barra-cita b,.barra-cita span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .barra-cita b{font-size:14px}
+  .barra-cita span{font-size:12px;color:var(--sec)}
+  .barra-cita .btn{min-height:46px;padding:0 16px;font-size:14px;flex:none}
+  .carril{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;width:100%;margin-top:28px;padding:4px 16px 22px;scroll-padding-inline:16px}
+  .testimonio{flex:0 0 80%;scroll-snap-align:start}
+  .testimonio blockquote{font-size:17px;padding:18px 18px 0}
+  .testimonio p{padding:14px 18px 18px}
+  .nota{margin-top:4px}
+  footer .marco{grid-template-columns:1fr;gap:18px}
+  .datos{justify-self:start;gap:16px}
+  .pie{padding-bottom:100px}
+}
+@media (max-width:860px) and (max-height:700px){
+  .hero .sobre{display:none}
+  h1{font-size:33px}
+  .bajada{font-size:13.5px}
+  .etq b{font-size:13px}
+  .titulo-exp{display:none}
+  .pestanas{top:calc(44svh - 4px)}
+  .fichero{top:calc(44svh + 56px)}
+  .tarjeta{padding:12px 16px 6px}
+  .tarjeta .num{display:none}
+  .tarjeta h3{font-size:20px}
+  .tarjeta p{font-size:13.5px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.15s!important;transition-delay:0s!important}
+}
+
+@media (max-width:860px) and (max-height:720px){.proxima{bottom:4px}.hero .sobre{display:none}.bajada{font-size:13.5px}h1{font-size:clamp(32px,9vw,46px)}}
+
+</style>
+</head>
+<body>
+<header class="cabecera">
+  <a class="logo" href="#escena" aria-label="nácar, inicio">n<span class="perla">a</span>car</a>
+  <nav aria-label="Principal">
+    <a href="#explorar">Explorar</a><a href="#tratamientos">Tratamientos</a><a href="#doctora">La doctora</a><a href="#cita">Agenda</a>
+    <a class="btn mini-btn" href="#cita">Reservar</a>
+  </nav>
+</header>
+
+<main>
+<div class="escena" id="escena" data-modo="0">
+  <div class="atras" aria-hidden="true"><div class="disco" id="disco"><i class="halo"></i><i class="centro"></i><b style="left:24%;top:22%;--t:22px;animation-delay:-0s"></b><b style="left:74%;top:18%;--t:16px;animation-delay:-1.3s"></b><b style="left:82%;top:40%;--t:12px;animation-delay:-2.1s"></b><b style="left:17%;top:46%;--t:13px;animation-delay:-0.7s"></b><b style="left:30%;top:70%;--t:18px;animation-delay:-1.8s"></b><b style="left:70%;top:72%;--t:14px;animation-delay:-2.6s"></b><b style="left:50%;top:10%;--t:11px;animation-delay:-0.4s"></b><b style="left:62%;top:86%;--t:20px;animation-delay:-1.1s"></b><b style="left:36%;top:86%;--t:10px;animation-delay:-2.3s"></b><b style="left:86%;top:60%;--t:18px;animation-delay:-0.2s"></b><b style="left:13%;top:64%;--t:9px;animation-delay:-1.6s"></b><b style="left:64%;top:28%;--t:9px;animation-delay:-2.8s"></b><b style="left:38%;top:30%;--t:8px;animation-delay:-0.9s"></b><b style="left:78%;top:54%;--t:9px;animation-delay:-2.0s"></b></div><div class="sombra" id="sombra"></div></div>
+
+  <div class="flujo">
+    <section class="hero" id="hero">
+      <div class="h-titulo">
+        <p class="sobre">Clínica dental · Miraflores</p>
+        <h1>Sonríe sin pensarlo <em>dos&nbsp;veces.</em></h1>
+        <p class="bajada">Te atiende la Dra. Lucía Paredes. Antes de empezar ves tu plan en pantalla: qué haremos, cuántas citas y cuánto cuesta.</p>
+      </div>
+      <div class="h-pie">
+        <form class="barra" id="rapida" aria-label="Reserva rápida">
+          <label><span>¿Qué necesitas?</span><select id="rMotivo"></select></label>
+          <label><span>Día</span><select id="rDia"></select></label>
+          <label><span>Hora</span><select id="rHora"></select></label>
+          <button class="btn" type="submit">Reservar</button>
+        </form>
+        <div class="acciones">
+          <a class="btn solo-cel" href="#cita">Reservar evaluación</a>
+          <a class="ver-diente" href="#explorar" id="irExplorar">Explorar el diente en 3D <span aria-hidden="true">&darr;</span></a>
+        </div>
+      </div>
+      <div class="retrato" id="retrato">
+        <div class="foto"><img src="img/portada.jpg" width="900" height="1200" alt="Mujer joven sonriendo (foto de stock)" fetchpriority="high"></div>
+        <div class="hueco" id="hueco">
+        <!--SVG-->
+        <svg class="respaldo" viewBox="0 0 200 260" role="img" aria-label="Ilustración de un molar"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#F1ECE2"/><stop offset="1" stop-color="#BFD8D6"/></linearGradient></defs><path fill="url(#rg)" d="M40 52C46 30 66 22 80 36c8 8 14 8 20 0 6 8 14 8 22 0 14-14 36-6 42 16 8 30-6 50-14 64-6 12-4 20-6 40-3 40-10 84-24 84-14 0-6-58-20-62-14 4-6 62-20 62s-23-44-25-84c-1-20-2-28-8-40-10-18-15-34-7-64z"/><path fill="none" stroke="#C9B8F5" stroke-width="2.5" stroke-linecap="round" d="M62 48c10 10 24 14 38 4 14 10 28 6 38-4M100 36v34M50 122c30 12 70 12 100 0"/></svg>
+        </div>
+        <button type="button" class="flota proxima" id="proxima"><i class="punto" aria-hidden="true"></i><span>Próxima cita libre<b id="proximaT">hoy</b><small>ejemplo · tócala para reservar</small></span></button>
+        <p class="flota doc"><img src="img/doctora-avatar.jpg" width="200" height="200" alt=""><span>Te atiende la<b>Dra. Lucía</b></span></p>
+      </div>
+    </section>
+
+    <section class="franja" aria-label="Lo que puedes esperar">
+      <ul>
+        <li><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Presupuesto antes de empezar</li>
+        <li><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M3 5h18v11H3zM9 20h6M12 16v4M8 11l2.5 2L16 8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Te explicamos todo en pantalla</li>
+        <li><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M4 20l1.4-4.2A8 8 0 1 1 8.4 18.700zM9 9c0 3.500 2.500 6 6 6M9 9l1.500-.5M15 15l.5-1.500" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Citas y recordatorios por WhatsApp</li>
+        <li><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M3 6h18v12H3zM3 10h18M7 15h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Paga en efectivo, tarjeta o Yape (ejemplo)</li>
+      </ul>
+    </section>
+
+    <section class="explorar" id="explorar">
+      <div class="paso" data-n="1">
+        <div class="columna">
+          <h2 class="titulo-exp">Mira lo que normalmente <em>no ves.</em></h2>
+          <article class="tarjeta">
+            <span class="num">1 de 3</span>
+            <h3>Por dentro</h3>
+            <p>El esmalte protege, la dentina sostiene y la pulpa siente. Con eso te explicamos cualquier tratamiento.</p>
+            <a class="enlace" href="#cita" data-t="4">Endodoncia: 2 citas, desde S/ 380</a>
+          </article>
+        </div>
+      </div>
+      <div class="paso" data-n="2">
+        <div class="columna">
+          <article class="tarjeta">
+            <span class="num">2 de 3</span>
+            <h3>Más blanco, sin lijar nada</h3>
+            <p>Arrastra la línea y compara. Es una simulación: el tono final depende de tu esmalte y lo vemos contigo antes de empezar.</p>
+            <a class="enlace" href="#cita" data-t="1">Blanqueamiento: 2 citas, desde S/ 450</a>
+          </article>
+        </div>
+      </div>
+      <div class="paso" data-n="3">
+        <div class="columna">
+          <article class="tarjeta">
+            <span class="num">3 de 3</span>
+            <h3>Una raíz nueva</h3>
+            <p>Si falta una pieza, un tornillo de titanio hace de raíz, un pilar lo une y encima va la corona. Todo se planifica antes de tocarte.</p>
+            <a class="enlace" href="#cita" data-t="3">Implantes: 4 citas, desde S/ 2,800</a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="frente" id="frente">
+    <canvas id="lienzo" aria-label="Molar en tres dimensiones: se puede girar, cortar para ver sus capas, comparar un blanqueamiento y ver un implante"></canvas>
+    <svg class="lineas" id="lineas" aria-hidden="true"></svg>
+    <div id="etiquetas"></div>
+    <div class="zona" id="zona" tabindex="0" role="group" aria-label="Gira el diente con las flechas izquierda y derecha"></div>
+    <div class="division" id="division" role="slider" tabindex="0" aria-label="Comparar antes y después" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span class="rot antes">Antes</span><i></i><span class="rot despues">Después <small>simulación</small></span></div>
+    <p class="pista" id="pista"><svg width="26" height="14" viewBox="0 0 26 14" aria-hidden="true"><path d="M7 2 2 7l5 5M19 2l5 5-5 5M2 7h22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Arrástralo</p>
+    <div class="pestanas" role="group" aria-label="Vistas del diente">
+      <button class="pestana" type="button" aria-pressed="false">Por dentro</button>
+      <button class="pestana" type="button" aria-pressed="false">Más blanco</button>
+      <button class="pestana" type="button" aria-pressed="false">Implante</button>
+    </div>
+    <div class="fichero" id="fichero"></div>
+  </div>
+</div>
+
+<section class="tratamientos" id="tratamientos">
+  <div class="marco">
+    <h2 class="aparece">Tratamientos, con precio <em>a la vista</em></h2>
+    <p class="intro aparece">Elige uno y lo llevamos a tu cita. El presupuesto final se confirma en la evaluación.</p>
+    <ul class="lista aparece" id="lista"></ul>
+  </div>
+</section>
+
+<section class="doctora" id="doctora">
+  <div class="marco dos">
+    <div class="retratos aparece">
+      <img class="grande" src="img/doctora.jpg" width="880" height="1100" loading="lazy" alt="Dentista con uniforme azul en la puerta del consultorio (foto de stock)">
+      <img class="chica" src="img/consultorio.jpg" width="640" height="480" loading="lazy" alt="Consultorio dental luminoso con sillones azules (foto de stock)">
+    </div>
+    <div class="ficha-doc aparece">
+      <p class="etiqueta">Quién te atiende</p>
+      <h2>Dra. Lucía Paredes, <em>la que te explica todo.</em></h2>
+      <p class="cop">Cirujana dentista · COP 00000 · ejemplo</p>
+      <p class="texto">Atiendo adultos y niños. Me tomo el tiempo de mostrarte en pantalla qué tiene tu diente y qué opciones hay, para que decidas con calma y sin sorpresas en el precio.</p>
+      <ul class="checks">
+        <li>Primera cita solo de evaluación, sin compromiso de tratamiento</li>
+        <li>Plan por escrito con costo por etapa</li>
+        <li>Anestesia y pausas cuando tú lo pidas</li>
+      </ul>
+      <svg class="firma" viewBox="0 0 300 74" role="img" aria-label="Firma de la Dra. Lucía Paredes"><text x="4" y="48">Lucía Paredes</text><path d="M30 62C92 54 190 52 284 58"/></svg>
+      <a class="btn" href="#cita">Reservar con la doctora</a>
+    </div>
+  </div>
+</section>
+
+<section class="agenda" id="cita">
+  <div class="marco">
+    <h2 class="aparece">Así es tu <em>primera cita.</em></h2>
+    <ol class="pasos-cita aparece">
+      <li><b>Reservas aquí</b><span>Eliges motivo, día y hora.</span></li>
+      <li><b>Te confirmamos por WhatsApp</b><span>Con la dirección y un recordatorio el día antes.</span></li>
+      <li><b>Evaluación de 40 min</b><span>Revisión, fotos y explicación en pantalla.</span></li>
+      <li><b>Recibes tu plan</b><span>Pasos, citas y costo; empiezas cuando decidas.</span></li>
+    </ol>
+    <div class="caja" id="caja">
+      <div class="elegir" id="elegir">
+        <fieldset><legend>1. ¿Qué necesitas?</legend><div class="fichas" id="servicios"></div><p class="interes" id="interes" hidden></p></fieldset>
+        <fieldset><legend>2. Elige el día</legend>
+          <div class="semana"><span id="rango"></span><button type="button" id="antes" aria-label="Semana anterior">&lsaquo;</button><button type="button" id="despues" aria-label="Semana siguiente">&rsaquo;</button></div>
+          <div class="dias" id="dias"></div>
+        </fieldset>
+        <fieldset><legend>3. Elige la hora</legend><div id="horas"></div></fieldset>
+      </div>
+      <aside class="resumen" id="resumenCaja" aria-live="polite">
+        <h3>Tu cita</h3>
+        <p class="quien"><img src="img/doctora-avatar.jpg" width="200" height="200" alt=""><span><b>Dra. Lucía Paredes</b><small>Cirujana dentista · ejemplo</small></span></p>
+        <dl>
+          <div><dt>Tratamiento</dt><dd id="vTrat"></dd></div>
+          <div><dt>Fecha</dt><dd id="vFecha"></dd></div>
+          <div><dt>Hora</dt><dd id="vHora"></dd></div>
+          <div><dt>Duración</dt><dd id="vDur"></dd></div>
+          <div><dt>Costo</dt><dd id="vCosto"></dd></div>
+          <div><dt>Dirección</dt><dd>Calle de Ejemplo 123, oficina 2, Miraflores</dd></div>
+        </dl>
+        <a class="btn confirmar-wa" id="reservar" target="_blank" rel="noopener" aria-disabled="true">Confirmar por WhatsApp</a>
+        <p class="falta" id="falta"></p>
+        <p class="repro">¿No puedes ir? Reprograma por WhatsApp hasta 3 horas antes.</p>
+      </aside>
+    </div>
+  </div>
+  <div class="barra-cita" id="barraCita"><p><b id="bTit"></b><span id="bSub"></span></p><a class="btn confirmar-wa" id="bWa" target="_blank" rel="noopener" aria-disabled="true">Confirmar</a></div>
+</section>
+
+<section class="testimonios" id="testimonios">
+  <div class="marco">
+    <h2 class="aparece">Lo que se llevan <em>al salir.</em></h2>
+  </div>
+  <ul class="carril aparece" tabindex="0" aria-label="Testimonios de ejemplo">
+    <li class="testimonio">
+      <div class="cara"><img src="img/testimonio-carla.jpg" width="720" height="900" loading="lazy" alt="Mujer sonriendo (foto de stock)"><span class="ejemplo">Testimonio de ejemplo</span></div>
+      <blockquote>«Me dieron el costo completo antes de empezar y fue ese.»</blockquote>
+      <p><b>Carla M.</b><span>Blanqueamiento</span></p>
+    </li>
+    <li class="testimonio">
+      <div class="cara"><img src="img/testimonio-jorge.jpg" width="640" height="800" loading="lazy" alt="Hombre sonriendo (foto de stock)"><span class="ejemplo">Testimonio de ejemplo</span></div>
+      <blockquote>«Fui con miedo y salí entendiendo qué tenía. Nadie me apuró.»</blockquote>
+      <p><b>Jorge R.</b><span>Endodoncia</span></p>
+    </li>
+    <li class="testimonio">
+      <div class="cara"><img src="img/testimonio-rosa.jpg" width="720" height="900" loading="lazy" alt="Señora sonriendo (foto de stock)"><span class="ejemplo">Testimonio de ejemplo</span></div>
+      <blockquote>«Reservé por WhatsApp en dos minutos y me recordaron la cita.»</blockquote>
+      <p><b>Rosa T.</b><span>Implante</span></p>
+    </li>
+  </ul>
+  <div class="marco"><p class="nota">Los testimonios y nombres son ejemplos de diseño. Las fotos son de stock (Pexels), no son pacientes reales.</p></div>
+</section>
+
+<section class="preguntas" id="preguntas">
+  <div class="marco angosta">
+    <h2 class="aparece">Preguntas <em>frecuentes.</em></h2>
+    <details class="aparece" open><summary>¿La evaluación tiene costo?</summary><p>Sí, desde S/ 90 (ejemplo). Incluye revisión, fotos y tu plan por escrito con costo por etapa.</p></details>
+    <details class="aparece"><summary>¿Duele el blanqueamiento?</summary><p>Normalmente no. Puede haber sensibilidad uno o dos días; la cuidamos y hacemos las pausas que pidas.</p></details>
+    <details class="aparece"><summary>¿Atienden niños?</summary><p>Sí. La primera visita es corta y sin apuro, para que conozcan el consultorio antes de cualquier tratamiento.</p></details>
+    <details class="aparece"><summary>¿Cómo pago?</summary><p>En efectivo, tarjeta o Yape (ejemplo). Puedes pagar por etapa, según avanza tu plan.</p></details>
+  </div>
+</section>
+
+<footer class="pie">
+  <div class="marco">
+    <span class="logo" aria-label="nácar">n<span class="perla">a</span>car</span>
+    <div class="datos">
+      <p><b>Dónde estamos</b>Calle de Ejemplo 123, oficina 2<br>Miraflores, Lima</p>
+      <p><b>Horario</b>Lunes a viernes, 9:00 a 19:00<br>Sábado, 9:00 a 13:00</p>
+    </div>
+    <p class="aviso">Concepto de diseño · marca, doctora, precios, horarios, dirección y respuestas de ejemplo. Fotos de stock de Pexels.</p>
+  </div>
+</footer>
+</main>
+<canvas id="chispas" aria-hidden="true"></canvas>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script id="geo">
+/* ===== Geometría: campo de distancias del molar, convertido a malla (surface nets) ===== */
+const clamp=(x,a,b)=>x<a?a:x>b?b:x;
+const ss=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)};
+const smin=(a,b,k)=>{const h=clamp(.5+.5*(b-a)/k,0,1);return b+(a-b)*h-k*h*(1-h)};
+const smax=(a,b,k)=>-smin(-a,-b,k);
+
+/* Perfil lateral de la corona: cuello angosto, vientre ancho y mesa oclusal más cerrada */
+const PERFIL=[[-.3,.575],[0,.575],[.16,.565],[.36,.665],[.62,.775],[.86,.755],[1.04,.685],[1.22,.6],[1.6,.5]];
+const LUT=new Float32Array(1024),LY0=-.3,LY1=1.6;
+for(let i=0;i<1024;i++){
+  const y=LY0+(LY1-LY0)*i/1023;let k=0;while(k<PERFIL.length-2&&y>PERFIL[k+1][0])k++;
+  const p0=PERFIL[Math.max(k-1,0)],p1=PERFIL[k],p2=PERFIL[k+1],p3=PERFIL[Math.min(k+2,PERFIL.length-1)];
+  const h=p2[0]-p1[0],t=clamp((y-p1[0])/h,0,1),m1=(p2[1]-p0[1])/(p2[0]-p0[0]||1)*h,m2=(p3[1]-p1[1])/(p3[0]-p1[0]||1)*h,t2=t*t,t3=t2*t;
+  LUT[i]=(2*t3-3*t2+1)*p1[1]+(t3-2*t2+t)*m1+(-2*t3+3*t2)*p2[1]+(t3-t2)*m2;
+}
+const perfil=y=>{const u=clamp((y-LY0)/(LY1-LY0),0,1)*1022.999,i=u|0;return LUT[i]+(LUT[i+1]-LUT[i])*(u-i)};
+
+/* Cara oclusal: 4 cúspides, fosa central y surcos en cruz */
+const CUSP=[[-.37,.28,.27,.198],[.36,.27,.235,.19],[-.36,-.29,.29,.193],[.37,-.29,.255,.188]];
+function techo(x,z){
+  let t=.945;
+  for(const c of CUSP){const dx=x-c[0],dz=z-c[1];t+=c[2]*Math.exp(-(dx*dx+dz*dz)/(2*c[3]*c[3]))}
+  const gx=x+.028*Math.sin(z*10+.8)+.012*Math.sin(z*23),gz=z+.024*Math.sin(x*9+.3)+.01*Math.sin(x*21);
+  t-=.094*Math.exp(-Math.sqrt(gx*gx+.0004)/.042)*(1-.45*ss(.42,.62,Math.abs(z)));
+  t-=.09*Math.exp(-Math.sqrt(gz*gz+.0004)/.042)*(1-.45*ss(.48,.7,Math.abs(x)));
+  t-=.05*Math.exp(-(x*x+z*z)/.012);   /* fosa central */
+  return t;
+}
+/* Unión cemento-esmalte (línea del cuello, ondulada) */
+const cej=(x,z)=>.2+.055*((x*x-z*z)/(x*x+z*z+1e-4));
+
+/* Raíces: dos curvas de Bézier con sección ovalada (angostas de lado, anchas de frente a fondo) */
+const RAIZ=[[[-.27,.32],[-.64,-.50],[-.42,-1.5]],[[.27,.32],[.46,-.42],[.60,-1.36]]];
+const NS=48,CURVA=RAIZ.map(c=>{const a=[];for(let i=0;i<=NS;i++){const t=i/NS,u=1-t;a.push([u*u*c[0][0]+2*u*t*c[1][0]+t*t*c[2][0],u*u*c[0][1]+2*u*t*c[1][1]+t*t*c[2][1],t])}return a});
+function cercano(k,x,y){
+  const a=CURVA[k];let best=1e9,bt=0;
+  for(let i=0;i<NS;i++){
+    const p=a[i],q=a[i+1],ex=q[0]-p[0],ey=q[1]-p[1],h=clamp(((x-p[0])*ex+(y-p[1])*ey)/(ex*ex+ey*ey),0,1),dx=x-p[0]-ex*h,dy=y-p[1]-ey*h,d=dx*dx+dy*dy;
+    if(d<best){best=d;bt=p[2]+h/NS}
+  }
+  return [Math.sqrt(best),bt];
+}
+/* Datos que solo dependen de (x,y): se calculan una vez por columna */
+function columna(x,y){
+  const r=[0,1].map(k=>{const [d,t]=cercano(k,x,y),rx=.292+(.064-.292)*Math.pow(t,1.08),rz=.45+(.074-.45)*Math.pow(t,1.2);
+    return [d/rx, rx, rz, .034*ss(.05,.34,t)*(1-ss(.68,.94,t))]});
+  return {a:perfil(y),r};
+}
+function campo(x,y,z,col,T){
+  /* corona */
+  let c=10;
+  if(y>-.05){
+    const a=col.a*(1+.045*z),b=col.a*.875;
+    const u=Math.abs(x)/a,v=Math.abs(z)/b;
+    let side=(Math.cbrt(u*u*u*.7+v*v*v*.7+.3*Math.pow(u*u+v*v,1.5))-1)*b;
+    /* surco vestibular y lingual que bajan desde la mesa */
+    const sx=x-.012+.018*Math.sin(y*7);
+    side+=.034*Math.exp(-sx*sx/.0028)*ss(.48,1.05,y)*ss(.22,.5,Math.abs(z));
+    c=smax(side,y-T,.135);
+    c=smax(c,.13-y,.1);
+    const e=y-cej(x,z)-.03;c-=.011*Math.exp(-e*e/.0022);
+  }
+  /* tronco radicular con la furca */
+  const at=.485+.075*ss(-.22,.22,y),bt=.45+.05*ss(-.22,.22,y);
+  const u=Math.abs(x)/at,v=Math.abs(z)/bt;
+  let tr=(Math.cbrt(u*u*u+v*v*v)-1)*bt;
+  tr=smax(tr,y-.34,.1);
+  tr=smax(tr,(-.27+.2*Math.exp(-x*x/.028))-y,.12);
+  /* raíces */
+  let rs=10;
+  for(let k=0;k<2;k++){
+    const r=col.r[k],q=z/r[2];
+    let f=(Math.sqrt(r[0]*r[0]+q*q)-1)*Math.min(r[1],r[2]);
+    f+=r[3]*Math.exp(-z*z/.016);
+    rs=smin(rs,f,.05);
+  }
+  return smin(c,smin(tr,rs,.15),.06);
+}
+const diente=(x,y,z)=>campo(x,y,z,columna(x,y),techo(x,z));
+/* solo la corona, con el alojamiento del pilar, para la vista de implante */
+const recorteCorona=(d,x,y,z)=>{let c=smax(d,cej(x,z)-.02-y,.05);return smax(c,-Math.max(Math.sqrt(x*x+z*z)-.2,y-.52),.03)};
+const corona=(x,y,z)=>recorteCorona(diente(x,y,z),x,y,z);
+
+const BOX={x0:-.96,x1:.96,y0:-1.68,y1:1.48,z0:-.9,z1:.9};
+function rejilla(h){
+  const nx=Math.ceil((BOX.x1-BOX.x0)/h)+1,ny=Math.ceil((BOX.y1-BOX.y0)/h)+1,nz=Math.ceil((BOX.z1-BOX.z0)/h)+1;
+  const F=new Float32Array(nx*ny*nz),T=new Float32Array(nx*nz);
+  for(let k=0;k<nz;k++)for(let i=0;i<nx;i++)T[i+nx*k]=techo(BOX.x0+i*h,BOX.z0+k*h);
+  for(let j=0;j<ny;j++){
+    const y=BOX.y0+j*h;
+    for(let i=0;i<nx;i++){
+      const x=BOX.x0+i*h,col=columna(x,y);
+      for(let k=0;k<nz;k++)F[i+nx*(j+ny*k)]=campo(x,y,BOX.z0+k*h,col,T[i+nx*k]);
+    }
+  }
+  return {F,nx,ny,nz,h};
+}
+function muestra(G,x,y,z){
+  const {F,nx,ny,nz,h}=G;
+  const fx=clamp((x-BOX.x0)/h,0,nx-1.001),fy=clamp((y-BOX.y0)/h,0,ny-1.001),fz=clamp((z-BOX.z0)/h,0,nz-1.001);
+  const i=fx|0,j=fy|0,k=fz|0,a=fx-i,b=fy-j,c=fz-k,o=i+nx*(j+ny*k),s=nx*ny;
+  const l=(p,q,t)=>p+(q-p)*t;
+  return l(l(l(F[o],F[o+1],a),l(F[o+nx],F[o+nx+1],a),b), l(l(F[o+s],F[o+s+1],a),l(F[o+s+nx],F[o+s+nx+1],a),b), c);
+}
+function mallar(G,fn){
+  const {F,nx,ny,nz,h}=G,cx=nx-1,cy=ny-1,cz=nz-1;
+  const id=new Int32Array(cx*cy*cz).fill(-1),P=[],I=[];
+  const off=[0,1,nx,nx+1,nx*ny,nx*ny+1,nx*ny+nx,nx*ny+nx+1];
+  const E=[[0,1],[2,3],[4,5],[6,7],[0,2],[1,3],[4,6],[5,7],[0,4],[1,5],[2,6],[3,7]];
+  const v=new Float64Array(8);
+  for(let k=0;k<cz;k++)for(let j=0;j<cy;j++)for(let i=0;i<cx;i++){
+    const o=i+nx*(j+ny*k);let m=0;
+    for(let n=0;n<8;n++){v[n]=F[o+off[n]];if(v[n]<0)m|=1<<n}
+    if(m===0||m===255)continue;
+    let sx=0,sy=0,sz=0,c=0;
+    for(const [a,b] of E){
+      if((v[a]<0)===(v[b]<0))continue;
+      const t=v[a]/(v[a]-v[b]);
+      sx+=(a&1)+((b&1)-(a&1))*t; sy+=(a>>1&1)+((b>>1&1)-(a>>1&1))*t; sz+=(a>>2&1)+((b>>2&1)-(a>>2&1))*t; c++;
+    }
+    id[i+cx*(j+cy*k)]=P.length/3;
+    P.push(BOX.x0+(i+sx/c)*h,BOX.y0+(j+sy/c)*h,BOX.z0+(k+sz/c)*h);
+  }
+  const C=(i,j,k)=>id[i+cx*(j+cy*k)];
+  const quad=(a,b,c,d,flip)=>{if(a<0||b<0||c<0||d<0)return;if(flip)I.push(a,c,b,a,d,c);else I.push(a,b,c,a,c,d)};
+  for(let k=1;k<cz;k++)for(let j=1;j<cy;j++)for(let i=1;i<cx;i++){
+    const o=i+nx*(j+ny*k),s=F[o]<0;
+    if(s!==(F[o+1]<0))quad(C(i,j-1,k-1),C(i,j,k-1),C(i,j,k),C(i,j-1,k),!s);
+    if(s!==(F[o+nx]<0))quad(C(i-1,j,k-1),C(i-1,j,k),C(i,j,k),C(i,j,k-1),!s);
+    if(s!==(F[o+nx*ny]<0))quad(C(i-1,j-1,k),C(i,j-1,k),C(i,j,k),C(i-1,j,k),!s);
+  }
+  /* un paso de Newton sobre el campo exacto y normales por gradiente */
+  const N=new Float32Array(P.length),e=.005;
+  for(let p=0;p<P.length;p+=3){
+    let x=P[p],y=P[p+1],z=P[p+2],gx,gy,gz,L;
+    const grad=()=>{const col=columna(x,y),T=techo(x,z);
+      const k=fn===diente?(px,py,pz,cc,tt)=>campo(px,py,pz,cc,tt):(px,py,pz,cc,tt)=>recorteCorona(campo(px,py,pz,cc,tt),px,py,pz);
+      const f=k(x,y,z,col,T);
+      gx=(k(x+e,y,z,columna(x+e,y),techo(x+e,z))-f)/e;
+      gy=(k(x,y+e,z,columna(x,y+e),T)-f)/e;
+      gz=(k(x,y,z+e,col,techo(x,z+e))-f)/e;
+      L=gx*gx+gy*gy+gz*gz||1;return f};
+    const f=grad(),s=clamp(f/L,-h*.7,h*.7);
+    x-=gx*s;y-=gy*s;z-=gz*s;
+    P[p]=x;P[p+1]=y;P[p+2]=z;
+    L=Math.sqrt(L);N[p]=gx/L;N[p+1]=gy/L;N[p+2]=gz/L;
+  }
+  /* oclusión ambiental horneada: rayos cortos en el hemisferio */
+  const AO=new Float32Array(P.length/3),DIR=[];
+  for(let i=0;i<16;i++){const u=1-2*(i+.5)/16,r=Math.sqrt(1-u*u),a=i*2.39996;DIR.push([r*Math.cos(a),u,r*Math.sin(a)])}
+  for(let p=0,q=0;p<P.length;p+=3,q++){
+    const nX=N[p],nY=N[p+1],nZ=N[p+2];let occ=0,tot=0;
+    for(const d of DIR){
+      let dx=d[0]+nX*1.05,dy=d[1]+nY*1.05,dz=d[2]+nZ*1.05;const L=Math.hypot(dx,dy,dz);if(L<.25)continue;dx/=L;dy/=L;dz/=L;
+      const w=Math.max(dx*nX+dy*nY+dz*nZ,0);tot+=w;
+      for(const [t,peso] of [[.045,1],[.11,.8],[.24,.55],[.46,.3]])if(muestra(G,P[p]+dx*t,P[p+1]+dy*t,P[p+2]+dz*t)<0){occ+=w*peso;break}
+    }
+    AO[q]=clamp(1-occ/(tot||1),0,1);
+  }
+  return {pos:new Float32Array(P),nor:N,ao:AO,idx:new Uint32Array(I)};
+}
+
+/* Implante: cuerpo cónico con rosca helicoidal, ranuras de corte, cuello pulido y pilar */
+function implanteMalla(){
+  const NT=144,prof=[];
+  const Y0=-1.46,Y1=-.06;
+  const cuerpo=N=>{for(let i=0;i<=N;i++){const y=Y0+(Y1-Y0)*i/N;prof.push({y,tipo:1})}};
+  prof.push({y:Y0-.045,r:0},{y:Y0-.035,r:.07},{y:Y0-.012,r:.105});
+  cuerpo(360);
+  const resto=[[-.035,.212],[-.02,.232],[.035,.236],[.052,.214],[.062,.158],[.09,.15],[.17,.168],[.2,.168],[.215,.15],[.43,.108],[.458,.096],[.47,.07],[.474,0]];
+  for(const [y,r] of resto)prof.push({y,r});
+  const P=[],I=[];
+  for(let i=0;i<prof.length;i++){
+    const q=prof[i];
+    for(let j=0;j<=NT;j++){
+      const th=j/NT*Math.PI*2;let r=q.r;
+      if(q.tipo){
+        const u=(q.y-Y0)/(Y1-Y0);
+        const base=.125+.075*Math.pow(u,.8);
+        const f=(((q.y/.118+th/(2*Math.PI))%1)+1)%1;
+        const diente_=ss(0,.36,f)*(1-ss(.5,.86,f));
+        r=base+.052*diente_*(1-ss(.84,.93,u))*ss(.0,.05,u);
+        /* microrroscas cerca del cuello */
+        const f2=(((q.y/.036+th/(2*Math.PI))%1)+1)%1;r+=.007*(1-Math.abs(f2*2-1))*ss(.86,.9,u);
+        /* dos ranuras de corte en la punta */
+        const c=Math.abs(Math.cos(th));r-=.05*ss(.9,.985,c)*(1-ss(.18,.34,u));
+      }
+      P.push(r*Math.cos(th),q.y,r*Math.sin(th));
+    }
+  }
+  const W=NT+1;
+  for(let i=0;i<prof.length-1;i++)for(let j=0;j<NT;j++){const a=i*W+j,b=a+1,c=a+W,d=c+1;I.push(a,c,b,b,c,d)}
+  return {pos:new Float32Array(P),idx:new Uint32Array(I)};
+}
+function recortarRejilla(G){
+  const {F,nx,ny,nz,h}=G,out=new Float32Array(F.length);
+  for(let k=0;k<nz;k++)for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const o=i+nx*(j+ny*k);out[o]=recorteCorona(F[o],BOX.x0+i*h,BOX.y0+j*h,BOX.z0+k*h)}
+  return out;
+}
+
+function construir(h){
+  const G=rejilla(h);
+  return {G,mD:mallar(G,diente),mC:mallar({...G,F:recortarRejilla(G)},corona),mI:implanteMalla()};
+}
+
+</script>
+<script>
+const $=id=>document.getElementById(id);
+const reducido=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const angosto=()=>matchMedia('(max-width:860px)').matches;
+const esMovil=matchMedia('(max-width:760px)').matches||(navigator.hardwareConcurrency||8)<=4;
+const escena=$('escena'), lienzo=$('lienzo'), frente=$('frente'), hueco=$('hueco'), hero=$('hero');
+/* ===== Interfaz: etiquetas, línea de blanqueo, pasos ===== */
+const pasos=[...document.querySelectorAll('.paso')], pestanas=[...document.querySelectorAll('.pestana')];
+const ETIQUETAS={
+  1:[{t:'Esmalte',s:'La capa más dura',p:[-.53,.9,0],l:'i',dy:-.06},{t:'Raíz',s:'Sostiene en el hueso',p:[-.57,-.74,0],l:'i',dy:.04},
+     {t:'Dentina',s:'Da cuerpo al diente',p:[.55,.55,0],l:'d',dy:-.1},{t:'Pulpa',s:'Nervios y vasos',p:[.2,.34,0],l:'d',dy:.14}],
+  3:[{t:'Corona',s:'La parte que se ve',p:[.66,.8,0],l:'d',dy:-.06,o:'corona'},{t:'Pilar',s:'Une corona y raíz',p:[-.14,.34,0],l:'i',dy:0},
+     {t:'Implante de titanio',s:'Hace de raíz',p:[.16,-.8,0],l:'d',dy:.06}]};
+const capaEtq=$('etiquetas'), lineas=$('lineas'), division=$('division'), pista=$('pista'), zona=$('zona');
+const disco=$('disco'),sombra=$('sombra');
+const portada=[...document.querySelectorAll('.h-titulo,.h-pie')],retrato=$('retrato'),franja=document.querySelector('.franja'),pieHero=document.querySelector('.h-pie');
+let etqModo=0,etqs=[],lineaAnt=.5,ultimaChispa=0;
+function chispaLinea(x,y){
+  const i=document.createElement('i');i.className='chispa';
+  i.style.left=x+(Math.random()-.5)*46+'px';i.style.top=y+'px';i.style.setProperty('--t',(8+Math.random()*16)+'px');
+  frente.appendChild(i);setTimeout(()=>i.remove(),750);
+}
+function ponerEtiquetas(n){
+  etqModo=n;capaEtq.innerHTML='';lineas.innerHTML='';
+  etqs=(ETIQUETAS[n]||[]).map((e,i)=>{
+    const d=document.createElement('div');d.className='etq '+e.l;d.style.transitionDelay=(n===1?.9+i*.14:1.5+i*.16)+'s';
+    d.innerHTML=`<b>${e.t}</b><span>${e.s}</span>`;capaEtq.appendChild(d);
+    const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.style.transitionDelay=d.style.transitionDelay;
+    g.innerHTML='<path fill="none"/><circle r="4"/>';lineas.appendChild(g);
+    return {...e,d,g};
+  });
+  if(n===3){const g=document.createElementNS('http://www.w3.org/2000/svg','path');g.id='punteada';lineas.appendChild(g)}
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{etqs.forEach(e=>{e.d.classList.add('ya');e.g.classList.add('ya')})}));
+}
+function pintarCapa(api){
+  const {S,rect}=api,W=api.W(),mov=angosto(),av=api.avance();
+  /* disco, halo y sombra de contacto siguen al diente */
+  disco.style.transform=`translate(${rect.cx}px,${rect.cy}px) translate(-50%,-50%) scale(${rect.h*(mov?1.3:1.25)/700})`;
+  const f=api.flota()*rect.ppu;
+  sombra.style.transform=`translate(${rect.cx}px,${rect.cy+(S.foco+1.4)*rect.ppu+(mov?12:22)}px) translate(-50%,-50%) scale(${rect.h/640*(1-f*.022)})`;
+  sombra.style.opacity=S.modo===2?.25:(S.rev>0?1-f*.03:.25);
+  /* el texto de portada se retira al bajar */
+  const op=1-ss(mov?.42:.08,mov?.64:.4,av), opR=1-ss(mov?.42:.22,mov?.64:.62,av);
+  for(const el of portada){el.style.opacity=op;el.style.visibility=op<.02?'hidden':''}
+  retrato.style.opacity=opR;retrato.style.visibility=opR<.02?'hidden':'';
+  if(mov){
+    const oP=1-ss(.09,.27,av);pieHero.style.opacity=oP;pieHero.style.visibility=oP<.02?'hidden':'';
+    /* la franja se lee entera y se apaga antes de quedar debajo del diente */
+    franja.style.opacity=ss(-140,-20,franja.getBoundingClientRect().top-rect.cy-rect.h/2);
+  }else franja.style.opacity=op;
+  /* estela mientras el diente entra */
+  if(S.desde>.03&&av<.1&&!reducido&&performance.now()-ultimaChispa>30){ultimaChispa=performance.now();chispaLinea(rect.cx+rect.ppu*(.4+Math.random()*1.7),rect.cy+(Math.random()-.5)*rect.h*.6)}
+  /* zona de arrastre y pista */
+  const zw=rect.ppu*1.9,zh=rect.ppu*2.9/S.zoom;
+  zona.style.cssText=`left:${rect.cx-zw/2}px;top:${rect.cy-zh/2}px;width:${zw}px;height:${zh}px`;
+  pista.style.transform=`translate(${rect.cx}px,${Math.min(rect.cy+rect.h*.5+(mov?-4:12),api.H()-30)}px) translate(-50%,-50%)`;
+  pista.classList.toggle('fuera',S.modo!==0||av>.15||S.rev<1.4);
+  /* línea antes | después */
+  const x=rect.cx+(S.linea-.5)*rect.ppu*1.75, alto=mov?rect.h*.9:rect.h*.82;
+  division.style.opacity=S.blanq>.5&&S.modo===2?1:0;
+  division.style.visibility=S.blanq>.5&&S.modo===2?'visible':'hidden';
+  division.style.cssText+=`;transform:translate(${x}px,${rect.cy-alto/2}px);height:${alto}px`;
+  division.setAttribute('aria-valuenow',Math.round(S.linea*100));
+  if(S.modo===2&&!reducido&&Math.abs(S.linea-lineaAnt)>.004&&performance.now()-ultimaChispa>55){
+    ultimaChispa=performance.now();chispaLinea(x,rect.cy-alto*.42+Math.random()*alto*.62);
+  }
+  lineaAnt=S.linea;
+  /* etiquetas con línea */
+  for(const e of etqs){
+    const obj=e.o==='corona'?api.coronaM:api.cuerpo;
+    const [px,py]=api.proyectar(...e.p,obj);
+    const w=e.d.offsetWidth,h=e.d.offsetHeight;
+    const medio=mov?Math.max(rect.ppu,88)+36:rect.ppu*1.02+22;
+    let lx=e.l==='i'?rect.cx-medio-w:rect.cx+medio;
+    let ly=clamp(py+e.dy*rect.h-h/2,mov?62:20,api.H()-h-20);
+    lx=clamp(lx,10,W-w-10);
+    e.d.style.left=lx+'px';e.d.style.top=ly+'px';
+    const ex=e.l==='i'?lx+w+6:lx-6,ey=ly+h/2,codo=e.l==='i'?Math.min(ex+22,px):Math.max(ex-22,px);
+    e.g.firstChild.setAttribute('d',`M${ex} ${ey}L${codo} ${ey}L${px} ${py}`);
+    e.g.lastChild.setAttribute('cx',px);e.g.lastChild.setAttribute('cy',py);
+  }
+  const p=document.getElementById('punteada');
+  if(p){const a=api.proyectar(0,.2,0,api.coronaM),b=api.proyectar(0,.47,0),c=api.proyectar(0,-.04,0),d=api.proyectar(0,.2,0);
+    p.setAttribute('d',`M${a[0]} ${a[1]}L${b[0]} ${b[1]}M${d[0]} ${d[1]}L${c[0]} ${c[1]}`);p.style.opacity=S.imp>.8?1:0}
+}
+
+/* paso activo según el scroll */
+let modoScroll=0;
+function marcar(n){
+  pestanas.forEach((b,i)=>b.setAttribute('aria-pressed',i+1===n));
+  pasos.forEach((p,i)=>p.classList.toggle('activo',i+1===n));
+  escena.classList.toggle('explorando',n>0);
+  escena.dataset.modo=n;
+  fichero.querySelectorAll('.ficha').forEach((el,i)=>el.classList.toggle('activo',i+1===n));
+}
+function leerScroll(api){
+  const mov=angosto()&&!!api, linea=innerHeight*(mov?.3:.7);
+  let n=0;pasos.forEach((p,i)=>{if((mov?p:p.firstElementChild).getBoundingClientRect().top<linea)n=i+1});
+  if(n!==modoScroll){modoScroll=n;marcar(n);api&&api.modo(n)}
+  document.body.classList.toggle('sin-cabecera',n>0&&escena.getBoundingClientRect().bottom>innerHeight*.5);
+  if(!api&&window.__fallback)window.__fallback(n);
+}
+function irAlPaso(n,suave){
+  const p=pasos[n-1],y=scrollY+p.getBoundingClientRect().top+(angosto()?2:0);
+  if(window.__lenis&&suave)window.__lenis.scrollTo(y,{duration:1.2});
+  else if(window.__lenis)window.__lenis.scrollTo(y,{immediate:true,force:true});
+  else window.scrollTo({top:y,behavior:suave&&!reducido?'smooth':'instant'});
+}
+pestanas.forEach((b,i)=>b.addEventListener('click',()=>irAlPaso(i+1,true)));
+
+/* en celular las tarjetas pasan a un fichero fijo bajo las pestañas */
+const fichero=$('fichero'),columnas=pasos.map(p=>p.firstElementChild);
+function colocarTarjetas(){
+  const mov=angosto();
+  columnas.forEach((c,i)=>{
+    const dentro=c.classList.contains('ficha');
+    if(mov&&!dentro){c.classList.add('ficha');c.classList.toggle('activo',+escena.dataset.modo===i+1);fichero.appendChild(c)}
+    else if(!mov&&dentro){c.classList.remove('ficha','activo');pasos[i].appendChild(c)}
+  });
+}
+
+function conectarArrastre(api){
+  const {R,S}=api;let x0=0,y0=0,movX=0;
+  zona.addEventListener('pointerdown',e=>{if(S.modo===2)return moverLinea(e);R.arrastra=true;R.fijo=false;x0=e.clientX;y0=e.clientY;R.vel=0;zona.setPointerCapture(e.pointerId);pista.classList.add('usada')});
+  zona.addEventListener('pointermove',e=>{if(!R.arrastra)return;const dx=(e.clientX-x0)*.0095,dy=(e.clientY-y0)*.006;x0=e.clientX;y0=e.clientY;R.off+=dx;R.vel=dx*.8;if(e.pointerType==='mouse')R.offP=clamp(R.offP+dy,-.6,.4);R.ultimo=api.tiempo()});
+  const soltar=()=>{if(!R.arrastra)return;R.arrastra=false;R.ultimo=api.tiempo()};
+  zona.addEventListener('pointerup',soltar);zona.addEventListener('pointercancel',soltar);
+  zona.addEventListener('keydown',e=>{const d=e.key==='ArrowLeft'?-.3:e.key==='ArrowRight'?.3:0;if(!d)return;e.preventDefault();
+    if(S.modo===2){S.linea=clamp(S.linea+d*.2,.04,.96);return}R.fijo=false;R.off+=d;R.ultimo=api.tiempo()});
+  /* línea de blanqueo */
+  let lin=false;
+  const deX=cx=>{const r=frente.getBoundingClientRect();if(window.gsap)gsap.killTweensOf(S,'linea');S.linea=clamp((cx-r.left-api.rect.cx)/(api.rect.ppu*1.75)+.5,.04,.96)};
+  function moverLinea(e){lin=true;e.target.setPointerCapture(e.pointerId);deX(e.clientX)}
+  for(const el of [zona,division]){
+    el.addEventListener('pointermove',e=>{if(lin)deX(e.clientX)});
+    el.addEventListener('pointerup',()=>lin=false);el.addEventListener('pointercancel',()=>lin=false);
+  }
+  division.addEventListener('pointerdown',moverLinea);
+  division.addEventListener('keydown',e=>{const d=e.key==='ArrowLeft'?-.06:e.key==='ArrowRight'?.06:0;if(d){e.preventDefault();S.linea=clamp(S.linea+d,.04,.96)}});
+}
+
+/* ===== Agenda y tratamientos ===== */
+const WA='51932462537';
+const TRAT=[
+  {id:'limpieza',n:'Evaluación y limpieza',c:'Evaluación',d:'Revisamos tu boca, retiramos el sarro y te explicamos qué vimos.',citas:'1 cita',p:'90'},
+  {id:'blanqueo',n:'Blanqueamiento',c:'Blanqueamiento',d:'Aclaramos el tono en consultorio, cuidando la sensibilidad.',citas:'2 citas',p:'450'},
+  {id:'ortodoncia',n:'Ortodoncia invisible',c:'Ortodoncia',d:'Alineadores transparentes que se cambian cada pocas semanas.',citas:'12 citas',p:'3,900'},
+  {id:'implante',n:'Implantes',c:'Implante',d:'Una raíz de titanio, un pilar y una corona a tu medida.',citas:'4 citas',p:'2,800'},
+  {id:'endodoncia',n:'Endodoncia',c:'Endodoncia',d:'Limpiamos la pulpa inflamada para conservar tu diente.',citas:'2 citas',p:'380'}];
+const lista=$('lista');
+lista.innerHTML=TRAT.map((t,i)=>`<li><a class="fila" href="#cita" data-t="${i}">
+  <span class="mini" data-m="${t.id}"></span>
+  <span class="nom"><b>${t.n}</b><span>${t.d}</span></span>
+  <span class="citas">${t.citas}</span><span class="precio">desde <b>S/ ${t.p}</b></span>
+  <span class="flecha" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>`).join('');
+
+const MOTIVOS=[{c:'Evaluación',min:40,p:'90'},{c:'Limpieza',min:45,p:'90'},{c:'Blanqueamiento',min:60,p:'450'},{c:'Dolor o urgencia',min:30,p:'90'}];
+/* desde la lista de tratamientos: motivo de la cita e interés */
+const DESDE=[[0,''],[2,''],[0,'ortodoncia invisible'],[0,'implante'],[0,'endodoncia']];
+const MANANA=['9:00','9:45','10:30','11:15','12:00'], TARDE=['15:00','15:45','16:30','17:15','18:00'];
+const ahora=new Date(), HOY=new Date(ahora.getFullYear(),ahora.getMonth(),ahora.getDate());
+const clave=d=>d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();
+/* disponibilidad de ejemplo con semilla por fecha: igual en cada carga */
+const semilla=(n,i)=>{let x=Math.imul(n^(i*2654435761),2246822519)>>>0;x=Math.imul(x^(x>>>15),3266489917)>>>0;return ((x^(x>>>16))>>>0)/4294967296};
+const feriado=d=>(d.getMonth()===11&&d.getDate()===25)||(d.getMonth()===0&&d.getDate()===1);
+const DIAS=[];for(let d=new Date(HOY);DIAS.length<28;d.setDate(d.getDate()+1))if(d.getDay()&&!feriado(d))DIAS.push(new Date(d));
+function horasDe(d){
+  const k=clave(d), esHoy=+d===+HOY, min=ahora.getHours()*60+ahora.getMinutes()+60;
+  return [...MANANA,...TARDE].map((h,i)=>{
+    const [a,b]=h.split(':').map(Number), tarde=i>=MANANA.length;
+    if(d.getDay()===6&&tarde)return null;
+    return {h,tarde,libre:semilla(k,i)>.45&&!(esHoy&&a*60+b<min)};
+  }).filter(Boolean);
+}
+const lleno=new Set(DIAS.filter(d=>semilla(clave(d),99)<.13).map(clave));
+/* la primera semana siempre muestra un día completo */
+if(!DIAS.slice(0,7).some(d=>lleno.has(clave(d))))lleno.add(clave(DIAS[2]));
+const libres=d=>lleno.has(clave(d))?0:horasDe(d).filter(x=>x.libre).length;
+const corto=d=>d.toLocaleDateString('es-PE',{weekday:'short'}).replace('.','');
+const mes=d=>d.toLocaleDateString('es-PE',{month:'short'}).replace('.','').toLowerCase();
+const largo=d=>d.toLocaleDateString('es-PE',{weekday:'long',day:'numeric',month:'long'}).replace(',','');
+const cita={m:0,d:null,h:null,interes:''};
+let semana=0;
+
+function pintarDias(){
+  const v=DIAS.slice(semana*7,semana*7+7);
+  $('rango').textContent=`${v[0].getDate()} ${mes(v[0])} al ${v[6].getDate()} ${mes(v[6])}`;
+  $('antes').disabled=semana===0;$('despues').disabled=semana===3;
+  $('dias').innerHTML=v.map((d,i)=>{const n=libres(d),k=semana*7+i;
+    return `<button type="button" class="dia" data-d="${k}" ${n?'':'disabled'} aria-pressed="${cita.d===k}" aria-label="${largo(d)}, ${n?n+' horas libres':'lleno'}"><small>${+d===+HOY?'hoy':corto(d)}</small><b>${d.getDate()}</b><em>${n?n+(n===1?' hora libre':' libres'):'Lleno'}</em></button>`}).join('');
+}
+function pintarHoras(){
+  if(cita.d===null){$('horas').innerHTML='<p class="vacio">Elige primero un día.</p>';return}
+  const hs=horasDe(DIAS[cita.d]);
+  const grupo=(titulo,tarde)=>{const g=hs.filter(x=>x.tarde===tarde);
+    if(!g.length)return `<div class="turno"><h4>${titulo}</h4><p class="vacio">Sábado solo por la mañana.</p></div>`;
+    const sola=g.filter(x=>x.libre).length===1;
+    return `<div class="turno"><h4>${titulo}</h4><div class="fichas">${g.map(x=>`<button type="button" class="pildora" data-h="${x.h}" ${x.libre?'':'disabled'} aria-pressed="${cita.h===x.h}">${x.h}${sola&&x.libre?' <i>Última</i>':''}</button>`).join('')}</div></div>`};
+  $('horas').innerHTML=grupo('Mañana',false)+grupo('Tarde',true);
+}
+function pintarResumen(){
+  const t=MOTIVOS[cita.m], f=cita.d===null?null:DIAS[cita.d], listo=!!(f&&cita.h);
+  const trat=t.c+(cita.interes?` · por ${cita.interes}`:'');
+  $('vTrat').textContent=trat;
+  $('vFecha').textContent=f?largo(f):'Por elegir';
+  $('vHora').textContent=cita.h||'Por elegir';
+  $('vDur').textContent=t.min+' min';
+  $('vCosto').textContent=`desde S/ ${t.p} (ejemplo)`;
+  $('falta').textContent=listo?'':f?'Elige la hora para confirmar.':'Elige día y hora para confirmar.';
+  $('bTit').textContent=trat;
+  $('bSub').textContent=listo?`${corto(f)} ${f.getDate()} ${mes(f)} · ${cita.h} · desde S/ ${t.p}`:f?'Falta la hora':'Falta día y hora';
+  const msg=listo?`Hola, vi el concepto «Nácar» de Aurora Hub Perú. Quiero reservar: ${t.c} (${t.min} min)${cita.interes?', por '+cita.interes:''}, con la Dra. Lucía Paredes, el ${largo(f)} a las ${cita.h}. Costo desde S/ ${t.p} (ejemplo).`:'';
+  for(const a of [$('reservar'),$('bWa')]){
+    a.setAttribute('aria-disabled',!listo);
+    if(listo){a.href=`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`}else a.removeAttribute('href');
+  }
+  $('interes').hidden=!cita.interes;
+  $('interes').textContent=cita.interes?`La evaluación es el primer paso para ${cita.interes}.`:'';
+}
+function pintarAgenda(){
+  document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s===cita.m));
+  pintarDias();pintarHoras();pintarResumen();
+}
+function elegirCita({motivo,dia,hora,interes}={}){
+  if(motivo!==undefined){const m=typeof motivo==='number'?motivo:MOTIVOS.findIndex(x=>x.c.toLowerCase()===String(motivo).toLowerCase());if(m>=0){cita.m=m;cita.interes=interes||''}}
+  if(dia!==undefined&&dia!==null&&libres(DIAS[dia])){cita.d=dia;semana=Math.floor(dia/7);if(!horasDe(DIAS[dia]).some(x=>x.h===cita.h&&x.libre))cita.h=null}
+  if(hora!==undefined&&hora!==null&&cita.d!==null){const hs=horasDe(DIAS[cita.d]).filter(x=>x.libre);const x=typeof hora==='number'?hs[hora]:hs.find(x=>x.h===hora);if(x)cita.h=x.h}
+  pintarAgenda();
+  return {motivo:MOTIVOS[cita.m].c,dia:cita.d===null?null:largo(DIAS[cita.d]),hora:cita.h,enlace:$('reservar').getAttribute('href')};
+}
+$('servicios').innerHTML=MOTIVOS.map((t,i)=>`<button type="button" class="pildora" data-s="${i}">${t.c}<small>${t.min} min</small></button>`).join('');
+$('cita').addEventListener('click',e=>{
+  const s=e.target.closest('[data-s]'),d=e.target.closest('[data-d]'),h=e.target.closest('[data-h]');
+  if(s)elegirCita({motivo:+s.dataset.s});
+  else if(d)elegirCita({dia:+d.dataset.d});
+  else if(h)elegirCita({hora:h.dataset.h});
+});
+$('antes').addEventListener('click',()=>{semana=Math.max(0,semana-1);pintarDias()});
+$('despues').addEventListener('click',()=>{semana=Math.min(3,semana+1);pintarDias()});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-t]');if(a){const [m,i]=DESDE[+a.dataset.t];elegirCita({motivo:m,interes:i})}});
+
+/* reserva rápida de la portada y próxima hora libre */
+const irAgenda=()=>{const y=scrollY+$('caja').getBoundingClientRect().top-(angosto()?64:84);
+  document.querySelectorAll('.agenda .aparece').forEach(a=>a.classList.add('visto'));
+  if(window.__lenis)window.__lenis.scrollTo(y,{duration:1.4});else scrollTo({top:y,behavior:reducido?'instant':'smooth'})};
+const conLibres=DIAS.map((d,i)=>i).filter(i=>libres(DIAS[i])).slice(0,7);
+const nombreDia=i=>+DIAS[i]===+HOY?'Hoy':`${corto(DIAS[i])} ${DIAS[i].getDate()} ${mes(DIAS[i])}`;
+$('rMotivo').innerHTML=MOTIVOS.map((t,i)=>`<option value="${i}">${t.c}</option>`).join('');
+$('rDia').innerHTML=conLibres.map(i=>`<option value="${i}">${nombreDia(i)}</option>`).join('');
+const horasRapidas=()=>{$('rHora').innerHTML=horasDe(DIAS[+$('rDia').value]).filter(x=>x.libre).map(x=>`<option>${x.h}</option>`).join('')};
+horasRapidas();$('rDia').addEventListener('change',horasRapidas);
+$('rapida').addEventListener('submit',e=>{e.preventDefault();elegirCita({motivo:+$('rMotivo').value,dia:+$('rDia').value,hora:$('rHora').value});irAgenda()});
+{const i=conLibres[0],h=horasDe(DIAS[i]).find(x=>x.libre).h;
+  const cuando=+DIAS[i]===+HOY?'hoy':`${corto(DIAS[i])} ${DIAS[i].getDate()}`;
+  $('proximaT').textContent=`${cuando} ${h}`;
+  $('proxima').addEventListener('click',()=>{elegirCita({motivo:0,dia:i,hora:h});irAgenda()});}
+pintarAgenda();
+
+/* en celular, barra fija con el resumen mientras se elige */
+{let eligiendo=false,final=false;
+  const ver=()=>$('barraCita').classList.toggle('ver',eligiendo&&!final);
+  new IntersectionObserver(e=>{eligiendo=e[0].isIntersecting;ver()},{rootMargin:'0px 0px -30% 0px'}).observe($('elegir'));
+  /* en cuanto «Tu cita» asoma por encima de la barra, la barra se quita para no tapar sus filas */
+  new IntersectionObserver(e=>{final=e[0].isIntersecting;ver()},{rootMargin:'0px 0px -132px 0px'}).observe($('resumenCaja'));}
+
+/* destello de nácar al confirmar */
+for(const id of ['reservar','bWa'])$(id).addEventListener('click',e=>{
+  if(reducido||e.currentTarget.getAttribute('aria-disabled')==='true')return;
+  const c=$('chispas'),x=c.getContext('2d'),r=e.currentTarget.getBoundingClientRect(),d=Math.min(devicePixelRatio,2);
+  c.width=innerWidth*d;c.height=innerHeight*d;x.scale(d,d);c.style.display='block';
+  const col=['#1668E3','#19B79C','#8E7CF0','#7FC4F2','#1668E3'];
+  const p=Array.from({length:150},(_,i)=>{const a=Math.random()*6.28,v=2+Math.random()*9;return {x:r.left+Math.random()*r.width,y:r.top+r.height/2,vx:Math.cos(a)*v,vy:Math.sin(a)*v-2,r:1+Math.random()*3.4,c:col[i%5]}});
+  let t=0;(function f(){x.clearRect(0,0,innerWidth,innerHeight);
+    for(const q of p){q.x+=q.vx;q.y+=q.vy;q.vx*=.95;q.vy=q.vy*.95+.16;x.globalAlpha=Math.max(0,1-t/70);x.fillStyle=q.c;x.beginPath();x.arc(q.x,q.y,q.r,0,7);x.fill()}
+    if(++t<70)requestAnimationFrame(f);else c.style.display='none'})();
+});
+
+/* apariciones (visibles sin JS) */
+document.documentElement.classList.add('js');
+const vista=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visto');vista.unobserve(e.target)}}),{threshold:.08});
+document.querySelectorAll('.aparece').forEach(el=>vista.observe(el));
+
+/* paralaje de la portada: foto 6 px, tarjetas 28 px (el diente lo mueve la escena) */
+function conectarPortada(){
+  if(reducido)return;
+  addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||angosto()||scrollY>innerHeight)return;
+    retrato.style.setProperty('--px',(e.clientX/innerWidth*2-1).toFixed(3));retrato.style.setProperty('--py',(e.clientY/innerHeight*2-1).toFixed(3))},{passive:true});
+}
+
+</script>
+<script type="module">
+/* ===== Sombreadores ===== */
+const GLSL_LUZ=`
+float caja(vec3 r, vec3 c, vec2 s, float b){
+  float d=dot(r,c); if(d<=0.) return 0.;
+  vec3 u=normalize(cross(vec3(0.,1.,0.),c)), v=cross(c,u);
+  vec2 q=abs(vec2(dot(r,u),dot(r,v))/d);
+  vec2 k=1.-smoothstep(s-b,s+b,q);
+  return k.x*k.y*smoothstep(0.,.25,d);
+}
+/* estudio claro: cielo blanco, suelo azul grisáceo y "banderas" oscuras que definen el volumen */
+vec3 estudio(vec3 r, float b){
+  vec3 c=mix(vec3(.30,.42,.55),vec3(.88,.93,.98),smoothstep(-.65,.7,r.y));
+  c+=vec3(1.35,1.32,1.28)*caja(r,normalize(vec3(-.62,.55,.56)),vec2(.20,.46),b);
+  c+=vec3(.28)*caja(r,normalize(vec3(-.45,.72,.53)),vec2(.62,.62),b+.3);
+  c*=1.-.55*caja(r,normalize(vec3(.98,.02,.14)),vec2(.20,.95),b+.14);
+  c*=1.-.45*caja(r,normalize(vec3(-.96,-.04,-.22)),vec2(.16,.95),b+.14);
+  c+=vec3(.22,.70,.72)*caja(r,normalize(vec3(.82,.06,-.56)),vec2(.12,.9),b+.08);
+  c+=vec3(.75,.62,1.15)*caja(r,normalize(vec3(.34,.42,-.84)),vec2(.55,.16),b+.05);
+  c+=vec3(.55)*caja(r,normalize(vec3(.28,-.42,.86)),vec2(.7,.05),b+.05);
+  return c;
+}
+vec3 perlado(float t){
+  t=fract(t)*3.;
+  vec3 A=vec3(.90,.42,.56), B=vec3(.35,.82,.76), C=vec3(.56,.45,.93);
+  return t<1.?mix(A,B,smoothstep(0.,1.,t)):t<2.?mix(B,C,smoothstep(0.,1.,t-1.)):mix(C,A,smoothstep(0.,1.,t-2.));
+}
+vec3 pelicula(vec3 x){ return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.); }
+float azar(vec3 p){ return fract(sin(dot(p,vec3(17.1,113.7,57.3)))*43758.5453); }
+float ruido(vec3 p){
+  vec3 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);
+  return mix(mix(mix(azar(i),azar(i+vec3(1,0,0)),f.x),mix(azar(i+vec3(0,1,0)),azar(i+vec3(1,1,0)),f.x),f.y),
+             mix(mix(azar(i+vec3(0,0,1)),azar(i+vec3(1,0,1)),f.x),mix(azar(i+vec3(0,1,1)),azar(i+vec3(1,1,1)),f.x),f.y),f.z);
+}
+float cuello(vec3 p){ return .2+.055*((p.x*p.x-p.z*p.z)/(p.x*p.x+p.z*p.z+1e-4)); }
+`;
+
+const V_DIENTE=`
+attribute float aAO;
+varying vec3 vO, vN, vW; varying float vAO;
+void main(){
+  vO=position; vAO=aAO;
+  vec4 w=modelMatrix*vec4(position,1.); vW=w.xyz;
+  vN=mat3(modelMatrix)*normal;
+  gl_Position=projectionMatrix*viewMatrix*w;
+}`;
+
+const F_DIENTE=`
+precision highp float;
+uniform float uTiempo, uZ, uRev, uBlanq, uSplit, uParte, uDis, uFantasma;
+varying vec3 vO, vN, vW; varying float vAO;
+${GLSL_LUZ}
+void main(){
+  if(vO.z>uZ) discard;
+  if(vO.y>uRev){
+    if(uFantasma<.01) discard;
+    vec3 n=normalize(vN), v=normalize(cameraPosition-vW);
+    float r=pow(1.-abs(dot(n,v)),2.2);
+    float a=clamp(r*.85+.07,0.,1.)*uFantasma;
+    gl_FragColor=vec4(mix(vec3(.45,.68,.93),vec3(.09,.41,.89),r)*a,a);
+    return;
+  }
+  float cj=cuello(vO);
+  if(uParte>.5 && vO.y>cj-.02) discard;
+  float borde=0.;
+  if(uDis>0.){
+    float n=ruido(vO*9.)*.45+clamp((vO.y+1.6)/1.9,0.,1.)*.55;
+    float u=uDis*1.14-.07;
+    if(n<u) discard;
+    borde=1.-smoothstep(0.,.07,n-u);
+  }
+  vec3 V=normalize(cameraPosition-vW);
+  vec3 N=normalize(vN);
+  if(!gl_FrontFacing){
+    /* interior visto desde arriba: cara de dentina si la corona se separó; si se está deshaciendo, nada */
+    if(uDis>0.) discard;
+    gl_FragColor=vec4(uParte>.5?vec3(.91,.81,.62):mix(vec3(.80,.72,.58),vec3(.55,.80,.98),smoothstep(.3,0.,uRev-vO.y)),1.);
+    return;
+  }
+  float nv=clamp(dot(N,V),0.,1.);
+  float corona=smoothstep(cj-.018,cj+.022,vO.y);
+  float g=ruido(vO*26.)*.5+ruido(vO*8.)*.5;
+
+  /* color propio (en valores de pantalla) */
+  vec3 esmalte=mix(vec3(.975,.962,.928),vec3(.992,.988,.976),smoothstep(.2,.8,vO.y));
+  esmalte=mix(esmalte,vec3(.962,.980,1.),smoothstep(.98,1.3,vO.y)*.6);
+  vec3 raiz=mix(vec3(.945,.890,.800),vec3(.970,.932,.866),smoothstep(-1.3,.1,vO.y));   /* marfil claro #EFE4D2 */
+  float antes=0.;
+  if(uBlanq>0.){
+    vec3 amarillo=mix(vec3(.905,.815,.595),vec3(.945,.878,.695),smoothstep(.22,1.05,vO.y));
+    amarillo*=1.-.11*smoothstep(.52,.78,ruido(vO*5.5+3.))*smoothstep(1.05,.3,vO.y);
+    antes=step(gl_FragCoord.x,uSplit);
+    vec3 blanco=mix(vec3(.985,.99,.997),vec3(.995,.999,1.),smoothstep(.3,1.2,vO.y));
+    esmalte=mix(esmalte,mix(blanco,amarillo,antes),uBlanq);
+    raiz=mix(raiz,vec3(.90,.885,.86),.3*uBlanq);
+  }
+  vec3 alb=mix(raiz,esmalte,corona)*(.988+.024*g);
+  alb*=1.-.09*(1.-smoothstep(0.,.022,abs(vO.y-cj-.004)));
+  float sx=vO.x+.028*sin(vO.z*10.+.8)+.012*sin(vO.z*23.), sz=vO.z+.024*sin(vO.x*9.+.3)+.01*sin(vO.x*21.);
+  float fis=max(exp(-abs(sx)/.02)*(1.-smoothstep(.36,.6,abs(vO.z))), exp(-abs(sz)/.02)*(1.-smoothstep(.44,.68,abs(vO.x))))*smoothstep(.84,1.02,vO.y);
+  alb*=mix(vec3(1.),vec3(.84,.81,.75),fis*.85);
+
+  /* luz principal arriba a la izquierda; el lado en sombra es gris azulado frío (#C9D6E2) */
+  vec3 L1=normalize(vec3(-.62,.62,.48));
+  float w1=clamp((dot(N,L1)+.5)/1.5,0.,1.);
+  vec3 sombra=mix(vec3(.83,.835,.85),vec3(.745,.805,.875),corona);
+  vec3 luz=mix(sombra,mix(vec3(.995,.99,.985),vec3(.99,.99,.992),corona),smoothstep(.1,.92,w1));
+  luz=mix(luz,luz*vec3(.92,.945,.98),smoothstep(.2,-.9,N.y));
+  /* el lado amarillo lleva sombra cálida: con sombra azul se veía verdoso */
+  luz=mix(luz,vec3(min(luz.g*1.06,1.01))*vec3(1.015,.985,.95),antes*uBlanq*.8);
+  float ao=pow(clamp(vAO*1.1,0.,1.),1.8);
+  vec3 col=alb*luz*mix(vec3(.68,.74,.82),vec3(1.),ao);
+
+  /* brillo de porcelana */
+  vec3 Np=normalize(N+(vec3(ruido(vO*38.),ruido(vO*38.+7.),ruido(vO*38.+13.))-.5)*mix(.06,.014,corona));
+  vec3 R=reflect(-V,Np);
+  vec3 refl=estudio(R,mix(.30,.035,corona));
+  float brillo=mix(.025,1.,corona)*(1.-.45*antes*uBlanq);
+  col*=mix(vec3(1.),clamp(refl*1.12,0.,1.),.11*brillo);
+  col+=max(refl-1.,0.)*.4*brillo*(.3+.7*ao);
+  col=mix(col,clamp(refl,0.,1.),(.02+.4*pow(1.-nv,4.))*brillo);
+  col+=vec3(1.)*pow(max(dot(R,L1),0.),mix(30.,260.,corona))*mix(.04,.6,corona)*brillo*ao;
+
+  /* nácar: mezclado en el canto, nunca sumado */
+  vec3 iri=perlado(nv*1.5+N.y*.34+N.x*.42+vO.y*.2+uTiempo*.025);
+  float F=pow(1.-nv,2.);
+  col=mix(col,iri*.9+.14,pow(1.-nv,1.6)*.25*corona*(1.-.7*antes*uBlanq));
+  /* el contorno se oscurece para recortar el diente sobre el fondo claro */
+  col=mix(col,mix(mix(vec3(.56,.60,.66),vec3(.52,.66,.82),corona),vec3(.72,.58,.36),antes*uBlanq*corona),clamp(F*.66,0.,1.));
+  col=clamp(col,0.,1.);
+  /* barrido de luz de entrada y borde de transformación */
+  float banda=1.-smoothstep(0.,.16,uRev-vO.y);
+  col=mix(col,vec3(.42,.70,.98),banda*banda*.85);
+  col=mix(col,vec3(.18,.62,.86),borde);
+  col+=(azar(vec3(gl_FragCoord.xy,1.))-.5)/255.;
+  gl_FragColor=vec4(col,1.);
+}`;
+
+/* Cara del corte: capas leídas de un volumen 3D + pulpa analítica */
+const V_CORTE=`
+varying vec3 vO, vW;
+uniform float uZ;
+void main(){
+  vec3 p=vec3(position.x,position.y,uZ);
+  vO=p; vec4 w=modelMatrix*vec4(p,1.); vW=w.xyz;
+  gl_Position=projectionMatrix*viewMatrix*w;
+}`;
+const F_CORTE=`
+precision highp float;
+precision highp sampler3D;
+uniform sampler3D uVol; uniform vec3 uMin, uTam; uniform float uTiempo, uLinea;
+varying vec3 vO, vW;
+${GLSL_LUZ}
+float campo(vec3 p){ return texture(uVol,(p-uMin)/uTam).r; }
+vec2 bez(vec2 a,vec2 b,vec2 c,float t){ float u=1.-t; return u*u*a+2.*u*t*b+t*t*c; }
+float canal(vec2 p,vec2 a,vec2 b,vec2 c){
+  float d=9.; vec2 q=a;
+  for(int i=1;i<=16;i++){
+    float t=float(i)/16.; vec2 r=bez(a,b,c,t); vec2 e=r-q, w=p-q;
+    float h=clamp(dot(w,e)/dot(e,e),0.,1.);
+    float rad=mix(.083,.016,pow(t-(1.-h)/16.,.8));
+    d=min(d,length(w-e*h)-rad); q=r;
+  }
+  return d;
+}
+float sm(float a,float b,float k){ float h=clamp(.5+.5*(b-a)/k,0.,1.); return mix(b,a,h)-k*h*(1.-h); }
+float cono(vec2 p,vec2 a,vec2 b,float r1,float r2){
+  vec2 pa=p-a, ba=b-a; float h=clamp(dot(pa,ba)/dot(ba,ba),0.,1.);
+  return length(pa-ba*h)-mix(r1,r2,h);
+}
+float pulpa(vec2 p){
+  vec2 q=abs(p-vec2(0.,.42))-vec2(.17,.075);
+  float d=length(max(q,0.))+min(max(q.x,q.y),0.)-.1;
+  d=sm(d,cono(p,vec2(-.17,.5),vec2(-.31,.83),.11,.022),.09);
+  d=sm(d,cono(p,vec2(.17,.5),vec2(.30,.8),.11,.022),.09);
+  d=max(d,-(length(p-vec2(0.,.71))-.14));
+  d=sm(d,canal(p,vec2(-.2,.36),vec2(-.62,-.46),vec2(-.43,-1.43)),.07);
+  d=sm(d,canal(p,vec2(.2,.36),vec2(.45,-.40),vec2(.585,-1.29)),.07);
+  return d;
+}
+void main(){
+  float d=campo(vO);
+  float aa=max(fwidth(d),.0015);
+  float alfa=1.-smoothstep(-aa,aa,d);
+  if(alfa<.01) discard;
+  vec2 p=vO.xy;
+  float cj=cuello(vO);
+  float dentro=-d;
+  float grosor=.175*smoothstep(cj-.01,cj+.5,vO.y)+.004;
+  float g=ruido(vec3(p*40.,1.));
+
+  /* dentina con túbulos radiales */
+  float ang=atan(p.x,p.y-.12);
+  float tub=ruido(vec3(ang*46.+ruido(vec3(p*5.,0.))*3., length(p-vec2(0.,.3))*3.,0.));
+  vec3 col=mix(vec3(.945,.815,.585),vec3(.985,.885,.69),tub);
+  col*=.94+.08*smoothstep(0.,.35,dentro)+.05*g;
+
+  /* esmalte blanco con prismas finos */
+  float esm=(1.-smoothstep(grosor-.008,grosor+.008,dentro))*step(cj,vO.y);
+  float prisma=ruido(vec3(atan(p.x,p.y-.55)*90., length(p-vec2(0.,.55))*5.,3.));
+  vec3 cEsm=mix(vec3(.93,.93,.90),vec3(1.,.995,.975),prisma);
+  cEsm=mix(cEsm,vec3(.83,.92,.93),smoothstep(grosor*.55,0.,dentro)*.45);
+  col=mix(col,cEsm,esm);
+  col*=1.-.18*(1.-smoothstep(0.,.012,abs(dentro-grosor)))*step(cj+.04,vO.y);
+
+  /* cemento sobre la raíz */
+  float cem=(1.-smoothstep(.026,.036,dentro))*(1.-step(cj,vO.y));
+  col=mix(col,vec3(.80,.685,.52)*(.96+.08*g),cem);
+
+  /* pulpa con vasos */
+  float dp=pulpa(p);
+  float ap=max(fwidth(dp),.0015);
+  float pul=1.-smoothstep(-ap,ap,dp);
+  vec3 cP=mix(vec3(.80,.20,.31),vec3(.985,.46,.52),smoothstep(0.,-.11,dp));
+  float dx=p.x+.035*sin(p.y*9.)+.012*sin(p.y*31.);
+  float hilo=max(1.-smoothstep(.002,.008,abs(abs(dx)-.045-.2*smoothstep(.35,-1.2,p.y))), (1.-smoothstep(.002,.007,abs(dx+.02*sin(p.y*17.))))*smoothstep(.25,.4,p.y)*(1.-smoothstep(.55,.68,p.y)));
+  cP=mix(cP,vec3(.66,.08,.21),hilo*.55);
+  cP*=.93+.12*ruido(vec3(p*38.,2.));
+  cP+=vec3(.10,.03,.04)*(.5+.5*sin(uTiempo*2.2));
+  col=mix(col,vec3(.93,.60,.50),(1.-smoothstep(0.,.045,dp))*(1.-pul)*.7);
+  col=mix(col,cP,pul);
+
+  /* luz suave sobre el corte y reflejo que lo recorre */
+  col*=.80+.22*smoothstep(-1.3,1.25,p.y-p.x*.45);
+  col+=vec3(.055)*smoothstep(.16,0.,abs(fract((p.x+p.y*.6)*.22-uTiempo*.07)-.5));
+  float canto=1.-smoothstep(.006,.022,dentro);
+  col=mix(col,mix(vec3(.55,.70,.84),vec3(.09,.41,.89),uLinea),canto*(.75+.25*uLinea));
+  gl_FragColor=vec4(col,alfa);
+}`;
+
+const V_METAL=`
+varying vec3 vO, vN, vW;
+void main(){
+  vO=position; vec4 w=modelMatrix*vec4(position,1.); vW=w.xyz; vN=mat3(modelMatrix)*normal;
+  gl_Position=projectionMatrix*viewMatrix*w;
+}`;
+const F_METAL=`
+precision highp float;
+uniform float uTiempo, uDis;
+varying vec3 vO, vN, vW;
+${GLSL_LUZ}
+void main(){
+  float borde=0.;
+  float n=ruido(vO*11.)*.45+clamp((vO.y+1.6)/2.1,0.,1.)*.55;
+  if(uDis<1.){
+    float u=uDis*1.14-.07;
+    if(n>u) discard;
+    borde=1.-smoothstep(0.,.07,u-n);
+  }
+  vec3 N=normalize(vN), V=normalize(cameraPosition-vW);
+  if(dot(N,V)<0.) N=-N;
+  float nv=clamp(dot(N,V),0.,1.);
+  vec3 R=reflect(-V,N);
+  float pul=smoothstep(.035,.075,vO.y);                 /* pilar pulido, cuerpo arenado */
+  vec3 env=estudio(R,mix(.16,.05,pul));
+  float t=dot(env,vec3(.3,.6,.1))*.55
+    +smoothstep(.0,.5,R.y)*.22+pow(abs(sin(R.x*3.2+1.)),5.)*.55-.12;
+  vec3 col=mix(vec3(.23,.29,.37),vec3(.93,.95,.97),clamp(t,0.,1.));
+  col=mix(col,vec3(.60,.80,.96),smoothstep(.25,.9,R.x)*.55);
+  col+=vec3(1.)*pow(max(dot(R,normalize(vec3(-.6,.6,.5))),0.),mix(50.,200.,pul))*.7;
+  col=mix(col,perlado(nv*1.2+vO.y*.3),pow(1.-nv,3.)*.3);
+  col*=.84+.16*smoothstep(.12,.2,length(vO.xz))+pul*.16;
+  col=mix(col,vec3(.18,.62,.86),borde);
+  gl_FragColor=vec4(clamp(col,0.,1.),1.);
+}`;
+
+/* Partículas: polvo en anillo, transformación y destellos (alfa premultiplicado) */
+const V_POLVO=`
+attribute vec4 aS;
+uniform float uTiempo, uPx, uPulso, uVel;
+varying float vA; varying vec3 vC;
+${'' /* perlado */}
+vec3 tono(float t){ return t<.5?vec3(.086,.408,.890):t<.76?vec3(.098,.718,.612):vec3(.557,.486,.941); }
+void main(){
+  float a=position.x+uTiempo*(.05+.07*aS.y)*uVel;
+  float r=position.y*(1.+uPulso*.28*(.4+aS.z));
+  vec3 p=vec3(cos(a)*r, position.z+sin(uTiempo*.6+aS.x*6.28)*.035, sin(a)*r);
+  vec4 w=modelMatrix*vec4(p,1.);
+  vec4 mv=viewMatrix*w;
+  float atras=smoothstep(-1.1,.7,w.z);
+  float tit=.55+.45*sin(uTiempo*(1.2+aS.y*2.)+aS.x*40.);
+  vA=(.28+.72*atras)*tit*(aS.w>.95?.34:1.)+uPulso*.35;
+  vC=tono(aS.z);
+  gl_PointSize=uPx*(aS.w>.95?.085:.013+.027*aS.w*aS.w)/-mv.z;
+  gl_Position=projectionMatrix*mv;
+}`;
+const F_POLVO=`
+uniform float uAlfa;
+varying float vA; varying vec3 vC;
+void main(){
+  float d=length(gl_PointCoord-.5)*2.;
+  if(d>1.) discard;
+  float a=smoothstep(1.,.45,d)*clamp(.45+.35*vA,0.,.8)*smoothstep(0.,.45,vA)*uAlfa;
+  gl_FragColor=vec4(vC*a,a);
+}`;
+const V_MORFO=`
+attribute vec3 aB; attribute vec4 aS;
+uniform float uT, uPx, uGiro;
+varying float vA; varying vec3 vC;
+void main(){
+  float e=clamp((uT-aS.x*.42)/.58,0.,1.); e=e*e*(3.-2.*e);
+  vec3 p=mix(position,aB,e);
+  float arco=sin(e*3.14159);
+  float a=arco*uGiro*(.6+aS.y);
+  p.xz=mat2(cos(a),sin(a),-sin(a),cos(a))*p.xz;
+  p+=(aS.xyz-.5)*arco*.55;
+  vec4 mv=modelViewMatrix*vec4(p,1.);
+  vA=smoothstep(0.,.08,uT)*(1.-smoothstep(.86,1.,uT))*(.45+.55*aS.w);
+  vC=aS.z<.45?vec3(.086,.408,.890):aS.z<.75?vec3(.098,.718,.612):vec3(.557,.486,.941);
+  gl_PointSize=uPx*(.014+.026*aS.w*aS.w)/-mv.z;
+  gl_Position=projectionMatrix*mv;
+}`;
+const V_BRILLO=`
+attribute vec3 aN; attribute vec2 aS;
+uniform float uTiempo, uPx, uFuerza, uZ;
+varying float vA;
+void main(){
+  vec4 w=modelMatrix*vec4(position+aN*.02,1.);
+  vec3 n=normalize(mat3(modelMatrix)*aN);
+  float frente=smoothstep(.35,.8,dot(n,normalize(cameraPosition-w.xyz)));
+  float c=max(0.,sin(uTiempo*(.7+aS.x*.8)+aS.y*6.28));
+  vA=pow(c,12.)*frente*uFuerza*step(position.z,uZ);
+  vec4 mv=viewMatrix*w;
+  gl_PointSize=uPx*(.14+.12*aS.x)*(.4+.6*vA)/-mv.z;
+  gl_Position=projectionMatrix*mv;
+}`;
+const F_BRILLO=`
+varying float vA;
+uniform float uCorteX;
+void main(){
+  if(gl_FragCoord.x<uCorteX) discard;
+  vec2 q=(gl_PointCoord-.5)*2.; float d=length(q);
+  if(d>1.||vA<.01) discard;
+  float rayo=max(0.,1.-abs(q.x*q.y)*24.)*(1.-d*d);
+  float nucleo=smoothstep(.28,0.,d);
+  float a=clamp(rayo+nucleo,0.,1.)*vA;
+  vec3 c=mix(vec3(.086,.408,.890),vec3(1.),smoothstep(.35,.85,a));
+  gl_FragColor=vec4(c*a,a);
+}`;
+
+const F_ALINEADOR=`
+precision highp float;
+varying vec3 vO, vN, vW;
+void main(){
+  if(vO.y<.36) discard;
+  vec3 n=normalize(vN), v=normalize(cameraPosition-vW);
+  float r=pow(1.-abs(dot(n,v)),1.5);
+  vec3 c=mix(vec3(.45,.74,1.),vec3(.06,.33,.80),r);
+  float a=.10+r*.68;
+  float h=smoothstep(.86,.97,dot(reflect(-v,n),normalize(vec3(-.6,.55,.55))));
+  float labio=1.-smoothstep(.40,.47,vO.y);
+  c=mix(mix(c,vec3(1.),h),vec3(.09,.41,.89),labio);
+  a=clamp(max(max(a,h*.95),labio),0.,1.);
+  gl_FragColor=vec4(c*a,a);
+}`;
+
+/* ===== Escena 3D ===== */
+/* la malla se calcula en un hilo aparte para no congelar la página */
+function generar(h){
+  return new Promise(res=>{
+    const aqui=()=>res(construir(h));
+    try{
+      const src=$('geo').textContent+';onmessage=e=>{const r=construir(e.data);postMessage(r)}';
+      const url=URL.createObjectURL(new Blob([src],{type:'text/javascript'}));
+      const w=new Worker(url);
+      w.onmessage=e=>{w.terminate();URL.revokeObjectURL(url);res(e.data)};
+      w.onerror=()=>{w.terminate();aqui()};
+      w.postMessage(h);
+    }catch(err){aqui()}
+  });
+}
+
+async function crearEscena(THREE){
+  THREE.ColorManagement.enabled=false;
+  const renderer=new THREE.WebGLRenderer({canvas:lienzo,antialias:true,alpha:true,premultipliedAlpha:true,powerPreference:'high-performance'});
+  renderer.outputColorSpace=THREE.LinearSRGBColorSpace;
+  let dpr=Math.min(devicePixelRatio||1,esMovil?1.5:2);
+  renderer.setPixelRatio(dpr); renderer.setClearColor(0x000000,0);
+  const gl=renderer.getContext();
+  if(!gl.getShaderPrecisionFormat(gl.FRAGMENT_SHADER,gl.HIGH_FLOAT).precision) throw new Error('sin precisión');
+  const scene=new THREE.Scene();
+  const camera=new THREE.PerspectiveCamera(30,1,.1,60);
+
+  /* --- geometría --- */
+  const t0=performance.now();
+  const {G,mD,mC,mI}=await generar(esMovil?.022:.0165);
+  const geo=m=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(m.pos,3));
+    if(m.nor)g.setAttribute('normal',new THREE.BufferAttribute(m.nor,3));
+    if(m.ao)g.setAttribute('aAO',new THREE.BufferAttribute(m.ao,1));
+    g.setIndex(new THREE.BufferAttribute(m.idx,1));if(!m.nor)g.computeVertexNormals();return g};
+  const gD=geo(mD), gC=geo(mC), gI=geo(mI);
+  const tMalla=Math.round(performance.now()-t0);
+
+  const comun={uTiempo:{value:0}};
+  const uD=(parte)=>({uTiempo:comun.uTiempo,uZ:{value:9},uRev:{value:-1.9},uBlanq:{value:0},uSplit:{value:0},uParte:{value:parte},uDis:{value:0},uFantasma:{value:0}});
+  const matD=new THREE.ShaderMaterial({uniforms:uD(0),vertexShader:V_DIENTE,fragmentShader:F_DIENTE,side:THREE.DoubleSide});
+  const matR=new THREE.ShaderMaterial({uniforms:uD(1),vertexShader:V_DIENTE,fragmentShader:F_DIENTE,side:THREE.DoubleSide});
+  const matC=new THREE.ShaderMaterial({uniforms:uD(0),vertexShader:V_DIENTE,fragmentShader:F_DIENTE,side:THREE.DoubleSide});
+  matR.uniforms.uRev.value=matC.uniforms.uRev.value=9;
+
+  const giro=new THREE.Group(), cuerpo=new THREE.Group(); cuerpo.position.y=.1; giro.add(cuerpo); scene.add(giro);
+  const diente_=new THREE.Mesh(gD,matD), raices=new THREE.Mesh(gD,matR), coronaM=new THREE.Mesh(gC,matC);
+  const matI=new THREE.ShaderMaterial({uniforms:{uTiempo:comun.uTiempo,uDis:{value:0}},vertexShader:V_METAL,fragmentShader:F_METAL,side:THREE.DoubleSide});
+  const implante=new THREE.Mesh(gI,matI);
+  raices.visible=coronaM.visible=implante.visible=false;
+  cuerpo.add(diente_,raices,coronaM,implante);
+
+  /* --- cara del corte: volumen 3D con la distancia --- */
+  const {F,nx,ny,nz,h}=G;
+  const medio=new Uint16Array(F.length);
+  for(let i=0;i<F.length;i++)medio[i]=THREE.DataUtils.toHalfFloat(clamp(F[i],-.6,.6));
+  const vol=new THREE.Data3DTexture(medio,nx,ny,nz);
+  vol.format=THREE.RedFormat;vol.type=THREE.HalfFloatType;vol.minFilter=vol.magFilter=THREE.LinearFilter;vol.unpackAlignment=1;vol.needsUpdate=true;
+  const matK=new THREE.ShaderMaterial({uniforms:{uVol:{value:vol},uMin:{value:new THREE.Vector3(BOX.x0-h/2,BOX.y0-h/2,BOX.z0-h/2)},
+    uTam:{value:new THREE.Vector3(nx*h,ny*h,nz*h)},uTiempo:comun.uTiempo,uZ:{value:1},uLinea:{value:0}},
+    vertexShader:V_CORTE,fragmentShader:F_CORTE,transparent:true,side:THREE.DoubleSide});
+  const plano=new THREE.PlaneGeometry(1.9,3.1);plano.translate(0,-.1,0);
+  const corte=new THREE.Mesh(plano,matK);corte.visible=false;corte.frustumCulled=false;cuerpo.add(corte);
+
+  /* --- contorno luminoso de las piezas en la vista de implante --- */
+  const azarS=(()=>{let s=7;return()=>(s=(s*16807)%2147483647)/2147483647})();
+  const premul={transparent:true,depthWrite:false,blending:THREE.CustomBlending,blendSrc:THREE.OneFactor,blendDst:THREE.OneMinusSrcAlphaFactor,blendSrcAlpha:THREE.OneFactor,blendDstAlpha:THREE.OneMinusSrcAlphaFactor};
+
+  /* --- anillo de polvo de nácar --- */
+  const NP=reducido?220:esMovil?340:900;
+  const pos=new Float32Array(NP*3),aS=new Float32Array(NP*4);
+  for(let i=0;i<NP;i++){
+    const fino=azarS();
+    pos[i*3]=azarS()*Math.PI*2;
+    pos[i*3+1]=fino<.62?1.5+(azarS()-.5)*.2+(azarS()-.5)*.12:1.25+azarS()*.85;
+    pos[i*3+2]=(azarS()-.5)*(fino<.62?.07:.3);
+    aS.set([azarS(),azarS(),azarS(),azarS()],i*4);
+  }
+  const gP=new THREE.BufferGeometry();gP.setAttribute('position',new THREE.BufferAttribute(pos,3));gP.setAttribute('aS',new THREE.BufferAttribute(aS,4));
+  const matP=new THREE.ShaderMaterial({uniforms:{uTiempo:comun.uTiempo,uPx:{value:600},uPulso:{value:0},uAlfa:{value:0},uVel:{value:reducido?0:1}},vertexShader:V_POLVO,fragmentShader:F_POLVO,...premul});
+  const anillo=new THREE.Points(gP,matP);anillo.frustumCulled=false;anillo.rotation.set(.30,0,.21);anillo.position.y=-.12;scene.add(anillo);
+
+  /* --- partículas que forman el diente y lo transforman en implante --- */
+  const NM=esMovil?2200:5200;
+  const muestraMalla=(m,filtro)=>{const n=m.pos.length/3,out=[];let guard=0;
+    while(out.length<NM*3&&guard++<NM*60){const i=(azarS()*n)|0;const x=m.pos[i*3],y=m.pos[i*3+1],z=m.pos[i*3+2];if(!filtro||filtro(x,y,z))out.push(x,y,z)}
+    return new Float32Array(out)};
+  const sSup=muestraMalla(mD), sRaiz=muestraMalla(mD,(x,y,z)=>y<cej(x,z)-.03), sImp=muestraMalla(mI);
+  const nube=new Float32Array(NM*3);
+  for(let i=0;i<NM;i++){const a=azarS()*Math.PI*2,r=1.25+azarS()*.8;nube.set([Math.cos(a)*r,(azarS()-.5)*1.1-.3+Math.cos(a)*r*.2,Math.sin(a)*r],i*3)}
+  const aS2=new Float32Array(NM*4);for(let i=0;i<NM*4;i++)aS2[i]=azarS();
+  const gM=new THREE.BufferGeometry();
+  const bA=new THREE.BufferAttribute(nube.slice(),3),bB=new THREE.BufferAttribute(sSup.slice(),3);
+  gM.setAttribute('position',bA);gM.setAttribute('aB',bB);gM.setAttribute('aS',new THREE.BufferAttribute(aS2,4));
+  const matM=new THREE.ShaderMaterial({uniforms:{uT:{value:0},uPx:{value:600},uGiro:{value:1.5}},vertexShader:V_MORFO,fragmentShader:F_BRILLO.replace(F_BRILLO,`
+    varying float vA; varying vec3 vC;
+    void main(){ float d=length(gl_PointCoord-.5)*2.; if(d>1.) discard;
+      float a=smoothstep(1.,.1,d)*vA; gl_FragColor=vec4(vC*a,a*.75); }`),...premul});
+  const morfo=new THREE.Points(gM,matM);morfo.frustumCulled=false;morfo.visible=false;cuerpo.add(morfo);
+  let parMorfo='entrada';
+  const usarMorfo=par=>{if(parMorfo===par)return;parMorfo=par;
+    bA.array.set(par==='entrada'?nube:sRaiz);bB.array.set(par==='entrada'?sSup:sImp);bA.needsUpdate=bB.needsUpdate=true};
+
+  /* --- destellos sobre el esmalte --- */
+  const bri={p:[],n:[],s:[]};
+  {const n=mD.pos.length/3;let c=0,g=0;while(c<60&&g++<20000){const i=(azarS()*n)|0;if(mD.pos[i*3+1]<.55||mD.ao[i]<.85)continue;
+    bri.p.push(mD.pos[i*3],mD.pos[i*3+1],mD.pos[i*3+2]);bri.n.push(mD.nor[i*3],mD.nor[i*3+1],mD.nor[i*3+2]);bri.s.push(azarS(),azarS());c++}}
+  const gB=new THREE.BufferGeometry();gB.setAttribute('position',new THREE.Float32BufferAttribute(bri.p,3));gB.setAttribute('aN',new THREE.Float32BufferAttribute(bri.n,3));gB.setAttribute('aS',new THREE.Float32BufferAttribute(bri.s,2));
+  const matB=new THREE.ShaderMaterial({uniforms:{uTiempo:comun.uTiempo,uPx:{value:600},uFuerza:{value:0},uZ:{value:9},uCorteX:{value:0}},vertexShader:V_BRILLO,fragmentShader:F_BRILLO,...premul});
+  const brillos=new THREE.Points(gB,matB);brillos.frustumCulled=false;cuerpo.add(brillos);
+
+  /* ===== estado ===== */
+  const S={modo:0,corte:0,blanq:0,imp:0,linea:.5,rev:-1.9,entrada:0,zoom:1,foco:0,polvo:0,fuerza:0,desde:reducido?0:1};
+  const R={yaw:.46,pitch:.40,off:0,offP:0,vel:0,arrastra:false,fijo:false,ultimo:-9,px:0,py:0};
+  const gsap=window.gsap;
+  const anim=(props,dur,ease='power3.inOut',extra={})=>{
+    if(reducido||!gsap){Object.assign(S,props);if(extra.onComplete)extra.onComplete();return}
+    gsap.to(S,{...props,duration:dur,ease,overwrite:'auto',...extra});
+  };
+
+  function modo(n,inmediato){
+    if(n===S.modo&&!inmediato)return;
+    const antes=S.modo;S.modo=n;R.off=0;R.offP=0;R.vel=0;R.fijo=false;
+    if(gsap)gsap.killTweensOf(S,'corte,blanq,zoom,foco,imp,linea');
+    const metas={corte:n===1?1:0,blanq:n===2?1:0,imp:n===3?1:0,zoom:n===2?(angosto()?1.04:1.08):n===3?.875:1,foco:n===2?(angosto()?.3:.34):n===3?.2:0};
+    if(inmediato||reducido||!gsap){if(gsap)gsap.killTweensOf(S);Object.assign(S,metas);S.linea=.5;S.desde=0;S.rev=2;S.entrada=1;S.polvo=1}
+    else{
+      gsap.to(S,{corte:metas.corte,duration:n===1?1.5:.6,delay:n===1?.25:0,ease:'power2.inOut',overwrite:'auto'});
+      gsap.to(S,{blanq:metas.blanq,zoom:metas.zoom,foco:metas.foco,duration:1.1,ease:'power3.inOut',overwrite:'auto'});
+      gsap.to(S,{imp:metas.imp,duration:n===3?2.3:1.2,delay:n===3?.2:0,ease:'power1.inOut',overwrite:'auto'});
+      if(n===2&&antes!==2){S.linea=.94;gsap.to(S,{linea:.5,duration:1.6,delay:.5,ease:'power3.inOut',overwrite:'auto'})}
+      gsap.fromTo(matP.uniforms.uPulso,{value:0},{value:1,duration:.45,ease:'power2.out',yoyo:true,repeat:1,overwrite:true});
+    }
+    document.dispatchEvent(new CustomEvent('nacar:modo',{detail:n}));
+  }
+
+  /* ===== encuadre: el canvas es fijo y el diente viaja dentro de él ===== */
+  let W=1,H=1,rHero={cx:0,cy:0,h:400},rect={cx:0,cy:0,h:400,ppu:100},avance=0;
+  function medir(){
+    W=frente.clientWidth;H=frente.clientHeight;
+    renderer.setSize(W,H,false);
+    const a=hero.getBoundingClientRect(),b=hueco.getBoundingClientRect();
+    rHero={cx:b.left-a.left+b.width/2,cy:b.top-a.top+b.height/2,h:Math.min(b.height,b.width*(angosto()?1.6:1.25))*(angosto()?.94:1)};
+    camera.aspect=W/H;
+  }
+  const destino=()=>{
+    if(angosto()){const arriba=14,abajo=H*.44-4,h=Math.min((abajo-arriba)*.97,W*.82);return {cx:W*.5,cy:(arriba+abajo)/2,h}}
+    const h=Math.min(H-236,H*.7,660,W*.46);return {cx:W*.295,cy:H*.47,h};
+  };
+  function encuadrar(){
+    const top=escena.getBoundingClientRect().top;
+    avance=clamp(-top/hero.offsetHeight,0,1);
+    const d=destino(),movil=angosto();
+    /* en celular el diente sube junto con la portada hasta quedarse arriba: así nunca tapa texto */
+    const k=reducido?(avance>.3?1:0):movil?clamp(-top/Math.max(rHero.cy-d.cy,1),0,1):ss(.05,.6,avance);
+    const l=(a,b)=>a+(b-a)*k;
+    rect.cx=l(rHero.cx,d.cx);rect.cy=movil&&!reducido?Math.max(d.cy,rHero.cy+Math.min(top,0)):l(rHero.cy,d.cy);rect.h=l(rHero.h,d.h);
+    /* en la portada entra desde la derecha y sigue un poco al puntero */
+    if(!reducido){const q=1-k;if(movil)rect.cx+=S.desde*W*.3*q;else{rect.cx+=(R.px*18+S.desde*W*.24)*q;rect.cy+=R.py*10*q}}
+    const ppu=rect.h/3.14*S.zoom; rect.ppu=ppu;
+    const D=H/(2*Math.tan(15*Math.PI/180)*ppu);
+    camera.position.set(0,0,D);
+    camera.setViewOffset(W,H,W/2-rect.cx,H/2-S.foco*ppu-rect.cy,W,H);
+    camera.updateMatrixWorld();
+    const px=H*dpr/(2*Math.tan(15*Math.PI/180));
+    matP.uniforms.uPx.value=matM.uniforms.uPx.value=matB.uniforms.uPx.value=px;
+  }
+
+  /* ===== cuadro ===== */
+  let tAnt=performance.now(),tiempo=0,visible=true,raf=0,cuadros=0,suma=0;
+  const POSE=[[.46,.40],[.40,.10],[.10,.36],[.42,.19]];
+  function paso(ahora){
+    raf=0;
+    const dt=Math.min((ahora-tAnt)/1000,.05);tAnt=ahora;
+    if(!reducido)tiempo+=dt;
+    comun.uTiempo.value=tiempo;
+    if(cuadros>=10&&cuadros<70){suma+=dt;if(cuadros===69&&suma/60>.028&&dpr>1){dpr=Math.max(1,dpr*.75);renderer.setPixelRatio(dpr);medir()}}
+    cuadros++;
+
+    /* giro con inercia propia */
+    const m=S.modo;
+    let yaw=POSE[m][0],pitch=POSE[m][1];
+    if(!R.fijo&&!reducido){
+      if(m===0){yaw+=Math.sin(tiempo*.33)*.38+R.px*.22;pitch+=R.py*.1}
+      else if(m===1){yaw+=Math.sin(tiempo*.5)*.05+R.px*.07}
+      else if(m===2){yaw+=Math.sin(tiempo*.4)*.07}
+      else{yaw+=Math.sin(tiempo*.36)*.16+R.px*.08}
+    }
+    if(!R.arrastra){
+      R.off+=R.vel;R.vel*=Math.pow(.02,dt);
+      if(tiempo-R.ultimo>2.2){const meta=Math.round(R.off/(Math.PI*2))*Math.PI*2;R.off+=(meta-R.off)*(1-Math.exp(-dt*1.6));R.offP*=Math.exp(-dt*1.6)}
+    }
+    if(m===1){R.off=clamp(R.off,-.35,.35);R.offP=clamp(R.offP,-.2,.2)}
+    const k=R.arrastra||R.fijo?1:1-Math.exp(-dt*(reducido?30:5));
+    R.yaw+=(yaw+R.off-R.yaw)*k;
+    R.pitch+=(clamp(pitch+R.offP,-.61,.61)-R.pitch)*k;
+    giro.rotation.set(R.pitch,R.yaw,0);
+    giro.position.y=reducido?0:Math.sin(tiempo*1.05)*.028;
+
+    encuadrar();
+
+    /* corte */
+    const z=S.corte>.001?.92-.92*S.corte:9;
+    matD.uniforms.uZ.value=z;matB.uniforms.uZ.value=z;
+    corte.visible=S.corte>.001;
+    if(corte.visible){matK.uniforms.uZ.value=z-.001;matK.uniforms.uLinea.value=clamp(1-Math.abs(S.corte-.5)*2,0,1)}
+    /* blanqueo */
+    matD.uniforms.uBlanq.value=S.blanq;
+    matD.uniforms.uSplit.value=(rect.cx+(S.linea-.5)*rect.ppu*1.75)*dpr;
+    matD.uniforms.uRev.value=S.rev;
+    matD.uniforms.uFantasma.value=S.rev<1.7?ss(.35,.8,S.entrada):0;
+    matB.uniforms.uCorteX.value=S.blanq>.5?matD.uniforms.uSplit.value:0;
+    /* implante: las raíces se deshacen en partículas y forman el tornillo */
+    const i=S.imp,partido=i>.001;
+    diente_.visible=!partido;raices.visible=partido&&i<.62;coronaM.visible=partido;implante.visible=partido&&i>.38;
+    coronaM.position.y=.5*ss(.0,.5,i);
+    matR.uniforms.uDis.value=clamp((i-.08)/.5,0,1)||0;
+    matI.uniforms.uDis.value=clamp((i-.4)/.55,0,1);
+    if(partido&&i<.999){usarMorfo('implante');morfo.visible=true;matM.uniforms.uT.value=clamp((i-.06)/.9,0,1);matM.uniforms.uGiro.value=2.4}
+    else if(S.entrada<.999&&!partido){usarMorfo('entrada');morfo.visible=S.entrada>.001;matM.uniforms.uT.value=S.entrada;matM.uniforms.uGiro.value=1.5}
+    else morfo.visible=false;
+    matP.uniforms.uAlfa.value=S.polvo*(m===0?1:m===1?.45:m===2?.35:.5);
+    anillo.scale.setScalar(m===2?1.06:m===0?.84+.16*ss(.05,.6,avance):1);
+    matB.uniforms.uFuerza.value=reducido?0:(S.rev>1.45?(m===2?1.3:m===3?.3:.75):0)*(1-S.corte);
+    
+    renderer.render(scene,camera);
+    pintores.forEach(f=>f());
+    pedir();
+  }
+  const pintores=[];
+  function pedir(){if(!raf&&visible&&!document.hidden)raf=requestAnimationFrame(paso)}
+  new IntersectionObserver(e=>{visible=e[0].isIntersecting;tAnt=performance.now();pedir()}).observe(escena);
+  document.addEventListener('visibilitychange',()=>{tAnt=performance.now();pedir()});
+  const ro=new ResizeObserver(()=>{medir();pedir()});ro.observe(frente);ro.observe(hueco);ro.observe(hero);
+  addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){R.px=e.clientX/innerWidth*2-1;R.py=e.clientY/innerHeight*2-1}},{passive:true});
+  lienzo.addEventListener('webglcontextlost',e=>{e.preventDefault();document.documentElement.classList.add('sinwebgl')});
+
+  /* posición en pantalla de un punto del diente */
+  const v=new THREE.Vector3();
+  const proyectar=(x,y,z,obj=cuerpo)=>{v.set(x,y,z).applyMatrix4(obj.matrixWorld).project(camera);return [(v.x+1)/2*W,(1-v.y)/2*H]};
+
+  /* miniaturas para la lista de tratamientos, tomadas del mismo modelo */
+  function miniaturas(){
+    const tw=240,th=280,rt=new THREE.WebGLRenderTarget(tw,th,{samples:4});
+    const cam=new THREE.PerspectiveCamera(30,tw/th,.1,60);
+    const prev={rot:giro.rotation.clone(),y:giro.position.y,vis:[diente_.visible,raices.visible,coronaM.visible,implante.visible,corte.visible,morfo.visible,anillo.visible,brillos.visible],cy:coronaM.position.y};
+    const u=matD.uniforms;u.uFantasma.value=0;const guarda=[u.uZ.value,u.uBlanq.value,u.uSplit.value,u.uRev.value,matI.uniforms.uDis.value,];
+    anillo.visible=brillos.visible=morfo.visible=false;u.uRev.value=9;matI.uniforms.uDis.value=1;
+    const tomas={
+      limpieza:{yaw:.55,pitch:.34,d:6.2,ty:0},
+      blanqueo:{yaw:.0,pitch:.3,d:3.9,ty:.7,blanq:true},
+      ortodoncia:{yaw:.5,pitch:.34,d:5.4,ty:.3,alineador:true},
+      implante:{yaw:.45,pitch:.14,d:7,ty:.2,imp:true},
+      endodoncia:{yaw:.36,pitch:.08,d:6.2,ty:0,corte:true}};
+    const matA=new THREE.ShaderMaterial({vertexShader:V_METAL,fragmentShader:F_ALINEADOR,...premul});
+    const alineador=new THREE.Mesh(gC,matA);alineador.scale.setScalar(1.1);alineador.position.y=-.075;alineador.renderOrder=3;cuerpo.add(alineador);
+    const out={},buf=new Uint8Array(tw*th*4),c=document.createElement('canvas');c.width=tw;c.height=th;const cx=c.getContext('2d');
+    for(const [nombre,t] of Object.entries(tomas)){
+      giro.rotation.set(t.pitch,t.yaw,0);giro.position.y=0;
+      cam.position.set(0,t.ty*.95,t.d);cam.lookAt(0,t.ty*.95,0);
+      u.uZ.value=t.corte?0:9;u.uBlanq.value=0;
+      corte.visible=!!t.corte;if(t.corte){matK.uniforms.uZ.value=-.001;matK.uniforms.uLinea.value=0}
+      diente_.visible=!t.imp;coronaM.visible=implante.visible=!!t.imp;raices.visible=false;coronaM.position.y=.5;
+      if(t.blanq){u.uBlanq.value=1;u.uSplit.value=tw/2}
+      alineador.visible=!!t.alineador;
+      renderer.setRenderTarget(rt);renderer.clear();renderer.render(scene,cam);
+      renderer.readRenderTargetPixels(rt,0,0,tw,th,buf);
+      const img=cx.createImageData(tw,th);
+      for(let y=0;y<th;y++)for(let x=0;x<tw;x++){const a=((th-1-y)*tw+x)*4,b=(y*tw+x)*4,al=buf[a+3];
+        for(let q=0;q<3;q++)img.data[b+q]=al?Math.min(255,buf[a+q]*255/al):0;img.data[b+3]=al}
+      cx.putImageData(img,0,0);
+      if(t.blanq){cx.fillStyle='#1668E3';cx.fillRect(tw/2-1,24,2,th-48)}
+      out[nombre]=c.toDataURL();
+    }
+    cuerpo.remove(alineador);matA.dispose();
+    renderer.setRenderTarget(null);rt.dispose();
+    giro.rotation.copy(prev.rot);giro.position.y=prev.y;coronaM.position.y=prev.cy;
+    [diente_.visible,raices.visible,coronaM.visible,implante.visible,corte.visible,morfo.visible,anillo.visible,brillos.visible]=prev.vis;
+    [u.uZ.value,u.uBlanq.value,u.uSplit.value,u.uRev.value,matI.uniforms.uDis.value]=guarda;
+    return out;
+  }
+
+  function entrar(){
+    if(reducido||!gsap){S.rev=2;S.entrada=1;S.polvo=1;S.desde=0;return}
+    gsap.fromTo(S,{desde:1},{desde:0,duration:1.6,ease:'power3.out'});
+    gsap.to(S,{entrada:1,duration:1.6,ease:'power1.inOut'});
+    gsap.fromTo(S,{rev:-1.75},{rev:1.75,duration:1.3,delay:.65,ease:'power2.inOut'});
+    gsap.to(S,{polvo:1,duration:1.4,delay:.35});
+    gsap.from(R,{yaw:-1.6,duration:0});
+  }
+  medir();
+  return {S,R,tiempo:()=>tiempo,modo,entrar,pedir,medir,rect,pintores,proyectar,miniaturas,cuerpo,coronaM,implante,tMalla,
+    W:()=>W,H:()=>H,avance:()=>avance,flota:()=>giro.position.y,cam:camera,
+    giro(y,p=.2){R.fijo=true;R.off=0;R.offP=0;R.vel=0;POSE[S.modo]=[y,p];R.yaw=y;R.pitch=p;pedir()},
+    nitido(){S.rev=2;S.entrada=1;S.polvo=1;S.desde=0;if(gsap)gsap.killTweensOf(S)}};
+}
+
+
+/* ===== arranque ===== */
+let api=null;
+if(window.Lenis&&!reducido){
+  const l=new Lenis({lerp:.11,anchors:{offset:-72}});window.__lenis=l;
+  const r=t=>{l.raf(t);requestAnimationFrame(r)};requestAnimationFrame(r);
+}
+const alScroll=()=>leerScroll(api);
+addEventListener('scroll',alScroll,{passive:true});
+document.querySelectorAll('a[href="#explorar"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();irAlPaso(1,true)}));
+
+const promesaFuentes=Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,900))]);
+try{
+  if(!document.createElement('canvas').getContext('webgl2'))throw new Error('este equipo no tiene WebGL2');
+  const THREE=await import('three');
+  await promesaFuentes;
+  api=await crearEscena(THREE);
+  api.pintores.push(()=>pintarCapa(api));
+  colocarTarjetas();
+  addEventListener('resize',()=>{colocarTarjetas();leerScroll(api)});
+  document.addEventListener('nacar:modo',e=>ponerEtiquetas(e.detail));
+  conectarArrastre(api);
+  conectarPortada();
+  modoScroll=0;leerScroll(api);
+  api.pedir();
+  document.documentElement.classList.add('listo');
+  api.entrar();
+  const tomar=()=>{try{const m=api.miniaturas();document.querySelectorAll('.mini').forEach(el=>{el.style.backgroundImage=`url(${m[el.dataset.m]}),radial-gradient(circle at 50% 42%,${el.closest('li:nth-child(even)')?'#B5E4D8,#DDF3EE':'#BFDDF2,#E3F2FA'} 72%)`})}catch(e){console.warn(e)}};
+  setTimeout(tomar,2600);
+}catch(err){
+  console.warn('Sin 3D:',err.message);
+  document.documentElement.classList.add('sinwebgl','listo');
+  leerScroll(null);
+}
+
+window.__demo={
+  listo:()=>!!api,
+  modo(n,scroll=true){
+    if(!api)return;
+    api.nitido();
+    if(scroll){if(n>0)irAlPaso(n,false);else{window.__lenis?window.__lenis.scrollTo(0,{immediate:true,force:true}):window.scrollTo(0,0)}}
+    modoScroll=n;marcar(n);document.body.classList.toggle('sin-cabecera',n>0);api.modo(n,true);ponerEtiquetas(n);api.pedir();
+  },
+  giro(yaw,pitch){api&&api.giro(yaw,pitch)},
+  linea(x){api&&(api.S.linea=x)},
+  fase(nombre,v){api&&(api.S[nombre]=v)},
+  info:()=>api&&{malla:api.tMalla,S:{...api.S}},
+  cita:o=>elegirCita(o),
+  seccion(n){const el=$(n==='agenda'?'cita':n);if(!el)return;const y=scrollY+el.getBoundingClientRect().top-(angosto()?58:64);
+    if(window.__lenis)window.__lenis.scrollTo(y,{immediate:true,force:true});else scrollTo(0,y);el.querySelectorAll('.aparece').forEach(a=>a.classList.add('visto'))}
+};
+</script>
+<div id="ah-demo" style="position:fixed;left:12px;bottom:12px;z-index:2147483000;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px;border-radius:999px;background:rgba(3,9,15,.9);border:1px solid rgba(44,245,200,.45);box-shadow:0 6px 24px -8px rgba(0,0,0,.6);font:500 12px/1.2 system-ui,sans-serif;color:#eefcf8;max-width:calc(100vw - 24px)"><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Concepto de web · Aurora Hub Perú</span><a href="https://www.aurorahubperu.com/#proyectos" style="flex:none;color:#03140f;background:linear-gradient(90deg,#2cf5c8,#7cf9e0);border-radius:999px;padding:6px 11px;text-decoration:none;font-weight:700">Ver portafolio</a></div>
+</body>
+</html>

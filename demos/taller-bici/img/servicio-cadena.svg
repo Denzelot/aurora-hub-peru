@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Eslabones de cadena</title>
+  <defs>
+    <linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF"/><stop offset=".35" stop-color="#C3CBCD"/><stop offset=".6" stop-color="#8D989B"/><stop offset="1" stop-color="#4D575A"/></linearGradient>
+    <linearGradient id="i" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8D989B"/><stop offset=".5" stop-color="#4D575A"/><stop offset="1" stop-color="#23282A"/></linearGradient>
+    <radialGradient id="p" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFF"/><stop offset=".5" stop-color="#A9B2B4"/><stop offset="1" stop-color="#3A4244"/></radialGradient>
+    <filter id="s" x="-20%" y="-60%" width="140%" height="240%"><feGaussianBlur stdDeviation="2.200"/></filter>
+    <!-- Placa con cintura; pasadores a 26 de distancia -->
+    <path id="placa" d="M-13 -11C-6 -11 -5 -6.500 0 -6.500S6 -11 13 -11A11 11 0 0 1 13 11C6 11 5 6.500 0 6.500S-6 11 -13 11A11 11 0 0 1 -13 -11Z"/>
+  </defs>
+  <g transform="translate(48 48) rotate(-38)">
+    <path d="M-52 5H54" stroke="#000" stroke-opacity=".4" stroke-width="19" filter="url(#s)" transform="rotate(2)"/>
+    <g fill="url(#i)" stroke="#15181A" stroke-width="1.200">
+      <use href="#placa" transform="translate(-26 0)"/><use href="#placa" transform="translate(26 0)"/>
+    </g>
+    <g fill="url(#a)" stroke="#23282A" stroke-width="1.200">
+      <use href="#placa" transform="translate(-52 0)"/><use href="#placa"/><use href="#placa" transform="translate(52 0)"/>
+    </g>
+    <path d="M-20 -6.500A8.500 8.500 0 0 1 -10 -8.500M6 -7A8.500 8.500 0 0 1 16 -8" stroke="#FFF" stroke-width="1.500"/>
+    <g fill="url(#p)" stroke="#23282A" stroke-width="1">
+      <circle cx="-39" r="4.800"/><circle cx="-13" r="4.800"/><circle cx="13" r="4.800"/><circle cx="39" r="4.800"/>
+    </g>
+  </g>
+</svg>

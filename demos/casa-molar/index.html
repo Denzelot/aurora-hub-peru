@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico">
+<title>Casa Molar, web de muestra</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--crema:#f8f5f2;--petroleo:#1c3a40;--suave:#4d666b;--rosa:#f0c4b1;--coral:#c93e1a;--verde:#00716c;--linea:#ddd6cd}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:96px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--crema);color:var(--petroleo);font:400 17px/1.55 Rubik,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd,figure,fieldset{margin:0;padding:0}
+h1,h2{font-weight:500;letter-spacing:-.022em;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(34px,4.7vw,60px)}h2{font-size:clamp(31px,4vw,52px)}
+h3{font-size:21px;font-weight:500;line-height:1.25}
+img{display:block;max-width:100%}a{color:inherit}
+button,.btn{font:500 16px/1.2 Rubik,"Segoe UI",sans-serif;min-height:50px;border-radius:99px;border:1.5px solid transparent;padding:13px 24px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:10px;background:none;color:inherit}
+.btn.si{background:var(--coral);color:#fff}.btn.si:hover{background:#ad3212}
+.btn.no{border-color:currentColor}.btn.no:hover{background:#1c3a4014}
+:focus-visible{outline:3px solid #00716c;outline-offset:3px}
+.oscuro :focus-visible{outline-color:#f0c4b1}
+.band{padding:clamp(64px,9vw,128px) max(5vw,18px)}
+.in{max-width:1220px;margin:auto}
+.lead{color:var(--suave);max-width:58ch;margin-top:18px}
+.nota{font-size:14px;color:var(--suave)}
+
+/* cabecera */
+header{position:fixed;z-index:20;top:14px;left:max(2.5vw,10px);right:max(2.5vw,10px);max-width:1280px;margin:auto;background:#f8f5f2f7;border-radius:99px;display:flex;align-items:center;gap:26px;padding:7px 8px 7px 20px;box-shadow:0 6px 24px #1c3a4024}
+.marca{display:flex;align-items:center;gap:10px;font-weight:600;font-size:19px;letter-spacing:-.02em;text-decoration:none;margin-right:auto;white-space:nowrap}
+.marca svg{width:30px;height:30px}
+header nav{display:flex;gap:4px}
+header nav a{text-decoration:none;font-size:15px;padding:12px;border-radius:99px}header nav a:hover{background:#1c3a4012}
+header .btn{min-height:46px;padding:11px 20px;font-size:15px}
+#menu{display:none}
+@media(max-width:900px){
+ header nav{display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;background:var(--crema);border-radius:24px;padding:12px;flex-direction:column;box-shadow:0 12px 30px #1c3a4033}
+ header nav.abre{display:flex}header nav a{font-size:18px;padding:13px 16px}
+ #menu{display:inline-flex;min-height:46px;padding:11px 18px;font-size:15px;border-color:var(--linea)}
+ header .btn{display:none}
+}
+
+/* implante */
+#inicio{position:relative;color:var(--crema)}
+#fijo{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(90% 70% at 70% 35%,#2f5a61 0%,#1c3a40 62%,#152d32 100%)}
+#fijo::before{content:"";position:absolute;inset:0;opacity:var(--claro,1);background:radial-gradient(70% 75% at 72% 45%,#f9dccf 0%,#f0c4b1 55%,#e6ae97 100%)}
+#fijo canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+#fijo canvas:active{cursor:grabbing}
+#aviso{position:absolute;right:max(5vw,18px);bottom:24px;font-size:14px;color:var(--petroleo);pointer-events:none}
+#pasos{position:relative;margin-top:-100vh;margin-top:-100svh;pointer-events:none}
+.paso{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:70px max(5vw,18px) 0}
+.paso>div{width:min(430px,35vw);max-width:100%}
+.paso:first-child{color:var(--petroleo)}.paso:first-child>div{width:min(600px,47vw)}
+.paso p{margin-top:16px}.paso:not(:first-child) p{color:#dbe6e5}
+.paso a{pointer-events:auto}
+.fila{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.urge{display:inline-block;margin-top:20px;font-weight:500;padding:8px 0}
+@media(max-width:760px){
+ .paso{align-items:flex-end;padding-bottom:104px}
+ .paso>div,.paso:first-child>div{width:100%}
+ .paso:not(:first-child)>div{background:#1c3a40f5;border-radius:22px;padding:22px}
+ .paso p{margin-top:10px;font-size:16px}.fila{margin-top:16px}.urge{margin-top:8px}
+ .paso:first-child .no{display:none}
+ #aviso{display:none}
+}
+
+/* tratamientos */
+.elige{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,72px);margin-top:48px;align-items:stretch}
+#lista{display:flex;flex-direction:column;border-top:1px solid var(--linea)}
+#lista button{flex:1;justify-content:space-between;border:0;border-bottom:1px solid var(--linea);border-radius:0;padding:16px 4px;font-size:clamp(20px,2.1vw,27px);font-weight:400;color:var(--suave);text-align:left}
+#lista button span{font-size:15px}
+#lista button:hover{color:var(--petroleo)}
+#lista button[aria-pressed=true]{color:var(--petroleo);font-weight:500;border-bottom-color:var(--coral);box-shadow:0 1.5px 0 var(--coral)}
+.vista{border-radius:28px;overflow:hidden;background:var(--petroleo);color:var(--crema);display:flex;flex-direction:column}
+.vista img{width:100%;height:400px;flex:1;object-fit:cover}
+.ficha{padding:26px 28px 28px}
+.ficha p{color:#c9d8d8;margin:8px 0 18px}
+@media(max-width:860px){
+ .elige{grid-template-columns:minmax(0,1fr);margin-top:32px}
+ #lista{flex-direction:row;overflow-x:auto;border:0;gap:8px;margin-inline:-18px;padding:4px 18px}
+ #lista button{flex:none;border:1.5px solid var(--linea);border-radius:99px;font-size:16px;padding:12px 18px}#lista button span{display:none}
+ #lista button[aria-pressed=true]{background:var(--petroleo);color:#fff;border-color:var(--petroleo);box-shadow:none}
+ .vista img{height:min(400px,72vw)}
+}
+
+/* alineador */
+#ortodoncia{height:300vh;height:300svh;background:var(--rosa);position:relative}
+.pin{position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);align-items:center;padding:92px max(5vw,18px) 24px;gap:24px;max-width:1420px;margin:auto}
+#arco{position:relative;height:100%;min-height:0}#arco canvas{position:absolute;inset:0;width:100%;height:100%}
+#arco.sin3d{background:url(img/despues.jpg) center/contain no-repeat}
+.fases{list-style:none;margin-top:28px}
+.fases li{padding:14px 0;border-top:1px solid #1c3a4033;color:#46585b}
+.fases li[data-activo]{color:var(--petroleo)}.fases li[data-activo] b{color:#9d2b0e}
+.fases b{display:block;font-weight:500;font-size:19px}
+.via{height:4px;background:#1c3a4026;border-radius:9px;margin-top:10px}#avance{height:100%;width:0;background:var(--coral);border-radius:9px}
+@media(max-width:860px){
+ .pin{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;padding-bottom:92px;gap:6px}
+ .pin>div:first-child{display:contents}#arco{order:2}.pin .baja{order:3}
+ .fases{margin-top:0}.fases li{display:none}.fases li[data-activo]{display:block;border:0;padding:0 0 6px}
+}
+
+/* equipo */
+.docs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:48px}
+.docs svg{width:100%;aspect-ratio:4/4.4;border-radius:26px;display:block;margin-bottom:18px}
+.docs p{color:var(--suave);margin:4px 0 14px}
+.docs .btn{width:100%}
+@media(max-width:760px){.docs{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(280px,76vw);overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-18px;padding:4px 18px;gap:16px}.docs>div{scroll-snap-align:center}}
+
+/* resultados */
+#resultados{background:#fff}
+.dos{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,76px);align-items:center}
+@media(max-width:860px){.dos{grid-template-columns:minmax(0,1fr)}}
+.compara{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:4/3;background:var(--petroleo);--x:50%}
+.compara img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.compara img+img{clip-path:inset(0 0 0 var(--x))}
+.compara::after{content:"";position:absolute;top:0;bottom:0;left:var(--x);width:3px;margin-left:-1.5px;background:#fff}
+.compara i{position:absolute;z-index:2;top:50%;left:var(--x);width:52px;height:52px;margin:-26px;border-radius:50%;background:#fff;display:grid;place-items:center;pointer-events:none}
+.compara input{position:absolute;z-index:3;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;touch-action:pan-y}
+.compara:focus-within{outline:3px solid var(--verde);outline-offset:4px}
+.compara span{position:absolute;z-index:1;bottom:16px;background:#fffffff0;border-radius:99px;padding:6px 14px;font-size:14px;font-weight:500}
+.compara span:nth-of-type(1){left:16px}.compara span:nth-of-type(2){right:16px}
+.vacio{margin-top:28px;border:1.5px dashed #a9b7b8;border-radius:20px;padding:22px}
+.vacio p{color:var(--suave);margin-top:6px;font-size:16px}
+
+/* reserva */
+#reserva{background:var(--petroleo);color:var(--crema)}
+#reserva .lead,#reserva .visita p{color:#c9d8d8}
+#reserva .dos{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+@media(max-width:860px){#reserva .dos{grid-template-columns:minmax(0,1fr)}}
+.visita{list-style:none;margin-top:34px}
+.visita li{border-top:1px solid #ffffff2e;padding:16px 0}
+.cita{background:var(--crema);color:var(--petroleo);border-radius:28px;padding:clamp(20px,3vw,36px)}
+.cita :focus-visible{outline-color:var(--verde)}
+.cita fieldset{border:0;margin:0 0 24px}.cita legend{font-weight:500;margin-bottom:10px;padding:0}
+.ops{display:flex;flex-wrap:wrap;gap:8px}
+.ops button{min-height:46px;padding:10px 16px;background:#fff;border-color:#cfc8bf;font-weight:400;font-size:15px}
+.ops button[aria-pressed=true]{background:var(--petroleo);color:#fff;border-color:var(--petroleo)}
+.msj{background:#dff0ea;border-radius:18px 18px 4px 18px;padding:15px 17px;margin-bottom:16px}
+.cita .btn{width:100%}#estado{min-height:24px;margin-top:12px}
+
+/* preguntas y sede */
+details{border-top:1px solid var(--linea)}details:last-of-type{border-bottom:1px solid var(--linea)}
+summary{cursor:pointer;font-weight:500;font-size:20px;padding:20px 44px 20px 0;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:8px;top:28px;width:10px;height:10px;border:solid var(--coral);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+details[open] summary::after{transform:rotate(225deg);top:33px}
+details p{color:var(--suave);padding-bottom:22px;max-width:62ch}
+#sede img{width:100%;aspect-ratio:4/4.4;object-fit:cover;border-radius:28px}
+#sede dl{margin-top:26px}#sede dt{font-weight:500;margin-top:18px}#sede dd{color:var(--suave)}
+
+footer{background:var(--petroleo);color:#c9d8d8;padding:44px max(5vw,18px) 48px;font-size:15px}
+footer .in{display:flex;flex-wrap:wrap;gap:20px 48px;justify-content:space-between}
+footer .marca{color:var(--crema)}footer p{max-width:62ch}
+#barra{display:none}
+@media(max-width:900px){
+ footer{padding-bottom:120px}
+ #barra{position:fixed;z-index:15;left:10px;right:10px;bottom:12px;display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#f8f5f2f7;border-radius:99px;padding:7px;box-shadow:0 6px 24px #1c3a4040}
+ #barra .btn{padding:12px 10px;min-height:48px}
+}
+</style>
+<link rel="stylesheet" href="paginas.css">
+</head>
+<body>
+<header>
+  <a class="marca" href="#inicio" aria-label="Casa Molar, ir al inicio"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 14 16 3l12 11v4c0 5-2 11-5 11-3 0-3-8-7-8s-4 8-7 8c-3 0-5-6-5-11Z" fill="#c93e1a"/></svg>Casa Molar</a>
+  <nav id="nav" aria-label="Principal"><a href="#tratamientos">Tratamientos</a><a href="#precios">Precios</a><a href="#especialistas">Especialistas</a><a href="#como-llegar">Sede</a><a href="#tratamiento-urgencias">Urgencias</a></nav>
+  <button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menú</button>
+  <a class="btn si" href="#reservar">Reservar cita</a>
+</header>
+
+<main id="v-inicio">
+<section id="inicio" class="oscuro">
+  <div id="fijo"><span id="aviso">Cargando el modelo 3D…</span></div>
+  <div id="pasos">
+    <div class="paso"><div>
+      <h1>Dentistas en Miraflores que te muestran cada paso antes de empezar</h1>
+      <p>Implantes, ortodoncia y cuidado para toda la familia, con explicaciones que se entienden.</p>
+      <div class="fila"><a class="btn si" href="#reserva">Reservar cita</a><a class="btn no" href="#tratamientos">Ver tratamientos</a></div>
+      <a class="urge" href="#tratamiento-urgencias">¿Tienes dolor? Mira qué hacer ahora</a>
+    </div></div>
+    <div class="paso"><div><h2>Cuando falta un diente, no solo se nota al sonreír</h2><p>El hueso de esa zona puede reducirse con el tiempo y los dientes vecinos pueden moverse.</p></div></div>
+    <div class="paso"><div><h2>El implante hace de raíz</h2><p>Es un tornillo de titanio que el especialista coloca en el hueso, con anestesia local.</p></div></div>
+    <div class="paso"><div><h2>El hueso se une al titanio</h2><p>Suele tomar de tres a seis meses. Te diremos tu plazo después de evaluarte.</p></div></div>
+    <div class="paso"><div><h2>El pilar conecta las piezas</h2><p>Atraviesa la encía y sostiene el diente nuevo.</p></div></div>
+    <div class="paso"><div><h2>Y tu diente vuelve a su lugar</h2><p>La corona se hace a medida para acercarse a la forma y el color de los demás.</p><div class="fila"><a class="btn si" href="#reserva" data-cita="Implantes">Evaluar mi caso</a></div></div></div>
+  </div>
+</section>
+
+<section class="band" id="tratamientos"><div class="in">
+  <h2>¿Qué necesitas hoy?</h2>
+  <div class="elige">
+    <div id="lista" role="group" aria-label="Tratamientos"></div>
+    <div class="vista"><img id="t-foto" alt="" src="img/implantes.jpg"><div class="ficha" aria-live="polite"><h3 id="t-nombre"></h3><p id="t-texto"></p><a class="btn si" id="t-cita" href="#reserva"></a><a class="masinfo" id="t-mas" href="#">Ver el tratamiento</a></div></div>
+  </div>
+  <p class="nota" style="margin-top:18px">Precios de ejemplo. Fotos referenciales.</p>
+</div></section>
+
+<section id="ortodoncia">
+  <div class="pin">
+    <div>
+      <div><h2>Tus dientes se ordenan poco a poco</h2></div>
+      <div class="baja">
+        <ol class="fases">
+          <li data-fase data-activo><b>Se coloca el alineador</b>Es transparente y se retira para comer y cepillarse.</li>
+          <li data-fase><b>Cada juego mueve un poco</b>Se cambia por el siguiente según indique el especialista.</li>
+          <li data-fase><b>Al terminar, se mantiene</b>Un retenedor ayuda a que los dientes no regresen.</li>
+        </ol>
+        <div class="via"><div id="avance"></div></div>
+        <a class="masinfo" style="margin:8px 0 0" href="#tratamiento-ortodoncia">Comparar brackets y alineadores</a>
+      </div>
+    </div>
+    <div id="arco"></div>
+  </div>
+</section>
+
+<section class="band" id="equipo"><div class="in">
+  <h2>Sabrás quién te atiende antes de venir</h2>
+  <p class="lead">Cada perfil tendrá foto real, especialidad y número de colegiatura para que puedas verificarlo.</p>
+  <a class="masinfo" style="margin-left:0" href="#especialistas">Conocer a los especialistas</a>
+  <div class="docs" id="docs"></div>
+</div></section>
+
+<section class="band" id="resultados"><div class="in dos">
+  <div class="compara" id="compara"><img src="img/antes.jpg" alt="Simulación 3D de dientes desalineados"><img src="img/despues.jpg" alt="Simulación 3D de los mismos dientes alineados"><span>Antes</span><span>Después</span><i><svg width="26" height="14" viewBox="0 0 26 14" fill="none" stroke="#1c3a40" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 1 1 7l6 6M19 1l6 6-6 6"/></svg></i><input type="range" id="corte" min="4" max="96" value="50" aria-label="Comparar antes y después"></div>
+  <div>
+    <h2>Desliza y compara</h2>
+    <p class="lead">Esto es una simulación en 3D, no un paciente. Los resultados cambian en cada persona.</p>
+    <div class="vacio"><h3>Casos y reseñas reales</h3><p>Este espacio queda listo para los casos con consentimiento escrito y la nota de Google de la clínica.</p></div>
+  </div>
+</div></section>
+
+<section class="band oscuro" id="reserva"><div class="in dos">
+  <div>
+    <h2>Reserva en tres toques</h2>
+    <p class="lead">Elige y te confirmamos por WhatsApp. Así será tu primera visita:</p>
+    <ol class="visita">
+      <li><h3>Conversamos</h3><p>Nos cuentas qué te preocupa y revisamos tu historia.</p></li>
+      <li><h3>Evaluamos</h3><p>Examinamos tu boca y pedimos imágenes solo si hacen falta.</p></li>
+      <li><h3>Decides</h3><p>Te llevas opciones, tiempos y precios por escrito.</p></li>
+    </ol>
+  </div>
+  <div class="cita">
+    <fieldset><legend>¿Qué necesitas?</legend><div class="ops" id="op-t"></div></fieldset>
+    <fieldset><legend>¿Qué día?</legend><div class="ops" id="op-d"></div></fieldset>
+    <fieldset><legend>¿A qué hora?</legend><div class="ops" id="op-h"></div></fieldset>
+    <p class="msj" id="msj" aria-live="polite"></p>
+    <button class="btn si" id="enviar" type="button">Enviar por WhatsApp</button>
+    <p class="nota" id="estado" role="status">Horarios de ejemplo.</p>
+  </div>
+</div></section>
+
+<section class="band" id="sede"><div class="in dos">
+  <div>
+    <h2>Antes de venir</h2>
+    <div style="margin-top:32px">
+      <details open><summary>¿Duele ponerse un implante?</summary><p>Se coloca con anestesia local. Después puede haber molestia e inflamación por unos días; el especialista te indicará cómo manejarlas.</p></details>
+      <details><summary>¿Puedo usar alineadores si tengo caries?</summary><p>Primero se tratan las caries y se revisan las encías. Con la boca sana se planifica la ortodoncia.</p></details>
+      <details><summary>¿Cada cuánto conviene una limpieza?</summary><p>Depende de tus encías y tus hábitos. En la evaluación te recomendamos una frecuencia para tu caso.</p></details>
+      <details><summary>¿Cómo cambio mi cita?</summary><p>Responde al mensaje de confirmación y coordinamos otro horario.</p></details>
+    </div>
+    <dl>
+      <dt>Dónde</dt><dd>Av. de Ejemplo 123, Miraflores, Lima</dd>
+      <dt>Cuándo</dt><dd>Lunes a sábado, de 9 a. m. a 7 p. m.</dd>
+    </dl>
+  </div>
+  <img src="img/consultorio.jpg" alt="Consultorio dental luminoso con sillón y equipos" loading="lazy">
+</div></section>
+</main>
+<main id="v-otra" hidden></main>
+
+<footer><div class="in"><span class="marca"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 14 16 3l12 11v4c0 5-2 11-5 11-3 0-3-8-7-8s-4 8-7 8c-3 0-5-6-5-11Z" fill="#f0c4b1"/></svg>Casa Molar</span>
+<nav class="fnav" aria-label="Pie de página"><a href="#tratamiento-implantes">Implantes</a><a href="#tratamiento-ortodoncia">Ortodoncia</a><a href="#tratamiento-blanqueamiento">Blanqueamiento</a><a href="#tratamiento-limpieza">Limpieza</a><a href="#tratamiento-ninos">Niños</a><a href="#tratamiento-urgencias">Urgencias</a><a href="#precios">Precios</a><a href="#especialistas">Especialistas</a><a href="#como-llegar">Sede</a></nav>
+<p>Muestra de diseño: la clínica, la dirección, los precios y los horarios son ficticios. Modelos 3D ilustrativos, sin valor clínico. Fotos de Pexels.</p></div></footer>
+<div id="barra"><a class="btn no" href="#tratamiento-urgencias">Urgencias</a><a class="btn si" href="#reservar">Reservar</a></div>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const T=[
+['Implantes','Reemplazan uno o más dientes desde la raíz.','S/ 3,200','implantes','Implantes','50% 60%'],
+['Ortodoncia','Brackets o alineadores, según tu mordida y tu rutina.','S/ 1,800','ortodoncia','Ortodoncia','50% 60%'],
+['Blanqueamiento','Aclara el tono después de revisar que tus dientes estén sanos.','S/ 450','blanqueamiento','Blanqueamiento','60% 40%'],
+['Limpieza','Retira sarro y manchas superficiales.','S/ 120','limpieza','Limpieza','40% 50%'],
+['Niños','Visitas tranquilas, a su ritmo y con un adulto presente.','S/ 90','ninos','Consulta para niños','50% 40%'],
+['Urgencias','Dolor, golpes o una pieza rota: cuéntanos y buscamos el primer espacio.','S/ 80','urgencias','Urgencia','50% 30%']];
+/* tratamientos */
+$('lista').innerHTML=T.map(t=>`<button type="button">${t[0]}<span>desde ${t[2]}</span></button>`).join('');
+let tr=0;
+function trata(i){tr=i;const t=T[i];[...$('lista').children].forEach((b,n)=>b.setAttribute('aria-pressed',n===i));
+  $('t-foto').src=`img/${t[3]}.jpg`;$('t-foto').alt='Foto referencial de '+t[0].toLowerCase();$('t-foto').style.objectPosition=t[5];
+  $('t-nombre').textContent=`${t[0]}, desde ${t[2]}`;$('t-texto').textContent=t[1];$('t-cita').textContent='Reservar esta cita';$('t-cita').dataset.cita=t[4];$('t-mas').href='#tratamiento-'+t[3]}
+$('lista').onclick=e=>{const i=[...$('lista').children].indexOf(e.target.closest('button'));if(i>=0)trata(i)};
+/* equipo */
+const piel=['#8d5a41','#d9a07e','#b97a57'],pelo=['#2a1c18','#5b3426','#1f2326'],fondo=['#f0c4b1','#b9d8d4','#e9dcc3'];
+const retrato=i=>`<svg viewBox="0 0 300 330" role="img" aria-label="Ilustración provisional en lugar del retrato"><rect width="300" height="330" fill="${fondo[i]}"/>
+${i===1?`<path d="M82 128c0-52 28-86 68-86s68 34 68 86v92H82Z" fill="${pelo[i]}"/>`:''}
+<path d="M30 330c4-66 44-94 120-94s116 28 120 94Z" fill="#fff"/><path d="M118 238h64l-32 50Z" fill="#00716c"/><path d="M126 190h48v48c0 16-48 16-48 0Z" fill="${piel[i]}"/><path d="M126 206c16 14 32 14 48 0v14c-16 12-32 12-48 0Z" fill="#0002"/>
+<path d="M98 118c0-40 20-62 52-62s52 22 52 62c0 46-22 86-52 86s-52-40-52-86Z" fill="${piel[i]}"/>
+<path d="${['M94 124c-6-50 18-82 58-82 38 0 62 28 54 82-8-26-20-38-34-42-24 10-60 6-78 42Z','M94 128c-2-50 20-80 56-80s58 30 56 80c-14-14-30-30-38-52-14 24-44 44-74 52Z','M96 112c-4-44 18-70 54-70s58 26 54 70c-8-18-14-24-22-28-22 6-44 6-64 0-8 4-14 10-22 28Z'][i]}" fill="${pelo[i]}"/>
+<path d="M130 164c12 12 28 12 40 0" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg>`;
+$('docs').innerHTML=[['Implantología','Implantes'],['Ortodoncia','Ortodoncia'],['Odontopediatría','Consulta para niños']].map(([e,c],i)=>`<div>
+${retrato(i)}
+<h3>Nombre del especialista</h3><p>${e} · COP por completar</p><a class="btn no" href="#reserva" data-cita="${c}">Reservar</a></div>`).join('');
+/* comparador */
+$('corte').oninput=e=>$('compara').style.setProperty('--x',e.target.value+'%');
+/* agenda */
+const dias=[],hoy=new Date();
+for(let i=1;dias.length<5;i++){const d=new Date(hoy.getFullYear(),hoy.getMonth(),hoy.getDate()+i);
+  if(d.getDay()&&!['0-1','11-25'].includes(d.getMonth()+'-'+d.getDate()))dias.push(d.toLocaleDateString('es-PE',{weekday:'long',day:'numeric',month:'long'}).replace(',',''))}
+const op={t:T.map(t=>t[4]),d:dias,h:['9:00 a. m.','11:30 a. m.','3:00 p. m.','5:30 p. m.']},sel={t:0,d:0,h:1};
+const frase=['para implantes','para ortodoncia','para blanqueamiento','para una limpieza','para un niño','por una urgencia'];
+function pinta(){for(const k in op)[...$('op-'+k).children].forEach((b,i)=>b.setAttribute('aria-pressed',i===sel[k]));
+  $('msj').textContent=`Hola, quiero una cita ${frase[sel.t]} el ${op.d[sel.d]} a las ${op.h[sel.h]}`;$('estado').textContent='Horarios de ejemplo.'}
+for(const k in op){$('op-'+k).innerHTML=op[k].map(x=>`<button type="button">${x}</button>`).join('');
+  $('op-'+k).onclick=e=>{const i=[...$('op-'+k).children].indexOf(e.target.closest('button'));if(i>=0){sel[k]=i;pinta()}}}
+$('enviar').onclick=()=>$('estado').textContent='Muestra: aquí se abriría WhatsApp con este mensaje. No se envió nada.';
+document.addEventListener('click',e=>{const a=e.target.closest('[data-cita]');if(a){const i=op.t.indexOf(a.dataset.cita);if(i>=0){sel.t=i;pinta()}}
+  if(!e.target.closest('#menu')){$('nav').classList.remove('abre');$('menu').setAttribute('aria-expanded',false)}});
+$('menu').onclick=()=>$('menu').setAttribute('aria-expanded',$('nav').classList.toggle('abre'));
+window.CM={op,sel,pinta,retrato,r:{nom:'',tel:'',m:0,a:0,e:0,pr:[]}};
+const hot=window.claude?.hot,inicia=s=>{Object.assign(CM.r,s?.r);for(const k in sel)if(op[k][s?.[k]])sel[k]=s[k];trata(T[s?.tr]?s.tr:0);if(s?.x){$('corte').value=s.x;$('corte').oninput({target:$('corte')})}pinta();CM.navega?.()};
+hot?.snapshot?.(()=>({...sel,tr,x:$('corte').value,r:CM.r}));hot?.ready?hot.ready(inicia):inicia(hot?.data);
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="base3d.js"></script>
+<script src="piezas.js"></script>
+<script src="arcada.js"></script>
+<script src="visor.js"></script>
+<script src="contenido.js"></script>
+<script src="paginas.js"></script>
+<script src="implante.js"></script>
+<script src="alineador.js"></script>
+<style id="ah-css">footer{padding-bottom:96px!important}@media(max-width:760px){footer{padding-bottom:170px!important}}</style><div id="ah-demo" style="position:fixed;left:12px;bottom:12px;z-index:2147483000;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px;border-radius:999px;background:rgba(3,9,15,.9);border:1px solid rgba(44,245,200,.45);box-shadow:0 6px 24px -8px rgba(0,0,0,.6);font:500 12px/1.2 system-ui,sans-serif;color:#eefcf8;max-width:calc(100vw - 24px)"><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Demo · Aurora Hub Perú</span><a href="https://www.aurorahubperu.com/#proyectos" style="flex:none;color:#03140f;background:linear-gradient(90deg,#2cf5c8,#7cf9e0);border-radius:999px;padding:6px 11px;text-decoration:none;font-weight:700">Ver portafolio</a></div><style>@media(max-width:760px){#ah-demo{bottom:84px!important}}</style>
+</body>
+</html>

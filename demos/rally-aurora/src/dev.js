@@ -1,0 +1,14 @@
+// Ayudas de prueba (solo se cargan a mano desde la consola)
+import { autopilot } from './physics.js';
+import { EVE } from './main.js';
+const g = window.__rally; g.manual = true; g.trans = (f) => f(); g.setPaused = (p) => { g.paused = false; void p; };
+export const drive = (i, sec, cam = 0, skill = 0.9) => { g.race(); g.car.place(i); g.lastI = i; g.prog = i; g.noteI = 0; g.sp = [0, 0]; g.setState('race'); g.t = g.evening = 0.05 + 0.9 * Math.min(1, i / g.W.S.n); g.camMode = cam; g.camInit = true; run(sec, skill); return info(); };
+export const run = (sec, skill = 0.9) => { const ri = g.readInput; g.readInput = () => autopilot(g.car, skill); for (let k = 0, n = Math.round(sec * 60); k < n; k++) g.frame(1 / 60); g.readInput = ri; };
+export const mk = (s, sec) => { const at = [1110, 1195, 1310, 1425, 1535, 1640, 1745, 1890, 2075, 2180, 2290, 2395, 2485, 2620]; g.making(); g.car.place(at[s]); const f = window.__U.uFx.value; for (let k = 0; k < 12; k++) f[k] = s > (k <= 9 ? k + 1 : k + 2) ? 1 : 0; g.t = g.evening = EVE(at[s]); g.camInit = true; for (let k = 0, n = sec * 60; k < n; k++) g.frame(1 / 60); return info(); };
+export const info = () => ({ st: g.state, kmh: Math.round(g.car.speed * 3.6), i: g.W.nearest(g.car.p[0], g.car.p[2]), t: +g.t.toFixed(2) });
+Object.assign(window, { drive, run, mk, info, G: g });
+window.side = (x = 5.5, z = -4.5, y = 0.7, fov = 50, lz = -1.2) => { G.camera = function () { const c = this.car, p = c.p; this.cam.position.set(p[0] + c.lf[0] * x + c.fw[0] * z, p[1] + y, p[2] + c.lf[2] * x + c.fw[2] * z); this.cam.up.set(0, 1, 0); this.cam.lookAt(p[0] + c.fw[0] * lz, p[1] + 0.1, p[2] + c.fw[2] * lz); this.cam.fov = fov; this.cam.updateProjectionMatrix(); this.camV = new window.__THREE.Vector3(...c.v); }; };
+window.unside = () => { delete G.camera; };
+window.lap = (sec, skill = 0.93) => { const ri = G.readInput; G.readInput = () => autopilot(G.car, skill); for (let k = 0; k < sec * 30; k++) G.frame(1 / 30); G.readInput = ri; return { ...info(), prog: G.prog, lapT: G.lapT, pen: G.pen, sp: G.sp }; };
+// piloto que solo «pulsa teclas», para comprobar que se puede manejar con teclado
+window.keysLap = (sec, skill = 0.9, dt = 1 / 30) => { const o = { hits: 0, off: 0, vmax: 0 }, inp = G.car.input; for (let k = 0; k < sec / dt && G.state === 'race'; k++) { const sv = { ...inp }; autopilot(G.car, skill); const w = { ...inp }; Object.assign(inp, sv); const e = w.steer - inp.steer; G.keys = { left: e > 0.12 ? 1 : 0, right: e < -0.12 ? 1 : 0, thr: w.thr > 0.35 ? 1 : 0, brk: w.brk > 0.3 ? 1 : 0 }; o.hits += G.car.hits.filter((h) => h.v > 2).length; G.frame(dt); o.off = Math.max(o.off, G.W.roadD(G.car.p[0], G.car.p[2])); o.vmax = Math.max(o.vmax, G.car.speed * 3.6); } G.keys = {}; return { ...info(), ...o, prog: G.prog, lapT: G.lapT, pen: G.pen }; };

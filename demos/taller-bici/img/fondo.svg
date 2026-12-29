@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 800" width="1400" height="800" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Pared del taller, desenfocada</title>
+  <!-- La pared es transparente: toma el color «principal» de js/datos.js -->
+  <defs>
+    <pattern id="huecos" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="13" cy="13" r="3.200" fill="#000" fill-opacity=".34"/></pattern>
+    <linearGradient id="acero" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F0F4F4"/><stop offset="1" stop-color="#78858A"/></linearGradient>
+    <linearGradient id="madera" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D39A62"/><stop offset=".3" stop-color="#9A6233"/><stop offset="1" stop-color="#4E2D13"/></linearGradient>
+    <linearGradient id="haz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE9B8" stop-opacity=".42"/><stop offset="1" stop-color="#FFE9B8" stop-opacity="0"/></linearGradient>
+    <radialGradient id="foco"><stop offset="0" stop-color="#FFF3D0" stop-opacity=".85"/><stop offset=".3" stop-color="#FFE3A0" stop-opacity=".3"/><stop offset="1" stop-color="#FFE3A0" stop-opacity="0"/></radialGradient>
+    <filter id="lejos" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="2.600"/></filter>
+    <filter id="luz" x="-20%" y="-10%" width="140%" height="120%"><feGaussianBlur stdDeviation="22"/></filter>
+    <g id="llave">
+      <circle r="13" stroke="#788387" stroke-width="10"/>
+      <path d="M0 18V112" stroke="#A7B1B4" stroke-width="12"/>
+      <path d="M-3 18V112" stroke="#EEF2F2" stroke-width="3"/>
+      <path d="M-13 146V134A13 13 0 0 1 13 134V146" stroke="#8D989B" stroke-width="11"/>
+    </g>
+    <g id="desarmador">
+      <rect x="-11" y="0" width="22" height="70" rx="9" fill="#D9432F"/>
+      <rect x="-7" y="4" width="5" height="60" rx="2" fill="#FFB9A8" fill-opacity=".7"/>
+      <path d="M0 72V160" stroke="#B9C2C4" stroke-width="7"/>
+    </g>
+  </defs>
+
+  <g filter="url(#lejos)">
+    <!-- Panel perforado -->
+    <rect x="400" y="46" width="960" height="350" rx="6" fill="#000" fill-opacity=".2"/>
+    <rect x="400" y="46" width="960" height="350" rx="6" fill="url(#huecos)"/>
+    <path d="M404 46H1356" stroke="#FFF" stroke-opacity=".25" stroke-width="3"/>
+
+    <!-- Sombras de las herramientas sobre el panel -->
+    <g opacity=".3" transform="translate(9 9)" stroke="#000" stroke-width="13">
+      <path d="M470 98V250M530 98V236M586 98V222M638 98V208M720 98V250M776 98V250M832 98V250"/>
+    </g>
+    <use href="#llave" transform="translate(470 98)"/>
+    <use href="#llave" transform="translate(530 98) scale(.9)"/>
+    <use href="#llave" transform="translate(586 98) scale(.8)"/>
+    <use href="#llave" transform="translate(638 98) scale(.7)"/>
+    <use href="#desarmador" transform="translate(720 90)"/>
+    <use href="#desarmador" transform="translate(776 90) scale(.92)"/>
+    <use href="#desarmador" transform="translate(832 90) scale(.84)"/>
+
+    <!-- Rueda de repuesto colgada -->
+    <circle cx="1232" cy="216" r="128" stroke="#000" stroke-opacity=".28" stroke-width="22"/>
+    <circle cx="1222" cy="206" r="128" stroke="#17191A" stroke-width="20"/>
+    <circle cx="1222" cy="206" r="113" stroke="url(#acero)" stroke-width="9"/>
+    <path d="M1222 96V316M1112 206H1332M1144 128L1300 284M1300 128L1144 284M1180 104L1264 308M1264 104L1180 308M1120 164L1324 248M1324 164L1120 248" stroke="#DCE3E4" stroke-opacity=".6" stroke-width="2"/>
+    <circle cx="1222" cy="206" r="12" fill="#A7B1B4"/>
+
+    <!-- Repisa con frascos y cajas -->
+    <path d="M400 470H1360V492H400Z" fill="#000" fill-opacity=".3"/>
+    <rect x="390" y="446" width="980" height="22" rx="2" fill="url(#madera)"/>
+    <rect x="440" y="378" width="92" height="68" rx="3" fill="#B98650"/><rect x="440" y="378" width="92" height="15" fill="#DDB27C"/>
+    <rect x="548" y="396" width="70" height="50" rx="3" fill="#8F6236"/>
+    <rect x="660" y="366" width="38" height="80" rx="6" fill="#E9EDEC"/><rect x="660" y="394" width="38" height="26" fill="#D9432F"/><rect x="670" y="350" width="18" height="18" rx="3" fill="#22282A"/>
+    <rect x="712" y="378" width="34" height="68" rx="6" fill="#F0B91A"/><path d="M729 376V352L748 344" stroke="#22282A" stroke-width="6"/>
+    <rect x="880" y="386" width="56" height="60" rx="5" fill="#59666A"/><rect x="886" y="386" width="10" height="60" fill="#C6CFD1"/>
+    <rect x="1010" y="392" width="120" height="54" rx="3" fill="#A87340"/><rect x="1010" y="392" width="120" height="13" fill="#D2A268"/>
+    <rect x="1160" y="372" width="40" height="74" rx="6" fill="#DDE3E4"/><rect x="1160" y="396" width="40" height="22" fill="#22282A"/>
+  </g>
+
+  <!-- Lámpara encendida -->
+  <path d="M936 128L640 800H1360L1064 128Z" fill="url(#haz)" filter="url(#luz)"/>
+  <circle cx="1000" cy="132" r="230" fill="url(#foco)"/>
+  <g filter="url(#lejos)">
+    <path d="M1000 0V56" stroke="#0E1011" stroke-width="5"/>
+    <path d="M930 128Q936 62 984 56H1016Q1064 62 1070 128Z" fill="#17191A"/>
+    <path d="M944 118Q952 72 986 64" stroke="#8D989B" stroke-width="5"/>
+    <ellipse cx="1000" cy="129" rx="66" ry="9" fill="#FFF7DE"/>
+  </g>
+</svg>

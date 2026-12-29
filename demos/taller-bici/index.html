@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es-PE" style="--principal: #0B5D43; --acento: #F6C21C; --oscuro: #1E2422; --claro: #FFFFFF;">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Taller Ejemplo · Reparación de bicicletas (demostración)</title>
+  <meta name="description" content="Página de demostración. Mantenimiento y reparación de bicicletas en tu barrio. Mira los precios y escríbenos por WhatsApp.">
+  <meta name="theme-color" content="#0B5D43">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_PE">
+  <meta property="og:title" content="Taller Ejemplo · Reparación de bicicletas (demostración)">
+  <meta property="og:description" content="Página de demostración. Mantenimiento y reparación de bicicletas en tu barrio. Mira los precios y escríbenos por WhatsApp.">
+  <meta property="og:site_name" content="Taller Ejemplo">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600&display=swap">
+  <link rel="stylesheet" href="css/estilo.css">
+<meta name="robots" content="noindex"><meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+  <!-- Los textos se cambian en js/datos.js, no aquí. Ver LEEME.txt -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="ico-wa" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></symbol>
+  </svg>
+
+  <p class="franja" data-demo>Demostración de <b>Aurora Hub Perú</b> · negocio de ejemplo</p>
+
+  <header class="portada">
+    <img class="portada__fondo" data-img="fondo" src="img/fondo.svg" alt="" width="1400" height="800">
+    <div class="portada__texto">
+      <div class="marca">
+        <img data-img="logo" src="img/logo.svg" alt="" width="64" height="64">
+        <h1 data-txt="nombre">Taller Ejemplo</h1>
+      </div>
+      <p class="frase" data-txt="frase">Tu bici, lista para volver a la pista</p>
+      <p class="apoyo" data-txt="apoyo">Mantenimiento y reparación de bicicletas en tu barrio</p>
+      <a class="boton" data-wa target="_blank" rel="noopener" href="https://wa.me/51932462537?text=Hola%2C%20vi%20la%20demo%20de%20la%20landing%20de%20S%2F%20299%20y%20quiero%20una%20para%20mi%20negocio">
+        <svg aria-hidden="true"><use href="#ico-wa"></use></svg>
+        <span data-txt="boton">Escríbenos por WhatsApp</span>
+      </a>
+    </div>
+    <img class="portada__dibujo" data-img="portada" src="img/portada.svg" alt="Dibujo de una bicicleta amarilla en un soporte de taller" width="960" height="620">
+  </header>
+
+  <main>
+    <section class="servicios" aria-labelledby="t-servicios">
+      <div class="cabeza">
+        <h2 id="t-servicios" data-txt="tituloServicios">Qué hacemos</h2>
+        <p class="nota" data-demo data-txt="notaPrecios">Precios de ejemplo</p>
+      </div>
+      <ul class="tablero" data-lista="servicios">
+        <li class="fila"><img class="fila__imagen" src="img/servicio-camara.svg" alt="" width="96" height="96"><span class="fila__nombre">Parchado de cámara</span> <span class="fila__precio">S/ 10</span></li>
+        <li class="fila"><img class="fila__imagen" src="img/servicio-frenos.svg" alt="" width="96" height="96"><span class="fila__nombre">Regulación de frenos</span> <span class="fila__precio">S/ 25</span></li>
+        <li class="fila"><img class="fila__imagen" src="img/servicio-rueda.svg" alt="" width="96" height="96"><span class="fila__nombre">Centrado de rueda</span> <span class="fila__precio">S/ 30</span></li>
+        <li class="fila"><img class="fila__imagen" src="img/servicio-cadena.svg" alt="" width="96" height="96"><span class="fila__nombre">Cambio de cadena <small>(mano de obra)</small></span> <span class="fila__precio">S/ 35</span></li>
+        <li class="fila"><img class="fila__imagen" src="img/servicio-general.svg" alt="" width="96" height="96"><span class="fila__nombre">Mantenimiento general</span> <span class="fila__precio">S/ 60</span></li>
+      </ul>
+      <a class="boton servicios__boton" data-wa target="_blank" rel="noopener" href="https://wa.me/51932462537?text=Hola%2C%20vi%20la%20demo%20de%20la%20landing%20de%20S%2F%20299%20y%20quiero%20una%20para%20mi%20negocio">
+        <svg aria-hidden="true"><use href="#ico-wa"></use></svg>
+        <span data-txt="botonServicios">Consulta por tu bici</span>
+      </a>
+    </section>
+
+    <section class="pasos" aria-labelledby="t-pasos">
+      <h2 id="t-pasos" data-txt="tituloPasos">Cómo funciona</h2>
+      <ol class="ruta" data-lista="pasos">
+        <li class="paso"><span class="paso__numero" aria-hidden="true">1</span><h3>Escríbenos</h3><p>Cuéntanos qué le pasa a tu bici.</p></li>
+        <li class="paso"><span class="paso__numero" aria-hidden="true">2</span><h3>Tráela</h3><p>La revisamos y te decimos el precio antes de empezar.</p></li>
+        <li class="paso"><span class="paso__numero" aria-hidden="true">3</span><h3>Recógela</h3><p>Te avisamos por WhatsApp cuando esté lista.</p></li>
+      </ol>
+    </section>
+
+    <section class="horario" aria-labelledby="t-horario">
+      <div class="cabeza">
+        <h2 id="t-horario" data-txt="tituloHorario">Horario y zona</h2>
+        <p class="nota" data-demo data-txt="notaHorario">Horario y zona de ejemplo</p>
+      </div>
+      <div class="horario__datos">
+        <p><span data-txt="horarioDias">Lunes a sábado</span> <strong data-txt="horarioHoras">9 a. m. a 7 p. m.</strong></p>
+        <p><span>Atendemos en</span> <strong data-txt="zona">Tu distrito y alrededores</strong></p>
+      </div>
+    </section>
+
+    <section class="aurora" data-demo aria-labelledby="t-aurora">
+      <div class="aurora__oferta">
+        <p class="aurora__firma">Aurora Hub Perú</p>
+        <h2 id="t-aurora">¿Quieres una landing así para tu negocio?</h2>
+        <p class="aurora__precio"><strong>S/ 299</strong> sin IGV</p>
+      </div>
+      <div class="aurora__incluye">
+        <p>Incluye:</p>
+        <ul>
+          <li>1 página corta con tu logo y colores</li>
+          <li>Botón directo a tu WhatsApp</li>
+          <li>Publicada en tu dominio</li>
+          <li>1 ronda de cambios</li>
+        </ul>
+        <a class="boton boton--aurora" data-wa target="_blank" rel="noopener" href="https://wa.me/51932462537?text=Hola%2C%20vi%20la%20demo%20de%20la%20landing%20de%20S%2F%20299%20y%20quiero%20una%20para%20mi%20negocio">
+          <svg aria-hidden="true"><use href="#ico-wa"></use></svg>
+          <span>Quiero una para mi negocio</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p class="pie__nombre" data-txt="nombre">Taller Ejemplo</p>
+    <p data-demo>Demostración de Aurora Hub Perú</p>
+  </footer>
+
+  <a class="flotante" data-wa target="_blank" rel="noopener" href="https://wa.me/51932462537?text=Hola%2C%20vi%20la%20demo%20de%20la%20landing%20de%20S%2F%20299%20y%20quiero%20una%20para%20mi%20negocio">
+    <svg aria-hidden="true"><use href="#ico-wa"></use></svg>
+    <span data-txt="boton">Escríbenos por WhatsApp</span>
+  </a>
+
+  <script src="js/datos.js"></script>
+  <script src="js/pagina.js"></script>
+<div id="ah-demo" style="position:fixed;left:12px;bottom:12px;z-index:2147483000;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px;border-radius:999px;background:rgba(3,9,15,.9);border:1px solid rgba(44,245,200,.45);box-shadow:0 6px 24px -8px rgba(0,0,0,.6);font:500 12px/1.2 system-ui,sans-serif;color:#eefcf8;max-width:calc(100vw - 24px)"><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Demo · Aurora Hub Perú</span><a href="https://www.aurorahubperu.com/#proyectos" style="flex:none;color:#03140f;background:linear-gradient(90deg,#2cf5c8,#7cf9e0);border-radius:999px;padding:6px 11px;text-decoration:none;font-weight:700">Ver portafolio</a></div><style>@media(max-width:899px){#ah-demo{bottom:84px!important}}</style>
+</body>
+</html>

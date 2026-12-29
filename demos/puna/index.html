@@ -1,0 +1,1190 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="description" content="PUNA, gaseosa de altura. Chicha morada, maracuyá, camu camu y muña limón. Concepto de web de Aurora Hub Perú.">
+<meta name="theme-color" content="#6A22B8">
+<title>PUNA · Gaseosa de altura</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%236A22B8'/%3E%3Cpath d='M9 55L27 19h10l18 36H42L32 33 22 55z' fill='%23FFF3DC'/%3E%3Ccircle cx='33' cy='13' r='4' fill='%23E05CFF'/%3E%3Ccircle cx='41' cy='8' r='2.6' fill='%23E05CFF'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Unbounded:wght@700;900&display=swap" rel="stylesheet">
+<style>
+@property --fondo{syntax:'<color>';inherits:true;initial-value:#6A22B8}
+@property --fondo2{syntax:'<color>';inherits:true;initial-value:#3D0F73}
+@property --liquido{syntax:'<color>';inherits:true;initial-value:#22063D}
+@property --brillo{syntax:'<color>';inherits:true;initial-value:#E05CFF}
+@property --tinta{syntax:'<color>';inherits:true;initial-value:#FFF3DC}
+:root{--fondo:#6A22B8;--fondo2:#3D0F73;--liquido:#22063D;--brillo:#E05CFF;--tinta:#FFF3DC;
+  --lado:clamp(20px,5vw,72px);
+  transition:--fondo .45s,--fondo2 .45s,--liquido .45s,--brillo .45s,--tinta .25s}
+.al-instante,.al-instante *{transition:none!important;animation:none!important}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip}
+html{background:var(--fondo2)}
+body{font-family:'Instrument Sans',system-ui,sans-serif;color:var(--tinta);line-height:1.5;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--tinta);outline-offset:4px}
+h1,h2,h3,.titular{font-family:'Unbounded',system-ui,sans-serif;font-weight:900;text-transform:uppercase;line-height:.92;letter-spacing:-.02em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.fondo{position:fixed;inset:0;z-index:-2;background:radial-gradient(90% 90% at 68% 42%,var(--fondo) 0%,var(--fondo) 18%,var(--fondo2) 100%)}
+.gigante{position:fixed;inset:0;z-index:0;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:.28}
+.gigante svg{width:96vw;height:auto;transform:translateY(calc(var(--par,0) * -1px)) scaleY(1.5);overflow:visible}
+.gigante path,.gigante circle{fill:none;stroke:var(--tinta);stroke-width:1.1;vector-effect:non-scaling-stroke}
+#gl{position:fixed;left:0;top:0;width:100vw;height:100vh;height:100lvh;z-index:1;pointer-events:none;touch-action:pan-y;display:block}
+
+header{position:fixed;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px var(--lado)}
+header::before{content:'';position:absolute;inset:0 0 -30px;background:linear-gradient(var(--fondo2) 66%,transparent);opacity:0;transition:opacity .3s;z-index:-1;pointer-events:none}
+header.bajo::before{opacity:.92}
+.logo{display:flex;align-items:center;min-height:44px}
+.logo svg{height:36px;width:auto;fill:var(--tinta);overflow:visible}
+nav{display:flex;align-items:center;gap:8px}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;font-weight:600;font-size:15px;border-radius:99px}
+nav a.pedir{background:var(--tinta);color:var(--fondo2)}
+
+main{position:relative;z-index:2}
+section{position:relative}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;border-radius:99px;border:2px solid var(--tinta);background:transparent;font-weight:600;font-size:16px;transition:transform .25s cubic-bezier(.2,1.6,.4,1),background-color .25s}
+.btn:hover{transform:translateY(-3px)}
+.btn.lleno{background:var(--tinta);color:var(--fondo2)}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:14px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:22px}
+.kicker i{width:34px;height:2px;background:var(--tinta)}
+
+/* 1. portada */
+#inicio{height:100vh;height:100svh;min-height:600px}
+.hero-texto{position:absolute;left:var(--lado);top:50%;transform:translateY(-52%);width:min(46vw,700px)}
+h1{font-size:clamp(38px,min(5.5vw,10vh),92px);text-shadow:0 6px 30px color-mix(in srgb,var(--fondo2) 70%,transparent)}
+h1 span{display:block;white-space:nowrap}
+h1 em{font-style:normal;-webkit-text-stroke:6px var(--tinta);paint-order:stroke fill;color:var(--fondo2)}
+.hero-texto p{font-size:clamp(17px,1.4vw,20px);max-width:30ch;margin:26px 0 32px;font-weight:500}
+.fila{display:flex;flex-wrap:wrap;gap:12px}
+#slot1{position:absolute;left:73%;top:14%;height:75%;width:1px}
+.pista,.teclas{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:600;letter-spacing:.03em}
+.pista{position:absolute;right:var(--lado);bottom:26px}
+.ico{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.solo-cel{display:none}
+
+/* 2. sabores */
+#sabores{height:100vh;height:100svh;min-height:640px;display:grid;grid-template-columns:1fr minmax(300px,30vw) 1fr;align-items:center;gap:24px;padding:90px var(--lado) 70px}
+.s-info{min-width:0}
+h2{font-size:clamp(30px,3.6vw,54px)}
+.s-info h2{font-size:clamp(16px,1.3vw,19px);letter-spacing:.04em;margin-bottom:26px}
+#nombre{font-family:'Unbounded',sans-serif;font-weight:900;text-transform:uppercase;line-height:.94;letter-spacing:-.025em;font-size:72px;margin-bottom:22px}
+#nombre .pal{display:block;white-space:nowrap;width:max-content}
+#nombre .l{display:inline-block;animation:letra .55s cubic-bezier(.2,1.5,.35,1) backwards}
+@keyframes letra{from{opacity:0;transform:translateY(.55em) rotate(8deg) scale(.7)}}
+#lema{font-size:clamp(15px,1.25vw,18px);font-weight:500;max-width:30ch;margin-bottom:22px}
+.notas{display:flex;flex-wrap:wrap;gap:8px;list-style:none}
+.notas li{border:1.5px solid var(--tinta);border-radius:99px;padding:6px 14px;font-size:14px;font-weight:600}
+#slot2{align-self:stretch;position:relative}
+#slot2 i{position:absolute;left:50%;top:2%;height:94%;width:1px}
+.s-control{justify-self:end;width:min(100%,330px)}
+.medidores{display:grid;gap:14px;margin-bottom:38px}
+.medidor{display:grid;grid-template-columns:76px 1fr;align-items:center;gap:14px;font-weight:600;font-size:14px}
+.barras{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.barras i{height:12px;border-radius:9px;background:color-mix(in srgb,var(--tinta) 24%,transparent);transition:background-color .35s}
+.barras i.on{background:var(--tinta)}
+.chapas{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.chapa{position:relative;background:none;border:0;aspect-ratio:1;min-width:44px;border-radius:50%;padding:0;transition:transform .35s cubic-bezier(.2,1.7,.4,1)}
+.chapa svg,.chapa canvas{position:absolute;inset:0;width:100%;height:100%}
+.chapa canvas{inset:17%;width:66%;height:66%}
+.chapa svg .diente{fill:var(--c)}
+.chapa svg .centro{fill:#FFF3DC}
+.chapa svg .aro{fill:none;stroke:var(--tinta);stroke-width:3;opacity:0;transition:opacity .25s}
+.chapa:hover{transform:translateY(-4px) rotate(12deg)}
+.chapa[aria-pressed=true]{transform:scale(1.1) rotate(-10deg)}
+.chapa[aria-pressed=true] svg .aro{opacity:1}
+.teclas{margin-top:22px}
+
+/* 3. packs */
+#packs{min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) 22vw;align-content:center;padding:110px var(--lado) 90px;column-gap:20px}
+.p-cuerpo{min-width:0;grid-column:1;grid-row:1}
+#slot3{position:relative;grid-column:2;grid-row:1}
+#slot3 i{position:absolute;left:50%;top:14%;height:70%;width:1px}
+#packs h2{font-size:clamp(32px,4.2vw,64px);margin-bottom:12px}
+.p-intro{font-size:17px;font-weight:500;margin-bottom:28px}
+.tarjetas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tarjeta{display:flex;flex-direction:column;background:color-mix(in srgb,var(--fondo2) 82%,transparent);border:2px solid color-mix(in srgb,var(--tinta) 22%,transparent);border-radius:28px;padding:20px 20px 18px;transition:border-color .25s,transform .35s cubic-bezier(.2,1.4,.4,1)}
+.tarjeta.elegida{border-color:var(--tinta);transform:translateY(-6px)}
+.dibujo{height:104px;display:flex;align-items:flex-end;justify-content:center;margin-bottom:14px}
+.dibujo svg{height:100%;width:100%}
+.tarjeta h3{font-size:clamp(17px,1.4vw,21px);line-height:1.1;min-height:2.2em}
+.tarjeta p{font-size:14px;margin:6px 0 14px;min-height:3em}
+.precio{font-family:'Unbounded',sans-serif;font-weight:900;font-size:clamp(28px,2.6vw,38px);margin-bottom:12px;white-space:nowrap}
+.cant{display:flex;align-items:center;justify-content:space-between;border:1.5px solid color-mix(in srgb,var(--tinta) 40%,transparent);border-radius:99px;padding:3px;margin-top:auto}
+.cant button{width:46px;height:46px;border-radius:50%;border:0;background:var(--tinta);color:var(--fondo2);font-size:24px;font-weight:600;line-height:1}
+.cant output{font-family:'Unbounded',sans-serif;font-weight:700;font-size:20px}
+.pedido{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;margin-top:22px}
+.total{display:flex;align-items:baseline;gap:14px;font-weight:600}
+.total b{font-family:'Unbounded',sans-serif;font-weight:900;font-size:clamp(34px,3.4vw,52px);white-space:nowrap}
+.mini{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:600;flex-wrap:wrap}
+.mini button{width:44px;height:44px;border-radius:50%;border:2px solid transparent;background:var(--c);box-shadow:0 0 0 1.5px color-mix(in srgb,var(--tinta) 55%,transparent)}
+.mini button[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 3px var(--tinta)}
+
+/* 4. final */
+#salud{height:220vh;height:220svh}
+.pegado{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.invita{position:absolute;left:0;right:0;top:11%;text-align:center;padding:0 20px;font-family:'Unbounded',sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(14px,1.8vw,24px)}
+.cierre{position:absolute;left:0;right:0;bottom:80px;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;padding:0 20px}
+.cierre p{font-size:clamp(15px,1.5vw,20px);font-weight:600;max-width:34ch}
+.cierre .btn{min-height:68px;padding:0 40px;font-size:clamp(16px,1.6vw,21px)}
+.nota{font-size:12.5px!important;font-weight:500!important;max-width:60ch!important}
+.salud-texto{display:none}
+
+/* sin WebGL */
+.quieta{display:none}
+.sin-gl #gl{display:none}
+.sin-gl .invita{display:none}
+.sin-gl .quieta{display:block;position:absolute;left:50%;top:0;height:100%;transform:translateX(-50%);overflow:visible;filter:drop-shadow(0 26px 30px rgba(0,0,0,.35))}
+.sin-gl .salud-texto{display:block;position:absolute;left:0;right:0;top:34%;text-align:center;font-family:'Unbounded',sans-serif;font-weight:900;font-size:13vw;color:var(--tinta)}
+
+@media(max-width:1100px) and (min-aspect-ratio:1001/1000) and (min-width:761px){
+  #packs{grid-template-columns:minmax(0,1fr) 20vw}
+  .tarjetas{gap:10px}.tarjeta{padding:16px 12px}
+  .tarjeta h3{font-size:15px}.precio{font-size:24px}
+}
+@media(max-width:760px),(max-aspect-ratio:1/1){
+  :root{--lado:20px}
+  header{padding:12px var(--lado)}
+  .logo svg{height:30px}
+  nav a.solo-pc{display:none}
+  nav a.pedir{font-size:14px}
+  .fondo{background:radial-gradient(120% 70% at 50% 28%,var(--fondo) 0%,var(--fondo) 20%,var(--fondo2) 100%)}
+  .gigante{align-items:flex-start;padding-top:24svh;opacity:.17}
+  .gigante svg{transform:translateY(calc(var(--par,0) * -1px)) scaleY(2.6);width:98vw}
+  #inicio{min-height:640px}
+  #slot1{left:50%;top:11.5%;height:45%}
+  .hero-texto{top:auto;bottom:66px;transform:none;width:auto;right:var(--lado)}
+  .kicker{display:none}
+  h1{font-size:clamp(32px,10.6vw,52px)}
+  .hero-texto p{font-size:15.5px;margin:12px 0 16px;max-width:36ch}
+  .hero-texto .btn{min-height:50px;padding:0 20px;font-size:15px}
+  .pista{display:none}
+  #sabores{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-end;gap:0;padding:0 var(--lado) 66px}
+  #slot2{position:absolute;left:0;right:0;top:9.5%;height:37%}
+  #slot2 i{top:0;height:100%}
+  .s-info{text-align:center}
+  .s-info h2{font-size:13px;margin-bottom:8px}
+  #nombre{margin-bottom:8px}
+  #nombre .pal{margin:0 auto}
+  #lema{display:none}
+  .notas{justify-content:center;gap:6px}
+  .notas li{font-size:12.5px;padding:4px 10px}
+  .s-control{width:100%;justify-self:stretch}
+  .medidores{gap:6px;margin:12px auto;max-width:280px}
+  .medidor{font-size:13px}.barras i{height:8px}
+  .chapas{gap:12px;max-width:340px;margin:0 auto}
+  .teclas.solo-pc{display:none}
+  .teclas.solo-cel{display:flex;justify-content:center;margin:10px 0 0}
+  #packs{display:block;padding:0 var(--lado) 40px;min-height:0}
+  #slot3{height:44svh;min-height:300px}
+  #slot3 i{top:19%;height:79%}
+  .tarjetas{grid-template-columns:1fr;gap:14px}
+  .tarjeta{display:grid;grid-template-columns:104px 1fr;column-gap:16px;align-items:center}
+  .tarjeta.elegida{transform:none}
+  .dibujo{grid-row:span 3;height:110px;margin:0}
+  .tarjeta h3{min-height:0}
+  .tarjeta p{min-height:0;margin:4px 0 6px;font-size:13px}
+  .precio{margin:0;font-size:26px}
+  .cant{grid-column:1/-1;margin-top:12px}
+  .pedido{flex-direction:column;align-items:stretch;text-align:center}
+  .total,.mini{justify-content:center}
+  .mini span{flex-basis:100%;text-align:center}
+  .invita{top:14%}
+}
+@media(max-width:760px) and (max-height:700px){
+  .hero-texto p{display:none}.medidores{display:none}
+  .hero-texto .fila{margin-top:16px}
+}
+@media(min-width:761px) and (max-aspect-ratio:1/1){
+  :root{--lado:48px}
+  h1{font-size:clamp(52px,8vw,80px)}
+  .hero-texto p{font-size:19px}
+  .s-control{max-width:520px;margin:0 auto}
+  .chapas{max-width:440px}
+}
+/* celular echado */
+@media(max-height:500px) and (min-aspect-ratio:1001/1000){
+  header{padding-top:8px}
+  #inicio,#sabores{min-height:0}
+  .kicker,.hero-texto p,.pista,#lema,.teclas{display:none}
+  h1{font-size:10vh}
+  .hero-texto{top:52%}
+  .hero-texto .fila{margin-top:18px}
+  .hero-texto .btn{min-height:46px;padding:0 20px}
+  #sabores{padding:58px var(--lado) 56px;gap:14px}
+  .s-info h2{margin-bottom:8px}
+  .medidores{gap:4px;margin-bottom:14px}
+  .invita{top:17%}
+  .cierre{bottom:58px;gap:6px}
+  .cierre p:not(.nota){display:none}
+  .cierre .btn{min-height:48px;font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<div class="fondo" aria-hidden="true"></div>
+<div class="gigante" aria-hidden="true"><svg viewBox="0 -48 418 150"><path data-logo /></svg></div>
+<canvas id="gl" role="img" aria-label="Gaseosa PUNA derramada que se junta y forma la botella"></canvas>
+
+<header id="cabecera">
+  <a class="logo" href="#inicio" aria-label="PUNA, inicio"><svg viewBox="0 -48 418 150" aria-hidden="true"><path data-logo /><circle cx="364" cy="-10" r="6.5"/><circle cx="378" cy="-27" r="4.8"/><circle cx="364" cy="-41" r="3.6"/></svg></a>
+  <nav aria-label="Principal"><a class="solo-pc" href="#sabores">Sabores</a><a class="solo-pc" href="#salud">Salud</a><a class="pedir" href="#packs">Pide tu pack</a></nav>
+</header>
+
+<main>
+<section id="inicio">
+  <div class="hero-texto">
+    <div class="kicker"><i></i>Gaseosa de altura</div>
+    <h1><span>Burbujas</span><span>con sabor</span><span>a <em>Perú.</em></span></h1>
+    <p>Cuatro sabores de acá y gas fino. Se nos derramó una, mira lo que pasa.</p>
+    <div class="fila"><a class="btn lleno" href="#sabores">Elegir sabor</a><button class="btn" id="derramar" type="button">Derramar otra vez</button></div>
+  </div>
+  <div id="slot1" data-quieta></div>
+  <div class="pista"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5.5a1.6 1.6 0 0 1 3.2 0V11l5 1.200a2 2 0 0 1 1.500 2.300L18 20.500H10.500L6 15.200a1.500 1.500 0 0 1 2.200-2L9 14"/><path d="M6.200 6.500a4.500 4.500 0 0 1 1-2.800M15 6.500a4.500 4.500 0 0 0-1-2.800"/></svg>Toca la botella y se derrama</div>
+</section>
+
+<section id="sabores">
+  <div class="s-info">
+    <h2>Elige tu sabor</h2>
+    <div id="nombre" aria-live="polite"></div>
+    <p id="lema"></p>
+    <ul class="notas" id="notas" aria-label="Notas del sabor"></ul>
+  </div>
+  <div id="slot2"><i data-quieta></i></div>
+  <div class="s-control">
+    <div class="medidores" id="medidores"></div>
+    <div class="chapas" id="chapas" role="group" aria-label="Sabores"></div>
+    <p class="teclas solo-pc"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="9" height="11" rx="2"/><rect x="13" y="6" width="9" height="11" rx="2"/><path d="M8 9.500L5.500 11.500L8 13.500M16 9.500l2.500 2-2.500 2"/></svg>Cambia con las flechas del teclado</p>
+    <p class="teclas solo-cel"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M6.500 3.500L3 7l3.500 3.500M17.500 3.500L21 7l-3.500 3.500M10 21v-8a1.500 1.500 0 0 1 3 0v4l4 1v3"/></svg>Desliza para cambiar</p>
+  </div>
+</section>
+
+<section id="packs">
+  <div id="slot3"><i data-quieta></i></div>
+  <div class="p-cuerpo">
+    <h2>Llévala por pack</h2>
+    <p class="p-intro">Botellas de vidrio de 300 ml. Arma tu pedido y nos lo mandas por WhatsApp.</p>
+    <div class="tarjetas" id="tarjetas"></div>
+    <div class="pedido">
+      <div class="mini" id="mini"><span id="miniTxt"></span></div>
+      <div class="total">Total <b id="total" aria-live="polite">S/ 24</b></div>
+      <a class="btn lleno" id="pedirPack" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<section id="salud" aria-labelledby="tSalud">
+  <div class="pegado">
+    <h2 class="sr" id="tSalud">¡Salud!</h2>
+    <p class="invita" id="invita">Sigue bajando y destápala</p>
+    <div class="salud-texto" aria-hidden="true">¡SALUD!</div>
+    <div class="cierre">
+      <p>Bien helada, entre amigos y con quien se antoje.</p>
+      <a class="btn lleno" id="pedirFinal" target="_blank" rel="noopener">Pide tu pack por WhatsApp</a>
+      <p class="nota">Concepto de diseño · marca, precios y horarios de ejemplo</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+
+<script>
+/* ---------- interfaz: funciona aunque no haya 3D ---------- */
+(()=>{
+const $=id=>document.getElementById(id), TAU=Math.PI*2;
+const LOGO='M0 0H56C82 0 96 14 96 35C96 57 82 70 56 70H29V100H0ZM29 23V47H53C62 47 68 43 68 35C68 27 62 23 53 23ZM108 0H137V60C137 70 143 76 153 76C163 76 169 70 169 60V0H198V60C198 85 180 101 153 101C126 101 108 85 108 60ZM210 100V0H239L274 54V0H303V100H274L239 46V100ZM310 100L351 0H377L418 100H387L364 41L341 100Z';
+document.querySelectorAll('[data-logo]').forEach(p=>{p.setAttribute('d',LOGO);p.setAttribute('fill-rule','evenodd')});
+
+const SABORES=[
+ {n:'Chicha Morada',notas:['maíz morado','piña','canela'],lema:'La de siempre, ahora con burbujas.',med:[4,2,3],ing:['maiz','pina','canela'],
+  c:{fondo:'#6A22B8',fondo2:'#3D0F73',liquido:'#22063D',brillo:'#E05CFF',tinta:'#FFF3DC'},luz:'#8A1FBE'},
+ {n:'Maracuyá',notas:['maracuyá','naranja','un toque de ají limo'],lema:'Para cuando el sol pega de frente. Pica un poquito.',med:[3,4,4],ing:['maracuya','naranja','aji'],
+  c:{fondo:'#FFB800',fondo2:'#FF9500',liquido:'#F25C05',brillo:'#FFF0A8',tinta:'#2A1200'},luz:'#FFA21A'},
+ {n:'Camu Camu',notas:['camu camu','fresa','limón'],lema:'Ácida como debe ser. Te despierta al toque.',med:[3,5,3],ing:['camu','fresa','limon'],
+  c:{fondo:'#D81E56',fondo2:'#9E0C38',liquido:'#860420',brillo:'#FFD0DC',tinta:'#FFF3DC'},luz:'#EE2A45'},
+ {n:'Muña Limón',notas:['muña','limón sutil','hierbabuena'],lema:'Fresca de cerro. La que pides después del almuerzo.',med:[2,3,5],ing:['muna','lima','menta'],
+  c:{fondo:'#B9EC3A',fondo2:'#8FD420',liquido:'#0C7F52',brillo:'#F2FFC0',tinta:'#0B2A14'},luz:'#2CBE5E'}
+];
+const PACKS=[
+ {n:'Six pack',p:24,d:'Seis botellas del sabor que elijas.',u:6},
+ {n:'Caja x12',p:45,d:'Doce botellas, para la reunión.',u:12},
+ {n:'Surtida x12',p:48,d:'Los 4 sabores, tres de cada uno.',u:12,mix:true}
+];
+
+/* ---- ingredientes dibujados a código ---- */
+function bola(g,x,y,r,c1,c2){const gr=g.createRadialGradient(x-r*.4,y-r*.45,r*.08,x,y,r*1.05);gr.addColorStop(0,c1);gr.addColorStop(1,c2);g.fillStyle=gr;g.beginPath();g.arc(x,y,r,0,TAU);g.fill()}
+function rodaja(g,piel,borde,pulpa,gajos){
+  bola(g,128,128,112,piel,borde);g.fillStyle='#FFF6D8';g.beginPath();g.arc(128,128,98,0,TAU);g.fill();
+  for(let i=0;i<gajos;i++){const a=i/gajos*TAU,b=TAU/gajos;g.save();g.translate(128,128);g.rotate(a);
+    const gr=g.createRadialGradient(0,0,6,0,0,90);gr.addColorStop(0,'#FFF3C0');gr.addColorStop(1,pulpa);g.fillStyle=gr;
+    g.beginPath();g.moveTo(10,0);g.lineTo(84*Math.cos(.07),84*Math.sin(.07));g.arc(0,0,86,.07,b-.07);g.closePath();g.fill();
+    g.strokeStyle='rgba(255,255,255,.45)';g.lineWidth=3;g.lineCap='round';for(let k=1;k<4;k++){const an=b*k/4;g.beginPath();g.moveTo(34*Math.cos(an),34*Math.sin(an));g.lineTo((58+k*7)*Math.cos(an),(58+k*7)*Math.sin(an));g.stroke()}
+    g.restore()}
+}
+function hoja(g,x,y,ang,l,w,c1,c2,sierra){
+  g.save();g.translate(x,y);g.rotate(ang);const gr=g.createLinearGradient(0,-w,l,w);gr.addColorStop(0,c1);gr.addColorStop(1,c2);g.fillStyle=gr;
+  g.beginPath();g.moveTo(0,0);const N=sierra?18:30;
+  for(let i=1;i<=N;i++){const t=i/N;g.lineTo(t*l,-Math.sin(Math.PI*Math.pow(t,.8))*w*(sierra&&i%2?1.13:1))}
+  for(let i=N-1;i>=0;i--){const t=i/N;g.lineTo(t*l,Math.sin(Math.PI*Math.pow(t,.8))*w*(sierra&&i%2?1.13:1))}
+  g.fill();g.strokeStyle='rgba(255,255,255,.4)';g.lineWidth=Math.max(2,w*.07);g.beginPath();g.moveTo(4,0);g.quadraticCurveTo(l*.5,-w*.12,l*.88,0);g.stroke();
+  for(let k=1;k<4;k++){g.beginPath();g.moveTo(l*k*.2,0);g.lineTo(l*(k*.2+.14),-w*.55);g.moveTo(l*k*.2,0);g.lineTo(l*(k*.2+.14),w*.55);g.stroke()}
+  g.restore()
+}
+const DIB={
+ maiz(g){g.save();g.translate(128,128);g.rotate(.62);g.translate(-128,-128);
+   hoja(g,128,236,-2.02,170,30,'#C9D27A','#6E8B2F');hoja(g,128,236,-1.12,165,28,'#B5C766','#5C7A24');
+   g.save();g.beginPath();g.ellipse(128,118,50,108,0,0,TAU);g.clip();g.fillStyle='#2B0840';g.fillRect(60,0,140,260);
+   for(let f=0;f<15;f++)for(let c=-4;c<=4;c++){const x=128+Math.sin(c/4.6*1.45)*50,y=20+f*14.4+(c&1?6:0);const osc=(f*7+c*3+40)%5;
+     bola(g,x,y,8.6-Math.abs(c)*.55,osc<1?'#E7A6FF':osc<3?'#B45BD6':'#8A35B5',osc<1?'#6B1D8F':'#38094F')}
+   g.restore();hoja(g,128,240,-1.82,120,26,'#D8DC92','#7A9636');g.restore()},
+ pina(g){
+   for(const [x,a,l] of [[104,-2.2,88],[126,-1.62,104],[148,-.95,90],[115,-1.95,78],[140,-1.25,80]])hoja(g,x,72,a,l,17,'#A9D64A','#2F6B1C');
+   g.save();g.translate(128,146);
+   const borde=(r,p,c)=>{g.fillStyle=c;g.beginPath();for(let i=0;i<=200;i++){const a=i/200*TAU,q=r+Math.abs(Math.sin(a*13))*p;g.lineTo(Math.cos(a)*q,Math.sin(a)*q)}g.fill()};
+   borde(92,9,'#7C4E0C');borde(86,6,'#C98612');
+   const gr=g.createRadialGradient(-20,-24,6,0,0,86);gr.addColorStop(0,'#FFF7A8');gr.addColorStop(1,'#FFC21F');g.fillStyle=gr;g.beginPath();g.arc(0,0,80,0,TAU);g.fill();
+   g.lineCap='round';for(let i=0;i<48;i++){const a=i/48*TAU;g.strokeStyle=i%2?'rgba(255,255,255,.7)':'rgba(214,140,0,.55)';g.lineWidth=i%2?3:4.5;g.beginPath();g.moveTo(Math.cos(a)*30,Math.sin(a)*30);g.lineTo(Math.cos(a)*(56+(i*7%5)*5),Math.sin(a)*(56+(i*7%5)*5));g.stroke()}
+   bola(g,0,0,26,'#FFFBD0','#F1B318');g.strokeStyle='rgba(176,112,0,.6)';g.lineWidth=3;g.beginPath();g.arc(0,0,26,0,TAU);g.stroke();g.restore()},
+ canela(g){g.save();g.translate(128,128);g.rotate(-.7);
+   for(const [dy,l] of [[-24,212],[22,190]]){const gr=g.createLinearGradient(0,dy-24,0,dy+24);gr.addColorStop(0,'#D98B4A');gr.addColorStop(.45,'#A0521F');gr.addColorStop(1,'#5A2809');g.fillStyle=gr;g.beginPath();g.roundRect(-l/2,dy-23,l,46,12);g.fill();
+     g.strokeStyle='rgba(60,20,0,.45)';g.lineWidth=3;for(let k=-1;k<2;k++){g.beginPath();g.moveTo(-l/2+12,dy+k*11);g.lineTo(l/2-18,dy+k*11+3);g.stroke()}
+     bola(g,l/2-6,dy,22,'#C47A3C','#7A3A12');g.strokeStyle='#4A1F05';g.lineWidth=4;g.beginPath();for(let a=0;a<11;a+=.3){const r=1.7*a;g.lineTo(l/2-6+Math.cos(a)*r,dy+Math.sin(a)*r)}g.stroke()}
+   g.restore()},
+ maracuya(g){bola(g,128,128,114,'#FFE45C','#D99A00');bola(g,128,128,96,'#FFFBE4','#F3DC9C');bola(g,128,128,78,'#FFC22E','#E86A00');
+   for(let i=0;i<30;i++){const a=i*2.4,r=8+Math.sqrt(i/30)*60,x=128+Math.cos(a)*r,y=128+Math.sin(a)*r;g.fillStyle='rgba(255,215,70,.75)';g.beginPath();g.ellipse(x,y,14,11,a,0,TAU);g.fill();g.fillStyle='#2A1606';g.beginPath();g.ellipse(x,y,6,8,a,0,TAU);g.fill();g.fillStyle='rgba(255,255,255,.7)';g.beginPath();g.arc(x-2,y-3,1.8,0,TAU);g.fill()}},
+ naranja(g){rodaja(g,'#FFB03A','#E36500','#FF8A00',9)},
+ aji(g){g.save();g.translate(128,128);g.rotate(.5);const gr=g.createLinearGradient(-50,-80,60,60);gr.addColorStop(0,'#FF8A4A');gr.addColorStop(.4,'#E8280E');gr.addColorStop(1,'#8E0700');g.fillStyle=gr;
+   g.beginPath();g.moveTo(-42,-58);g.bezierCurveTo(-20,-92,44,-82,48,-48);g.bezierCurveTo(62,10,30,82,-48,112);g.bezierCurveTo(-8,62,-6,20,-30,-6);g.bezierCurveTo(-52,-28,-56,-44,-42,-58);g.fill();
+   g.strokeStyle='rgba(255,255,255,.6)';g.lineWidth=9;g.lineCap='round';g.beginPath();g.moveTo(22,-56);g.quadraticCurveTo(38,-4,6,48);g.stroke();
+   g.strokeStyle='#3F7D1D';g.lineWidth=15;g.beginPath();g.moveTo(2,-72);g.quadraticCurveTo(2,-104,34,-112);g.stroke();bola(g,2,-70,19,'#7CBF3A','#2E5F10');g.restore()},
+ camu(g){const b=(x,y,r)=>{bola(g,x,y,r,'#FF7A8C','#6E0426');g.fillStyle='rgba(255,255,255,.8)';g.beginPath();g.ellipse(x-r*.35,y-r*.42,r*.22,r*.13,-.6,0,TAU);g.fill();g.fillStyle='#3B2205';g.beginPath();g.arc(x+r*.3,y+r*.5,r*.11,0,TAU);g.fill()};
+   g.strokeStyle='#4E6B14';g.lineWidth=8;g.beginPath();g.moveTo(130,22);g.quadraticCurveTo(128,70,90,90);g.moveTo(128,52);g.quadraticCurveTo(150,66,172,96);g.stroke();hoja(g,130,34,-.35,104,30,'#8FCB3C','#2F6A17');b(86,128,56);b(170,142,52);b(122,190,48)},
+ fresa(g){const gr=g.createRadialGradient(92,90,10,128,130,135);gr.addColorStop(0,'#FF7A6E');gr.addColorStop(.55,'#E8162F');gr.addColorStop(1,'#8E0417');g.fillStyle=gr;
+   g.beginPath();g.moveTo(128,238);g.bezierCurveTo(70,212,22,140,34,94);g.bezierCurveTo(46,52,96,56,128,70);g.bezierCurveTo(160,56,210,52,222,94);g.bezierCurveTo(234,140,186,212,128,238);g.fill();
+   for(let f=0;f<6;f++)for(let c=0;c<6;c++){const x=56+c*30+(f&1)*15,y=96+f*24;if(Math.abs(x-128)>92-f*12)continue;g.fillStyle='rgba(80,0,10,.5)';g.beginPath();g.ellipse(x,y+2,5,7,0,0,TAU);g.fill();g.fillStyle='#FFE38A';g.beginPath();g.ellipse(x,y,3,5,0,0,TAU);g.fill()}
+   for(let i=0;i<6;i++)hoja(g,128,68,-2.9+i*1.05+(i>2?.15:0),66,14,'#7FC33A','#2D6614');bola(g,128,66,13,'#8FD046','#2D6614')},
+ limon(g){rodaja(g,'#FFF37A','#E3B800','#FFD90F',8)},
+ lima(g){rodaja(g,'#B9E84A','#4D8A0C','#9CCF1E',8)},
+ muna(g){g.strokeStyle='#4A7A23';g.lineWidth=9;g.lineCap='round';g.beginPath();g.moveTo(70,240);g.quadraticCurveTo(138,160,150,32);g.stroke();
+   const P=[[82,226],[99,200],[114,172],[128,140],[138,108],[145,76],[149,48]];P.forEach(([x,y],i)=>{const l=74-i*6;hoja(g,x,y,-2.72+i*.04,l,l*.34,'#A8DB55','#2F6B1C');hoja(g,x,y,-.2-i*.09,l,l*.34,'#8CC843','#22561A')});hoja(g,150,36,-1.45,38,14,'#C2EC70','#3C7E24');
+   for(const [x,y] of [[116,122],[178,96],[125,70]]){for(let i=0;i<5;i++)bola(g,x+Math.cos(i*1.26)*7,y+Math.sin(i*1.26)*7,6,'#FFFFFF','#D9C4EF');bola(g,x,y,4,'#FFE66B','#C99A00')}},
+ menta(g){hoja(g,48,212,-.78,224,62,'#7FDB6A','#0F6B3C',true);hoja(g,62,200,-1.75,128,38,'#B4EE7E','#23894A',true)}
+};
+function fichaIng(nombre,px=256){
+  const a=document.createElement('canvas');a.width=a.height=px;const ga=a.getContext('2d');ga.scale(px/256,px/256);ga.translate(16,12);ga.scale(224/256,224/256);DIB[nombre](ga);
+  const c=document.createElement('canvas');c.width=c.height=px;const g=c.getContext('2d');g.shadowColor='rgba(25,0,35,.42)';g.shadowBlur=px*.055;g.shadowOffsetY=px*.04;g.drawImage(a,0,0);return c}
+
+/* ---- botellita SVG (tarjetas y respaldo sin WebGL) ---- */
+const SILUETA='M-31 -214L31 -214L31 -204C36 -202 36 -192 30 -190C31 -165 30 -150 36 -138C45 -105 80 -80 80 -38L80 105L77 128L80 160L80 190C80 205 70 212 60 212L-60 212C-70 212 -80 205 -80 190L-80 160L-77 128L-80 105L-80 -38C-80 -80 -45 -105 -36 -138C-30 -150 -31 -165 -30 -190C-36 -192 -36 -202 -31 -204Z';
+function botellita(liq,x=0,esc=1,y=0){return `<g transform="translate(${x} ${y}) scale(${esc})"><path d="${SILUETA}" fill="${liq}" stroke="#FFF3DC" stroke-opacity=".75" stroke-width="6"/><rect x="-80" y="-14" width="160" height="92" fill="#FFF3DC"/><path d="M-42 60L-8 8H8L42 60H21L0 28L-21 60Z" fill="${liq}"/><rect x="-38" y="-232" width="76" height="26" rx="6" fill="#FFF3DC"/><path d="M-60 -20C-56 -66 -40 -84 -28 -104M-62 112V182" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="9" stroke-linecap="round"/></g>`}
+function dibujoPack(i,liq){
+  const mix=['#9B3BE0','#FF7A12','#FF3D68','#17A86B'];let s='';
+  if(i===0){for(let k=0;k<3;k++)s+=botellita(liq,-175+k*175,.92,-60);for(let k=0;k<3;k++)s+=botellita(liq,-175+k*175,1,30);return `<svg viewBox="-280 -290 560 535" aria-hidden="true">${s}</svg>`}
+  for(let f=0;f<2;f++)for(let k=0;k<6;k++)s+=botellita(i===2?mix[(k+f*2)%4]:liq,-380+k*152+(f?0:40),f?.82:.74,f?30:-90);
+  return `<svg viewBox="-470 -300 940 540" aria-hidden="true">${s}</svg>`
+}
+
+/* ---- estado ---- */
+const P=window.PUNA={angosto:()=>matchMedia('(max-width:760px),(max-aspect-ratio:1/1)').matches,SABORES,PACKS,LOGO,fichaIng,DIB,sabor:0,cant:[1,0,0],gl:null,oyentes:[]};
+const WA=t=>'https://wa.me/51932462537?text='+encodeURIComponent(t);
+function pedido(){
+  const s=SABORES[P.sabor].n,lineas=[];let total=0;
+  P.cant.forEach((q,i)=>{if(!q)return;const k=PACKS[i],sub=q*k.p;total+=sub;lineas.push(`• ${q} × ${k.n}${k.mix?' (los 4 sabores)':' de '+s}: S/ ${sub}`)});
+  return {total,texto:total?`Hola, vi el concepto de PUNA. Quiero pedir:\n${lineas.join('\n')}\nTotal: S/ ${total}`:`Hola, vi el concepto de PUNA. Me interesa un pack de ${s}.`};
+}
+function actualizarPedido(){
+  const {total,texto}=pedido();$('total').textContent='S/ '+total;
+  $('pedirPack').href=WA(texto);$('pedirFinal').href=WA(texto);
+  document.querySelectorAll('.tarjeta').forEach((t,i)=>{t.classList.toggle('elegida',P.cant[i]>0);t.querySelector('output').textContent=P.cant[i]});
+}
+function ajustarNombre(){
+  const n=$('nombre'),caja=n.parentElement.clientWidth,movil=matchMedia('(max-width:760px),(max-aspect-ratio:1/1)').matches;
+  n.style.fontSize='100px';const w=Math.max(1,...[...n.children].map(e=>e.offsetWidth));
+  n.style.fontSize=Math.min(100*caja/w*.98,movil?Math.min(46,innerHeight*.052):Math.min(92,innerHeight*.105))+'px';
+}
+P.aplicar=function(i){
+  P.sabor=i;const S=SABORES[i],r=document.documentElement;
+  for(const k in S.c)r.style.setProperty('--'+k,S.c[k]);
+  document.querySelector('meta[name=theme-color]').content=S.c.fondo;
+  let k=0;$('nombre').innerHTML=S.n.split(' ').map(p=>`<span class="pal" aria-hidden="true">${[...p].map(l=>`<span class="l" style="animation-delay:${(k++)*35}ms">${l}</span>`).join('')}</span>`).join('')+`<span class="sr">${S.n}</span>`;
+  ajustarNombre();
+  $('lema').textContent=S.lema;$('notas').innerHTML=S.notas.map(n=>`<li>${n}</li>`).join('');
+  const niv=['muy bajo','bajo','medio','alto','muy alto'];
+  $('medidores').innerHTML=['Dulzor','Acidez','Gas'].map((n,j)=>`<div class="medidor" role="img" aria-label="${n} ${niv[S.med[j]-1]}"><span>${n}</span><div class="barras">${[0,1,2,3,4].map(b=>`<i class="${b<S.med[j]?'on':''}"></i>`).join('')}</div></div>`).join('');
+  document.querySelectorAll('.chapa,.mini button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i));
+  $('miniTxt').textContent='Sabor: '+S.n;
+  document.querySelectorAll('.tarjeta .dibujo').forEach((d,j)=>d.innerHTML=dibujoPack(j,['#9B3BE0','#FF7A12','#FF3D68','#17A86B'][i]));
+  document.querySelectorAll('[data-quieta]').forEach(e=>{e.innerHTML=`<svg class="quieta" viewBox="-90 -240 180 460" aria-hidden="true">${botellita(S.c.liquido)}</svg>`});
+  actualizarPedido();
+};
+P.elegir=function(i){
+  i=(i+SABORES.length)%SABORES.length;if(i===P.sabor&&!P.pendiente)return;
+  P.pendiente=true;P.destino=i;
+  document.querySelectorAll('.chapa,.mini button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i));
+  if(P.gl)P.gl.cambiar(i);else{P.pendiente=false;P.aplicar(i)}
+};
+
+/* chapas */
+const dientes=(()=>{let d='';for(let i=0;i<=168;i++){const a=i/168*TAU,r=47+2.8*Math.cos(a*21);d+=(i?'L':'M')+(50+Math.cos(a)*r).toFixed(2)+' '+(50+Math.sin(a)*r).toFixed(2)}return d+'Z'})();
+SABORES.forEach((S,i)=>{
+  const b=document.createElement('button');b.type='button';b.className='chapa';b.dataset.i=i;b.setAttribute('aria-label',S.n);b.title=S.n;
+  b.style.setProperty('--c',i===0?'#B94BE8':i===1?'#F25C05':i===2?'#FF5479':'#0C7F52');
+  b.innerHTML=`<svg viewBox="-3 -3 106 106" aria-hidden="true"><path class="diente" d="${dientes}"/><circle class="centro" cx="50" cy="50" r="37"/><circle class="aro" cx="50" cy="50" r="51"/></svg>`;
+  b.appendChild(fichaIng(S.ing[0],128));b.onclick=()=>P.elegir(i);$('chapas').appendChild(b);
+  const m=document.createElement('button');m.type='button';m.dataset.i=i;m.setAttribute('aria-label',S.n);m.title=S.n;
+  m.style.setProperty('--c',['#9B3BE0','#F25C05','#C00F35','#0C7F52'][i]);m.onclick=()=>P.elegir(i);$('mini').appendChild(m);
+});
+$('tarjetas').innerHTML=PACKS.map((k,i)=>`<article class="tarjeta"><div class="dibujo"></div><h3>${k.n}</h3><p>${k.d}</p><div class="precio">S/ ${k.p}</div><div class="cant"><button type="button" data-i="${i}" data-d="-1" aria-label="Quitar ${k.n}">−</button><output aria-label="Cantidad">0</output><button type="button" data-i="${i}" data-d="1" aria-label="Agregar ${k.n}">+</button></div></article>`).join('');
+$('tarjetas').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;P.cant[i]=Math.max(0,Math.min(20,P.cant[i]+ +b.dataset.d));actualizarPedido()});
+
+addEventListener('keydown',e=>{
+  if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
+  const r=$('sabores').getBoundingClientRect();if(r.bottom<innerHeight*.3||r.top>innerHeight*.7)return;
+  P.elegir((P.pendiente?P.destino:P.sabor)+(e.key==='ArrowRight'?1:-1));
+});
+let t0=null;
+$('sabores').addEventListener('pointerdown',e=>{if(!e.target.closest('button,a'))t0=[e.clientX,e.clientY]});
+addEventListener('pointerup',e=>{if(!t0)return;const dx=e.clientX-t0[0],dy=e.clientY-t0[1];t0=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.4)P.elegir(P.sabor+(dx<0?1:-1))});
+$('sabores').style.touchAction='pan-y';
+
+const calma=P.calma=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!calma&&window.Lenis){const l=P.lenis=new Lenis({lerp:.11});const f=t=>{l.raf(t);requestAnimationFrame(f)};requestAnimationFrame(f)}
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+  const d=document.querySelector(a.getAttribute('href'));if(!d)return;e.preventDefault();
+  const y=d.id==='salud'?d.offsetTop+(d.offsetHeight-innerHeight):d.offsetTop;
+  if(P.lenis)P.lenis.scrollTo(y,{duration:d.id==='salud'?3:1.4});else scrollTo({top:y,behavior:calma?'auto':'smooth'});
+}));
+const onScroll=()=>{$('cabecera').classList.toggle('bajo',scrollY>$('packs').offsetTop-40&&scrollY<$('salud').offsetTop-40);
+  document.documentElement.style.setProperty('--par',Math.min(160,scrollY*.06))};
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',ajustarNombre);
+P.aplicar(0);document.fonts.ready.then(ajustarNombre);
+window.__demo={sabor:i=>{document.documentElement.classList.add('al-instante');P.aplicar(i)},derrame(){},botella(){},final(){}};
+setTimeout(()=>{if(!P.gl)document.documentElement.classList.add('sin-gl')},9000);
+})();
+</script>
+
+<script type="module">
+/* ---------- escena 3D: el líquido, la botella y lo que flota ---------- */
+import * as THREE from 'three';
+
+const P=window.PUNA,$=id=>document.getElementById(id),TAU=Math.PI*2;
+const raiz=document.documentElement;
+THREE.ColorManagement.enabled=false;
+
+let render;
+try{render=new THREE.WebGLRenderer({canvas:$('gl'),alpha:true,antialias:true,powerPreference:'high-performance'})}
+catch(e){raiz.classList.add('sin-gl');throw e}
+raiz.classList.remove('sin-gl');
+render.outputColorSpace=THREE.LinearSRGBColorSpace;
+
+const movil=matchMedia('(max-width:760px)').matches||(navigator.hardwareConcurrency||8)<=4;
+render.setPixelRatio(Math.min(devicePixelRatio,movil?1.5:2));
+const calma=P.calma;
+const N=movil?13000:30000;
+
+const FOV=30,DIST=13,ALTO=2*DIST*Math.tan(THREE.MathUtils.degToRad(FOV/2));
+const cam=new THREE.PerspectiveCamera(FOV,1,.1,80);cam.position.z=DIST;
+const escena=new THREE.Scene(),escenaP=new THREE.Scene();
+
+const azar=(()=>{let s=7;return()=>(s=(s*16807)%2147483647)/2147483647})();
+const sm=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)};
+const lerp=(a,b,t)=>a+(b-a)*t;
+
+/* ---- perfil de la botella (altura, radio) ---- */
+const PERFIL=[[-2.10,0],[-2.10,.62],[-2.06,.73],[-1.97,.79],[-1.86,.805],[-1.55,.805],[-1.40,.775],[-1.25,.765],[-1.10,.79],[-1.00,.805],[.42,.805],[.60,.785],[.78,.72],[.95,.615],[1.12,.50],[1.28,.41],[1.45,.35],[1.62,.315],[1.82,.30],[1.98,.30],[2.01,.345],[2.09,.35],[2.13,.315],[2.14,.27]];
+function R(y){if(y<=PERFIL[1][0])return PERFIL[1][1];for(let i=2;i<PERFIL.length;i++){if(y<=PERFIL[i][0]){const [y0,r0]=PERFIL[i-1],[y1,r1]=PERFIL[i];return r0+(r1-r0)*(y-y0)/((y1-y0)||1)}}return .27}
+const NIVEL0=-2.02,NIVEL1=1.36;
+const torno=(pts,seg=80)=>new THREE.LatheGeometry(pts.map(p=>new THREE.Vector2(p[1],p[0])),seg);
+
+/* ---- colores compartidos ---- */
+const col={liquido:new THREE.Color(),brillo:new THREE.Color(),luz:new THREE.Color(),tinta:new THREE.Color()};
+const colMeta={liquido:new THREE.Color(),brillo:new THREE.Color(),luz:new THREE.Color(),tinta:new THREE.Color()};
+function fijarColor(i,ya){const S=P.SABORES[i];colMeta.liquido.set(S.c.liquido);colMeta.brillo.set(S.c.brillo);colMeta.luz.set(S.luz);colMeta.tinta.set(S.c.tinta);if(ya)for(const k in col)col[k].copy(colMeta[k])}
+fijarColor(P.sabor,true);
+
+/* =================== 1. PARTÍCULAS =================== */
+const aBot=new Float32Array(N*3),aSpill=new Float32Array(N*4),aOff=new Float32Array(N*2),aWord=new Float32Array(N*3),aRand=new Float32Array(N*4),aRes=new Float32Array(N);
+{
+  const GOTAS=[[-1.22,.55,.19],[-.93,-1.25,.12],[.18,-1.55,.17],[1.16,-.55,.14],[1.34,.75,.09],[-.55,1.55,.075],[.72,1.5,.11]];
+  const POZA=[[-1.62,.55,.11],[1.55,-.35,.13],[1.86,.42,.065],[-1.3,-.8,.07]];
+  for(let i=0;i<N;i++){
+    const u=azar(),res=azar()<.085;
+    for(let k=0;k<4;k++)aRand[i*4+k]=azar();
+    aRes[i]=res?1:0;
+    if(res){ /* charquito que queda al pie de la botella */
+      let x,y,z;
+      if(azar()<.86){const a=azar()*TAU,r=Math.sqrt(azar())*1.34*(1+.17*Math.sin(3*a+1)+.09*Math.sin(7*a));x=Math.cos(a)*r;y=-2.14+Math.sin(a)*r*.125;z=Math.sin(a)*r*.55}
+      else{const g=POZA[(azar()*POZA.length)|0],a=azar()*TAU,r=Math.sqrt(azar())*g[2];x=g[0]+Math.cos(a)*r;y=-2.14+g[1]*.3+Math.sin(a)*r*.45;z=g[1]*.6}
+      aBot.set([x,y,z],i*3);
+    }else{
+      const y=NIVEL0+azar()*(NIVEL1-NIVEL0),r=R(y)*.9*Math.sqrt(azar()),a=azar()*TAU;
+      aBot.set([Math.cos(a)*r,y,Math.sin(a)*r],i*3);
+    }
+    if(u<.68){ /* charco */
+      const a=azar()*TAU,r=Math.sqrt(azar())*(1+.2*Math.sin(3*a+1)+.11*Math.sin(7*a)+.06*Math.sin(11*a+2));
+      aSpill.set([Math.cos(a)*r,Math.sin(a)*r,0,(azar()-.5)*.5],i*4);
+    }else if(u<.83){ /* gotas sueltas */
+      const g=GOTAS[(azar()*azar()*GOTAS.length)|0],a=azar()*TAU,r=Math.sqrt(azar())*g[2];
+      aSpill.set([g[0],g[1],1,(azar()-.5)*.3],i*4);aOff.set([Math.cos(a)*r,Math.sin(a)*r*.55],i*2);
+    }else{ /* chorro */
+      const a=azar()*TAU,r=Math.sqrt(azar());
+      aSpill.set([0,0,2,(azar()-.5)*.2],i*4);aOff.set([Math.cos(a)*r,Math.sin(a)*r],i*2);
+    }
+  }
+}
+const geoP=new THREE.BufferGeometry();
+geoP.setAttribute('position',new THREE.BufferAttribute(aBot,3));
+geoP.setAttribute('aSpill',new THREE.BufferAttribute(aSpill,4));
+geoP.setAttribute('aOff',new THREE.BufferAttribute(aOff,2));
+geoP.setAttribute('aWord',new THREE.BufferAttribute(aWord,3));
+geoP.setAttribute('aRand',new THREE.BufferAttribute(aRand,4));
+geoP.setAttribute('aRes',new THREE.BufferAttribute(aRes,1));
+
+const uP={
+  uModelo:{value:new THREE.Matrix4()},uEje:{value:new THREE.Vector3()},uEsc:{value:1},
+  uCharco:{value:new THREE.Vector4(0,-2.5,2,.4)},
+  uC0:{value:new THREE.Vector3()},uC1:{value:new THREE.Vector3()},uC2:{value:new THREE.Vector3()},uC3:{value:new THREE.Vector3()},uGrosor:{value:.2},
+  uForm:{value:0},uFinale:{value:0},uTime:{value:0},uBoca:{value:new THREE.Vector3()},uPalabra:{value:new THREE.Vector4(0,0,8,1)},
+  uCapa:{value:0},uNivelY:{value:0},uRadioN:{value:.7},uGoteo:{value:.05},uTam:{value:new THREE.Vector4(.15,.11,.13,.105)},uPx:{value:1000},uPuntero:{value:new THREE.Vector2(99,99)},uDisolver:{value:0},uSplash:{value:1},uAlto:{value:2}
+};
+const matP=new THREE.ShaderMaterial({uniforms:uP,depthTest:false,depthWrite:false,transparent:true,
+  blending:THREE.CustomBlending,blendEquation:THREE.AddEquation,blendSrc:THREE.OneFactor,blendDst:THREE.OneFactor,
+  vertexShader:`
+  attribute vec4 aSpill,aRand; attribute vec3 aWord; attribute vec2 aOff; attribute float aRes;
+  uniform mat4 uModelo; uniform vec3 uEje,uC0,uC1,uC2,uC3,uBoca; uniform vec4 uCharco,uPalabra,uTam;
+  uniform float uEsc,uGrosor,uForm,uFinale,uTime,uPx,uDisolver,uSplash,uAlto,uCapa,uNivelY,uRadioN,uGoteo; uniform vec2 uPuntero;
+  varying float vPeso;
+  vec3 bez(float t){float s=1.-t;return uC0*s*s*s+uC1*3.*s*s*t+uC2*3.*s*t*t+uC3*t*t*t;}
+  void main(){
+    float kind=aSpill.z;
+    vec3 sp; float tamS=uTam.x, peso=1.;
+    if(kind<.5){
+      float an=atan(aSpill.y,aSpill.x);
+      float ola=1.+.045*sin(uTime*2.2+an*4.)+.02*sin(uTime*3.4-an*9.);
+      sp=vec3(uCharco.x+aSpill.x*uCharco.z*ola, uCharco.y+aSpill.y*uCharco.w*ola, aSpill.w);
+    }else if(kind<1.5){
+      sp=vec3(uCharco.x+aSpill.x*uCharco.z, uCharco.y+aSpill.y*uCharco.w*1.5, aSpill.w);
+      sp.xy+=aOff*uEsc*(1.+.07*sin(uTime*2.+aSpill.x*9.));
+    }else{
+      float t=fract(aRand.x+uTime*.13);
+      sp=bez(t); vec3 d=bez(min(1.,t+.01))-bez(max(0.,t-.01));
+      vec2 n=normalize(vec2(-d.y,d.x)+1e-5);
+      float g=uGrosor*(.55+.22*sin(t*23.-uTime*7.)+.55*pow(t,3.)+.5*pow(1.-t,4.));
+      sp.xy+=n*aOff.x*g; sp.z+=aOff.y*g; tamS*=.9;
+    }
+    /* salpicadura al entrar */
+    float sal=smoothstep(0.,1.,clamp(uSplash*1.25-aRand.y*.25,0.,1.));
+    vec3 origen=vec3(uCharco.x+(aRand.x-.5)*.5, uCharco.y+.05, 0.);
+    sp=mix(origen,sp,sal); sp.y+=sin(sal*3.14159)*(kind>.5&&kind<1.5?.7:0.)*uEsc;
+
+    float yn=clamp((position.y+2.02)/3.38,0.,1.)*(1.-aRes);
+    float d=yn*.40+aRand.x*.05;
+    float t=smoothstep(d,d+.55,uForm);
+    vec3 bot=(uModelo*vec4(position,1.)).xyz;
+    /* tres cintas de líquido que suben girando y se meten a la botella */
+    float k=floor(aRand.w*3.);
+    float ang=k*2.0944+t*8.6+uTime*1.4+uForm*3.4;
+    /* suben en espiral hasta pasar el nivel y se vuelcan dentro desde arriba */
+    float rad=mix(1.72,.48,smoothstep(.15,.78,t))*uEsc;
+    float cresta=clamp(uNivelY+1.35*uEsc, uEje.y+.9*uEsc, uEje.y+2.35*uEsc);
+    float alto=mix(sp.y, cresta, smoothstep(0.,.68,t));
+    vec3 cinta=vec3(uEje.x+cos(ang)*rad, alto+sin(ang)*rad*.2, sin(ang)*rad*.62);
+    float ancho=(.7+.5*sin(t*17.+k*2.-uTime*5.))*(1.15-t*.45);
+    cinta+=(aRand.yzx-.5)*vec3(.1,.2,.08)*uEsc*ancho;
+    float vuelca=smoothstep(.6,.86,t), abre=smoothstep(.74,.9,t);
+    /* caen al centro y rompen en corona contra el vidrio: tapa el borde del llenado */
+    float rr=mix(.2, uRadioN*(.45+.55*sqrt(aRand.z)), abre)*uEsc;
+    vec3 boquilla=vec3(uEje.x+cos(ang)*rr+(aRand.x-.5)*.12*uEsc,
+      mix(cresta, uNivelY-.04*uEsc, smoothstep(.66,.84,t))+abre*uEsc*(.13*sin(ang*3.+uTime*6.)+.22*aRand.y*aRand.y), sin(ang)*rr*.5);
+    cinta=mix(cinta,boquilla,vuelca);
+    float arc=smoothstep(0.,.16,t)*(1.-smoothstep(.9,1.,t));
+    vec3 p=mix(sp,bot,t);
+    p=mix(p,cinta,arc);
+    float dentro=t*(1.-aRes);
+    peso*=1.-(1.-aRes)*smoothstep(.9,.995,t);
+    float tam=mix(tamS,uTam.z,aRes*t);
+    tam=mix(tam,uTam.y*uEsc,arc);
+
+    /* final: sale por el pico y cae escribiendo */
+    float d2=mix((1.-yn)*.36+aRand.y*.08, .2+aRand.y*.22, aRes);
+    float t2=smoothstep(d2,d2+.52,uFinale);
+    if(t2>0.){
+      vec3 W=vec3(uPalabra.x+aWord.x*uPalabra.z, uPalabra.y+aWord.y*uPalabra.z*uPalabra.w, (aRand.z-.5)*.12);
+      float chorro=clamp(floor((aWord.x+.5)*5.),0.,4.)-2.;
+      vec3 boca=uBoca+vec3((aRand.x-.5)*.14,(aRand.w-.5)*.16,(aRand.z-.5)*.14)*uEsc;
+      vec3 apex=vec3(uPalabra.x+chorro*uPalabra.z*.245+(aRand.z-.5)*.2, min(uAlto*.6, max(boca.y,uPalabra.y)+uAlto*(.34-.075*abs(chorro)+.025*aRand.w)), (aRand.w-.5)*.3);
+      float s1=smoothstep(0.,.2,t2), s2=clamp((t2-.2)/.8,0.,1.);
+      vec3 q=mix(p,boca,s1);
+      if(t2>.2){float s=1.-s2; q=boca*s*s+apex*2.*s*s2+W*s2*s2;}
+      p=q; dentro*=1.-s1;
+      peso=mix(peso,1.,smoothstep(0.,.05,t2));
+      tam=mix(tam,uTam.y*(.55+aRand.x*.35),s1); tam=mix(tam,uTam.w,smoothstep(.65,1.,t2));
+      if(aWord.z>.5){ /* goterones que cuelgan de las letras */
+        float c=fract(uTime*.28+aWord.x*7.31), lib=smoothstep(.97,1.,t2);
+        p.y-=lib*c*c*uPalabra.z*uGoteo; tam*=1.+lib*(.15-c*.4); peso*=1.-lib*smoothstep(.85,1.,c);
+      }
+    }
+    p.xy+=vec2(sin(uTime*2.+aRand.w*40.),cos(uTime*1.7+aRand.z*40.))*.008;
+    p+=(aRand.xyz-.5)*vec3(2.,1.7,1.)*uDisolver*(.3+aRand.w)*vec3(uEsc);
+    /* el puntero empuja el líquido suelto */
+    vec2 dp=p.xy-uPuntero; float L=length(dp), Ra=.62;
+    p.xy+=(dp/(L+1e-4))*smoothstep(Ra,0.,L)*Ra*.55*(1.-dentro);
+
+    vec4 mv=modelViewMatrix*vec4(p,1.);
+    gl_Position=projectionMatrix*mv;
+    gl_PointSize=tam*mix(.75+aRand.z*.5,.92+aRand.z*.16,smoothstep(.8,1.,t2))*uPx/-mv.z;
+    vPeso=peso;
+    /* segunda capa: solo lo que pasa por delante de la botella */
+    if(uCapa>.5 && !(arc>.02 && t2<=0. && ((t<.66 && p.z>.08*uEsc) || (t>.78 && p.z>-.1*uEsc)))){ gl_Position=vec4(3.,3.,3.,1.); gl_PointSize=0.; }
+  }`,
+  fragmentShader:`
+  varying float vPeso;
+  void main(){ vec2 c=gl_PointCoord*2.-1.; float r=dot(c,c); if(r>1.) discard;
+    float a=(exp(-r*3.6)-.027)*.34*vPeso; gl_FragColor=vec4(a,0.,0.,a); }`
+});
+const puntos=new THREE.Points(geoP,matP);puntos.frustumCulled=false;escenaP.add(puntos);
+
+/* ---- campo, suavizado y superficie líquida ---- */
+const tipoRT=render.capabilities.isWebGL2&&render.extensions.has('EXT_color_buffer_float')?THREE.HalfFloatType:THREE.UnsignedByteType;
+const nuevoRT=()=>new THREE.WebGLRenderTarget(4,4,{type:tipoRT,depthBuffer:false,minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter});
+const rtCampo=nuevoRT(),rtA=nuevoRT(),rtB=nuevoRT(),rtF=nuevoRT(),rtFB=nuevoRT();
+const tri=new THREE.BufferGeometry();tri.setAttribute('position',new THREE.Float32BufferAttribute([-1,-1,0,3,-1,0,-1,3,0],3));
+const vsTri=`varying vec2 vUv; void main(){vUv=position.xy*.5+.5; gl_Position=vec4(position.xy,0.,1.);}`;
+const matBlur=new THREE.ShaderMaterial({uniforms:{t:{value:null},d:{value:new THREE.Vector2()},alt:{value:1}},vertexShader:vsTri,depthTest:false,depthWrite:false,
+  fragmentShader:`varying vec2 vUv; uniform sampler2D t; uniform vec2 d; uniform float alt;
+  float v(vec2 p){float f=texture2D(t,p).r; return alt>.5?1.-exp(-f*.75):f;}
+  void main(){ float s=v(vUv), w=1.;
+    for(int i=1;i<7;i++){ float k=float(i), g=exp(-k*k/14.); s+=(v(vUv+d*k)+v(vUv-d*k))*g; w+=2.*g; }
+    gl_FragColor=vec4(s/w,0.,0.,1.); }`});
+const escenaBlur=new THREE.Scene(),mBlur=new THREE.Mesh(tri,matBlur);mBlur.frustumCulled=false;escenaBlur.add(mBlur);
+
+const uL={uCampo:{value:rtCampo.texture},uSuave:{value:rtB.texture},uTx:{value:new THREE.Vector2()},uLiquido:{value:col.liquido},uBrillo:{value:col.brillo},uLuz:{value:col.luz},uTime:uP.uTime,uAsp:{value:1},uMezcla:{value:.55},uUmbral:{value:.27}};
+const superficie=new THREE.Mesh(tri,new THREE.ShaderMaterial({uniforms:uL,vertexShader:vsTri,transparent:true,depthTest:false,depthWrite:false,
+  fragmentShader:`
+  varying vec2 vUv; uniform sampler2D uCampo,uSuave; uniform float uMezcla,uUmbral; uniform vec2 uTx; uniform vec3 uLiquido,uBrillo,uLuz; uniform float uTime,uAsp;
+  void main(){
+    float f=texture2D(uCampo,vUv).r;
+    float h=texture2D(uSuave,vUv).r;
+    float v=mix(1.-exp(-f*.75),h,uMezcla);
+    float aa=clamp(fwidth(v)*.8,.008,.1);
+    float m=smoothstep(uUmbral-aa,uUmbral+aa,v);
+    float sombra=smoothstep(.04,.6,texture2D(uSuave,vUv+vec2(-.004*uAsp,.02)).r)*.3*(1.-m);
+    float a=m+sombra*(1.-m);
+    if(a<.004) discard;
+    float hl=texture2D(uSuave,vUv-vec2(uTx.x,0.)).r, hr=texture2D(uSuave,vUv+vec2(uTx.x,0.)).r;
+    float hd=texture2D(uSuave,vUv-vec2(0.,uTx.y)).r, hu=texture2D(uSuave,vUv+vec2(0.,uTx.y)).r;
+    vec2 g=vec2(smoothstep(0.,.86,hl)-smoothstep(0.,.86,hr), smoothstep(0.,.86,hd)-smoothstep(0.,.86,hu))*.8;
+    vec2 q=vUv*vec2(uAsp,1.);
+    g+=vec2(sin(q.y*38.+uTime*1.6+sin(q.x*17.)*2.), sin(q.x*31.-uTime*1.3+sin(q.y*23.)*2.))*.010;
+    vec3 n=normalize(vec3(g*3.4,.42));
+    vec3 H=normalize(vec3(-.45,.72,.75));
+    float dif=max(dot(n,normalize(vec3(-.4,.8,.5))),0.);
+    float borde=1.-smoothstep(.45,.93,h);
+    vec3 c=mix(uLiquido,uLuz,clamp(borde*.9+.12,0.,1.));
+    c=mix(c,uLiquido,dif*.15);
+    float rebote=pow(max(dot(n,normalize(vec3(.55,-.75,.38))),0.),3.);
+    c=mix(c,uBrillo,rebote*.55);
+    c+=uBrillo*.16*smoothstep(.55,1.,dif)*(1.-borde*.5);
+    float sp=pow(max(dot(n,H),0.),38.);
+    c=mix(c,vec3(1.),clamp(smoothstep(.22,.55,sp)*.95+sp*.25,0.,1.));
+    float sp2=pow(max(dot(n,normalize(vec3(.7,.35,.62))),0.),70.);
+    c=mix(c,vec3(1.),smoothstep(.3,.6,sp2)*.55);
+    float filo=1.-smoothstep(uUmbral,uUmbral+.23,v);
+    c=mix(c,uLiquido*.72,filo*.45);
+    gl_FragColor=vec4(c*m/a,a);
+  }`}));
+superficie.frustumCulled=false;superficie.renderOrder=-10;escena.add(superficie);
+const base=superficie.material;
+const delante=new THREE.Mesh(tri,new THREE.ShaderMaterial({vertexShader:base.vertexShader,fragmentShader:base.fragmentShader,transparent:true,depthTest:false,depthWrite:false,
+  uniforms:{...uL,uCampo:{value:rtF.texture},uSuave:{value:rtFB.texture}}}));
+delante.frustumCulled=false;delante.renderOrder=7;escena.add(delante);
+
+/* =================== 2. LA BOTELLA =================== */
+const botella=new THREE.Group();escena.add(botella);
+const vsNormal=`varying vec3 vN,vV,vL; varying vec2 vUv;
+  void main(){ vUv=uv; vL=position; vec4 mv=modelViewMatrix*vec4(position,1.); vV=-mv.xyz; vN=normalize(normalMatrix*normal); gl_Position=projectionMatrix*mv; }`;
+
+/* líquido dentro del vidrio */
+const uI={uNivel:{value:NIVEL0},uLiquido:{value:col.liquido},uBrillo:{value:col.brillo},uLuz:{value:col.luz},uTime:uP.uTime,uOla:{value:.04},uOnda:{value:0}};
+const perfilLiq=[[-2.02,0]];
+for(let y=-2.02;y<NIVEL1+.02;y+=.06)perfilLiq.push([y,R(y)*.925]);
+perfilLiq.push([NIVEL1+.04,R(NIVEL1)*.925]);
+const liquido=new THREE.Mesh(torno(perfilLiq,72),new THREE.ShaderMaterial({uniforms:uI,side:THREE.DoubleSide,transparent:true,vertexShader:vsNormal,
+  fragmentShader:`
+  varying vec3 vN,vV,vL; uniform float uNivel,uTime,uOla,uOnda; uniform vec3 uLiquido,uBrillo,uLuz;
+  void main(){
+    float niv=uNivel+uOla*(sin(vL.x*5.+uTime*5.)+sin(vL.z*6.-uTime*4.))*.5+uOnda*(sin(atan(vL.z,vL.x)*3.+uTime*6.)+.45*sin(atan(vL.z,vL.x)*5.-uTime*9.));
+    if(vL.y>niv) discard;
+    vec3 n=normalize(vN); if(!gl_FrontFacing) n=-n;
+    float ndv=clamp(abs(dot(n,normalize(vV))),0.,1.);
+    vec3 c;
+    float llena=min(1.,uOnda*7.); /* mientras se llena, sin tapa plana ni raya de espuma */
+    if(!gl_FrontFacing){ c=mix(mix(uLuz,uBrillo,.45),mix(uLiquido,uLuz,.55),llena); }
+    else{
+      float bajo=smoothstep(.9,-2.1,vL.y);
+      c=mix(uLiquido,uLuz,smoothstep(.15,.95,ndv)*(.34+.5*bajo));
+      c=mix(c,uLiquido*.6,smoothstep(.55,.08,ndv));
+      c=mix(c,uBrillo,pow(max(dot(n,normalize(vec3(.65,-.45,.6))),0.),6.)*.45);
+      c+=uLuz*.16*sin(vL.y*7.+sin(vL.x*4.+uTime)*2.+uTime*.8)*ndv;
+      c=mix(c,uBrillo,smoothstep(.11,.0,abs(n.x-.72))*.5);
+      c=mix(c,vec3(1.),smoothstep(.07,.02,abs(n.x+.60))*.42);
+      float espuma=smoothstep(niv-.085,niv-.02,vL.y);
+      c=mix(c,mix(uBrillo,vec3(1.),.55),espuma*(.9-.6*llena));
+    }
+    gl_FragColor=vec4(c,1.);
+  }`}));
+liquido.renderOrder=1;botella.add(liquido);
+
+/* burbujas dentro */
+function geoRand(n,gen){const a=new Float32Array(n*4);for(let i=0;i<n;i++)a.set(gen(i),i*4);const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(n*3),3));g.setAttribute('a',new THREE.BufferAttribute(a,4));return g}
+const fsAnillo=`uniform float uOp; varying float vA;
+  void main(){ vec2 c=gl_PointCoord*2.-1.; float r=length(c); if(r>1.) discard;
+    float an=smoothstep(.62,.82,r)*(1.-smoothstep(.86,1.,r));
+    float luz=smoothstep(.26,.05,length(c-vec2(-.34,-.34)));
+    gl_FragColor=vec4(vec3(1.),(an*.85+luz+.07)*vA*uOp); }`;
+const uPx={value:1000};
+const uB={uNivel:uI.uNivel,uTime:uP.uTime,uOp:{value:1},uPx,uEsc:uP.uEsc};
+const perfilR=`float R(float y){ if(y<.42) return .80; if(y<1.45) return mix(.80,.34,smoothstep(.42,1.45,y)); return .30; }`;
+const burbujas=new THREE.Points(geoRand(movil?100:240,()=>[azar(),azar(),azar(),azar()]),new THREE.ShaderMaterial({uniforms:uB,transparent:true,depthTest:false,depthWrite:false,
+  vertexShader:`attribute vec4 a; uniform float uNivel,uTime,uPx,uEsc; varying float vA; ${perfilR}
+  void main(){
+    float v=.18+a.z*.42; float y=-1.98+mod(a.y*3.4+uTime*v,3.4);
+    float an=a.x*6.2832+sin(uTime*2.+a.w*20.)*.12; float r=R(y)*(.15+.73*sqrt(a.w));
+    vec3 p=vec3(cos(an)*r, y, sin(an)*r);
+    vA=step(y,uNivel-.08)*smoothstep(-1.98,-1.7,y)*(.3+.6*a.z);
+    vec4 mv=modelViewMatrix*vec4(p,1.); gl_Position=projectionMatrix*mv;
+    gl_PointSize=(.025+.07*a.z*a.z)*uEsc*uPx/-mv.z;
+  }`,fragmentShader:fsAnillo}));
+burbujas.frustumCulled=false;burbujas.renderOrder=2;botella.add(burbujas);
+
+/* etiqueta */
+const lienzo=document.createElement('canvas');lienzo.width=2048;lienzo.height=500;
+const texEt=new THREE.CanvasTexture(lienzo);texEt.anisotropy=8;
+const uE={map:{value:texEt},uOp:{value:0}};
+const etiqueta=new THREE.Mesh(new THREE.CylinderGeometry(.815,.815,1.25,96,1,true,-Math.PI,TAU),new THREE.ShaderMaterial({uniforms:uE,transparent:true,vertexShader:vsNormal,
+  fragmentShader:`varying vec3 vN,vV,vL; varying vec2 vUv; uniform sampler2D map; uniform float uOp;
+  void main(){ vec3 n=normalize(vN); float ndv=clamp(dot(n,normalize(vV)),0.,1.);
+    vec3 c=texture2D(map,vUv).rgb; c*=.55+.47*smoothstep(0.,.8,ndv);
+    c=mix(c,vec3(1.),smoothstep(.10,.0,abs(n.x+.62))*.42+smoothstep(.2,0.,abs(n.x-.7))*.12);
+    gl_FragColor=vec4(c,uOp); }`}));
+etiqueta.position.y=-.34;etiqueta.renderOrder=3;botella.add(etiqueta);
+const trazoLogo=new Path2D(P.LOGO);
+function logoEn(g,cx,y,ancho,color,acento){
+  const k=ancho/418;g.save();g.translate(cx-ancho/2,y);g.scale(k,k);g.translate(0,48);g.fillStyle=color;g.fill(trazoLogo,'evenodd');
+  g.fillStyle=acento;for(const [x,yy,r] of [[364,-10,6.5],[378,-27,4.8],[364,-41,3.6]]){g.beginPath();g.arc(x,yy,r,0,TAU);g.fill()}g.restore();
+}
+const fichas={};const ficha=n=>fichas[n]||(fichas[n]=P.fichaIng(n,256));
+function pintarEtiqueta(i){
+  const S=P.SABORES[i],g=lienzo.getContext('2d'),W=2048,H=500;
+  const tono=['#4A137F','#D94B00','#B30D2B','#0C6B45'][i],tono2=['#B94BE8','#FFB800','#FF5479','#A6DD2E'][i];
+  g.fillStyle='#FFF3DC';g.fillRect(0,0,W,H);
+  /* ola de gaseosa abajo y arriba */
+  const ola=(y0,amp,fase,color,arriba)=>{g.fillStyle=color;g.beginPath();g.moveTo(0,arriba?0:H);for(let x=0;x<=W;x+=8){g.lineTo(x,y0+Math.sin(x/W*TAU*7+fase)*amp+Math.sin(x/W*TAU*17+fase*2)*amp*.35)}g.lineTo(W,arriba?0:H);g.fill()};
+  ola(352,20,1,tono2,false);ola(384,18,3.2,tono,false);ola(34,9,.4,tono,true);
+  const cx=W/2;
+  logoEn(g,cx,48,430,tono,tono2);
+  g.textAlign='center';g.textBaseline='alphabetic';
+  const n=S.n.toUpperCase();let px=60;g.font=`900 ${px}px Unbounded, sans-serif`;
+  const w=g.measureText(n).width;if(w>530){px*=530/w;g.font=`900 ${px}px Unbounded, sans-serif`}
+  g.fillStyle='#1d0b12';g.fillText(n,cx,288);
+  g.font="700 27px 'Instrument Sans', sans-serif";g.fillStyle=tono;g.fillText('G A S E O S A   D E   A L T U R A',cx,332);
+  g.fillStyle='#FFF3DC';g.font="700 30px Unbounded, sans-serif";g.fillText('300 ml',cx,458);
+  /* costados: ingredientes */
+  S.ing.forEach((nom,k)=>{
+    const xs=[cx-440,cx+440,cx-600][k],ys=[205,215,300][k],s=[190,190,140][k];
+    g.save();g.translate(xs,ys);g.rotate([-.25,.25,.5][k]);g.drawImage(ficha(nom),-s/2,-s/2,s,s);g.restore();
+  });
+  /* reverso */
+  for(const x of [0,W]){logoEn(g,x,110,300,tono,tono2);g.fillStyle='#1d0b12';g.font="600 30px 'Instrument Sans', sans-serif";g.fillText('Burbujas con sabor a Perú',x,292);g.font="500 24px 'Instrument Sans', sans-serif";g.fillText(S.notas.join(' · '),x,330)}
+  g.strokeStyle=tono;g.lineWidth=8;g.strokeRect(-10,6,W+20,H-12);
+  texEt.needsUpdate=true;
+}
+
+/* gotitas de frío sobre el vidrio */
+const uG={uTime:uP.uTime,uPx,uEsc:uP.uEsc,uOp:{value:0}};
+const frio=new THREE.Points(geoRand(movil?150:380,()=>{const y=-1.9+azar()*3.0;return [(azar()-.5)*3.6,y,azar(),azar()]}),new THREE.ShaderMaterial({uniforms:uG,transparent:true,depthWrite:false,
+  vertexShader:`attribute vec4 a; uniform float uTime,uPx,uEsc; varying float vA; ${perfilR}
+  void main(){
+    float y=a.y; float baja=step(.93,a.w); float c=fract(uTime*.09+a.z*3.);
+    y-=baja*c*c*.7;
+    float r=R(y)+.008; if(y>-.98&&y<.30) r=.822;
+    vec3 n=vec3(sin(a.x),0.,cos(a.x)); vec3 p=vec3(n.x*r,y,n.z*r);
+    vec4 mv=modelViewMatrix*vec4(p,1.); gl_Position=projectionMatrix*mv;
+    float cara=dot(normalize(normalMatrix*n),normalize(-mv.xyz));
+    vA=smoothstep(0.,.35,cara)*(1.-baja*smoothstep(.8,1.,c));
+    gl_PointSize=(.016+.052*a.z*a.z*a.z+baja*.02)*uEsc*uPx/-mv.z;
+  }`,
+  fragmentShader:`uniform float uOp; varying float vA;
+  void main(){ vec2 c=gl_PointCoord*2.-1.; float r=length(c); if(r>1.) discard;
+    float borde=smoothstep(1.,.75,r);
+    float luz=smoothstep(.34,.08,length(c-vec2(-.32,-.36)));
+    float refr=smoothstep(-.1,.85,c.y)*smoothstep(1.,.6,r);
+    float osc=smoothstep(.45,.95,r)*smoothstep(.3,-.8,c.y);
+    vec3 col=mix(vec3(1.),vec3(.05,0.,.08),osc*(1.-luz));
+    gl_FragColor=vec4(col,(.10+osc*.34+refr*.5+luz)*borde*vA*uOp); }`}));
+frio.frustumCulled=false;frio.renderOrder=5;botella.add(frio);
+
+/* vidrio */
+const uV={uOp:{value:0},uLiquido:{value:col.liquido},uBrillo:{value:col.brillo}};
+const matVidrio=new THREE.ShaderMaterial({uniforms:uV,transparent:true,depthWrite:false,vertexShader:vsNormal,
+  fragmentShader:`varying vec3 vN,vV,vL; uniform float uOp; uniform vec3 uLiquido,uBrillo;
+  void main(){
+    vec3 n=normalize(vN); float ndv=clamp(abs(dot(n,normalize(vV))),0.,1.); float fr=1.-ndv;
+    float a=.035+pow(fr,2.6)*.62;
+    vec3 c=mix(vec3(1.),uBrillo,.25);
+    float canto=smoothstep(.70,.93,fr);
+    c=mix(c,uLiquido*.8,canto*.75); a=max(a,canto*.72);
+    float linea=smoothstep(.90,.97,fr); c=mix(c,vec3(1.),linea*.8); a=max(a,linea*.85);
+    float y=vL.y;
+    float alto=smoothstep(-2.0,-1.7,y)*(1.-smoothstep(1.9,2.1,y));
+    float s1=smoothstep(.085,.035,abs(n.x+.66))*alto, s2=smoothstep(.022,.006,abs(n.x+.48))*alto, s3=smoothstep(.14,.0,abs(n.x-.74))*alto;
+    float s=s1*.8+s2*.5+s3*.22;
+    c=mix(c,vec3(1.),clamp(s,0.,1.)); a=max(a,s);
+    float aro=smoothstep(.014,.0,abs(y+1.86))+smoothstep(.012,.0,abs(y+1.75))*.5+smoothstep(.012,.0,abs(y-.47))*.55+smoothstep(.014,.0,abs(y-2.02));
+    c=mix(c,vec3(1.),clamp(aro,0.,1.)*.8); a=max(a,aro*.55);
+    if(y<-1.97){a=max(a,.38); c=mix(uLiquido,uBrillo,.55);}
+    gl_FragColor=vec4(c,a*uOp);
+  }`});
+const vidrio=new THREE.Mesh(torno(PERFIL,96),matVidrio);vidrio.renderOrder=4;botella.add(vidrio);
+const collar=new THREE.Mesh(new THREE.TorusGeometry(.318,.032,12,64),matVidrio);collar.rotation.x=Math.PI/2;collar.position.y=1.88;collar.renderOrder=4;botella.add(collar);
+
+/* chapa */
+const lienzoCh=document.createElement('canvas');lienzoCh.width=lienzoCh.height=256;const texCh=new THREE.CanvasTexture(lienzoCh);
+const uC={uCol:{value:col.brillo},uOp:{value:0},map:{value:texCh},uTapa:{value:0}};
+const matChapa=tapa=>new THREE.ShaderMaterial({uniforms:{uCol:uC.uCol,uOp:uC.uOp,map:uC.map,uTapa:{value:tapa}},transparent:true,side:THREE.DoubleSide,vertexShader:vsNormal,
+  fragmentShader:`varying vec3 vN,vV,vL; varying vec2 vUv; uniform vec3 uCol; uniform float uOp,uTapa; uniform sampler2D map;
+  void main(){ vec3 n=normalize(vN); if(!gl_FrontFacing)n=-n;
+    float dif=max(dot(n,normalize(vec3(-.45,.6,.65))),0.);
+    vec3 base=uTapa>.5?texture2D(map,vUv).rgb:uCol;
+    vec3 c=base*(.42+.68*dif);
+    c=mix(c,vec3(1.),smoothstep(.2,.0,abs(n.x+.5))*.55+pow(dif,30.)*.7+smoothstep(.1,0.,abs(n.x-.8))*.35);
+    gl_FragColor=vec4(c,uOp); }`});
+const chapa=new THREE.Group();escena.add(chapa);
+{const g=new THREE.CylinderGeometry(.35,.385,.19,168,3,true);const p=g.attributes.position;
+ for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i),y=p.getY(i),a=Math.atan2(x,z),k=sm(.05,-.095,y);const f=1+k*.085*Math.cos(a*21);p.setXYZ(i,x*f,y,z*f)}
+ g.computeVertexNormals();const falda=new THREE.Mesh(g,matChapa(0));falda.renderOrder=6;
+ const t=new THREE.Mesh(new THREE.SphereGeometry(1.1,64,12,0,TAU,0,Math.asin(.35/1.1)),matChapa(0));t.position.y=.095-1.1*Math.cos(Math.asin(.35/1.1));t.renderOrder=6;
+ const d=new THREE.Mesh(new THREE.CircleGeometry(.29,48),matChapa(1));d.rotation.x=-Math.PI/2+.0;d.position.y=.158;d.renderOrder=6;
+ chapa.add(falda,t,d)}
+function pintarChapa(i){const g=lienzoCh.getContext('2d'),c=P.SABORES[i].c;g.fillStyle=c.brillo;g.fillRect(0,0,256,256);g.fillStyle=c.liquido;g.beginPath();g.moveTo(48,196);g.lineTo(110,66);g.lineTo(146,66);g.lineTo(208,196);g.lineTo(162,196);g.lineTo(128,118);g.lineTo(94,196);g.fill();texCh.needsUpdate=true}
+
+/* sombra al pie */
+const sombra=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');const r=g.createRadialGradient(64,64,0,64,64,64);r.addColorStop(0,'rgba(10,0,15,.55)');r.addColorStop(.55,'rgba(10,0,15,.22)');r.addColorStop(1,'rgba(10,0,15,0)');g.fillStyle=r;g.fillRect(0,0,128,128);
+  const m=new THREE.Mesh(new THREE.PlaneGeometry(3.6,.62),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false,depthTest:false}));m.renderOrder=-5;escena.add(m);return m})();
+
+/* =================== 3. LO QUE FLOTA =================== */
+const texIng={};const tIng=n=>{if(!texIng[n]){const t=new THREE.CanvasTexture(ficha(n));t.anisotropy=4;texIng[n]=t}return texIng[n]};
+const FLOTAN=[ /* x, y, z, tamaño, ingrediente, giro */
+  [-1.55,1.28,-.7,1.06,0,-.3],[1.52,.62,.7,.92,1,.35],[-1.42,-1.05,.9,.82,2,.15],[1.5,-1.3,-.9,.92,0,.55],[1.18,1.95,-1.3,.7,2,-.5],[-1.05,2.3,-1.6,.52,1,.7]];
+const flotantes=FLOTAN.map(([x,y,z,s,k,r],i)=>{
+  const m=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({transparent:true,depthWrite:false,alphaTest:.02}));
+  m.renderOrder=z<0?.5:8;m.userData={x,y,z,s,k,r,f:i*1.7,pop:{v:1}};escena.add(m);return m});
+function ponerIngredientes(i){flotantes.forEach(m=>{m.material.map=tIng(P.SABORES[i].ing[m.userData.k]);m.material.needsUpdate=true})}
+
+/* burbujas en toda la pantalla y anillo al cambiar de sabor */
+const uLl={uTime:uP.uTime,uOp:{value:1},uPx,uAncho:{value:10},uAlto:uP.uAlto,uMas:{value:0}};
+const lluvia=new THREE.Points(geoRand(movil?150:400,()=>[azar(),azar(),azar(),azar()]),new THREE.ShaderMaterial({uniforms:uLl,transparent:true,depthWrite:false,depthTest:false,
+  vertexShader:`attribute vec4 a; uniform float uTime,uPx,uAncho,uAlto,uMas; varying float vA;
+  void main(){ float v=.14+a.z*.5+uMas*a.w*.5; float y=mod(a.y*uAlto*1.2+uTime*v,uAlto*1.2)-uAlto*.6;
+    vec3 p=vec3((a.x-.5)*uAncho+sin(uTime*1.4+a.w*30.)*.09, y, (a.w-.5)*2.);
+    vA=max(step(.93,a.w)*.5, uMas*(.18+.55*a.z)*step(.35,a.w));
+    vec4 mv=modelViewMatrix*vec4(p,1.); gl_Position=projectionMatrix*mv;
+    gl_PointSize=(.025+.17*pow(a.z,4.)+uMas*.012)*uPx/-mv.z; }`,fragmentShader:fsAnillo}));
+lluvia.frustumCulled=false;lluvia.renderOrder=9;escena.add(lluvia);
+const uA={uT:{value:1},uPx,uOp:{value:1},uC:{value:new THREE.Vector3()},uEsc:uP.uEsc};
+const anillo=new THREE.Points(geoRand(110,()=>[azar(),azar(),azar(),azar()]),new THREE.ShaderMaterial({uniforms:uA,transparent:true,depthWrite:false,depthTest:false,
+  vertexShader:`attribute vec4 a; uniform float uT,uPx,uEsc; uniform vec3 uC; varying float vA;
+  void main(){ float an=a.x*6.2832; float r=(.6+uT*(1.7+a.y*1.1))*uEsc;
+    vec3 p=uC+vec3(cos(an)*r, sin(an)*r*(.55+a.w*.3)+uT*uT*(a.z)*uEsc, sin(an*3.)*.3);
+    vA=(1.-uT)*step(.001,uT);
+    vec4 mv=modelViewMatrix*vec4(p,1.); gl_Position=projectionMatrix*mv;
+    gl_PointSize=(.05+.2*a.z*a.z)*uEsc*(1.-uT*.4)*uPx/-mv.z; }`,fragmentShader:fsAnillo}));
+anillo.frustumCulled=false;anillo.renderOrder=10;escena.add(anillo);
+
+/* =================== 4. «¡SALUD!» =================== */
+function muestrearPalabra(){
+  const c=document.createElement('canvas');c.width=1600;c.height=420;const g=c.getContext('2d',{willReadFrequently:true});
+  g.textAlign='center';g.textBaseline='middle';
+  if('letterSpacing' in g)g.letterSpacing='16px';
+  const chico=P.angosto(),peso=chico?700:900; /* en celular, letra más abierta: el líquido la engorda */
+  if(chico&&'letterSpacing' in g)g.letterSpacing='30px';
+  let px=230;g.font=`${peso} ${px}px Unbounded, sans-serif`;const w=g.measureText('¡SALUD!').width;if(w>1500){px*=1500/w;g.font=`${peso} ${px}px Unbounded, sans-serif`}
+  g.fillText('¡SALUD!',800,210);
+  const d=g.getImageData(0,0,1600,420).data,pts=[];let x0=1e9,x1=0,y0=1e9,y1=0;
+  for(let y=0;y<420;y+=2)for(let x=0;x<1600;x+=2)if(d[(y*1600+x)*4+3]>128){pts.push([x,y]);x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
+  if(!pts.length)return;
+  const bajos=[];for(let x=x0+14;x<x1;x+=6){for(let y=y1;y>y0+(y1-y0)*.7;y-=2)if(d[(y*1600+(x&~1))*4+3]>128){bajos.push([x,y]);break}}
+  const gotas=[];for(let i=0;i<(chico?4:13)&&bajos.length;i++)gotas.push(bajos.splice((azar()*bajos.length)|0,1)[0]);
+  const anc=x1-x0,my=(y0+y1)/2,mx=(x0+x1)/2;
+  altoLetra=(y1-y0)/anc;
+  for(let i=0;i<N;i++){
+    let p,goteo=0;
+    if(gotas.length&&azar()<(chico?.008:.028)){const q=gotas[i%gotas.length],a=azar()*TAU,r=Math.sqrt(azar())*(chico?17:13);p=[q[0]+Math.cos(a)*r,q[1]+Math.sin(a)*r-4];goteo=1}
+    else p=pts[(((i*.6180339887)%1)*pts.length)|0];
+    aWord.set([(p[0]+azar()*2-1-mx)/anc,-(p[1]+azar()*2-1-my)/anc,goteo],i*3);
+  }
+  geoP.attributes.aWord.needsUpdate=true;
+}
+
+/* =================== 5. DISPOSICIÓN Y ESTADO =================== */
+const S={form:calma?1:0,splash:calma?1:0,finaleFijo:null,disolver:0,anillo:0,ola:0};
+let VW=1,VH=1,ANCHO=10,secciones=[],sucio=true,topeCierre=600,altoLetra=.17;
+const wx=fx=>(fx-.5)*ANCHO, wy=fy=>(.5-fy)*ALTO;
+const ids=['inicio','sabores','packs','salud'];
+function medir(){
+  VW=$('gl').clientWidth||innerWidth;VH=$('gl').clientHeight||innerHeight;
+  render.setSize(VW,VH,false);cam.aspect=VW/VH;cam.updateProjectionMatrix();ANCHO=ALTO*cam.aspect;
+  const pr=render.getPixelRatio(),k=movil?.62*pr:Math.max(.8,.5*pr);
+  const rw=Math.max(2,Math.round(VW*k)),rh=Math.max(2,Math.round(VH*k));
+  rtCampo.setSize(rw,rh);rtF.setSize(rw,rh);rtA.setSize(rw>>1,rh>>1);rtB.setSize(rw>>1,rh>>1);rtFB.setSize(rw>>1,rh>>1);
+  uL.uTx.value.set(5.6/VW,5.6/VH);uL.uAsp.value=VH/VW;
+  uP.uPx.value=rh*DIST/ALTO;uPx.value=VH*pr*DIST/ALTO;uP.uAlto.value=ALTO;uLl.uAncho.value=ANCHO;
+  const angosto=P.angosto();
+  uP.uTam.value.set(angosto?.105:.14,angosto?.085:.115,angosto?.075:.11,angosto?.064:.108);
+  const vis=innerHeight;
+  secciones=ids.map(id=>{
+    const s=$(id),base=id==='salud'?s.firstElementChild:s,rb=base.getBoundingClientRect(),sl=base.querySelector('[data-quieta]')||base.querySelector('#slot'+(ids.indexOf(id)+1));
+    const o={top:s.offsetTop,alto:s.offsetHeight,fx:.5,cy:vis*.5,h:vis*.6};
+    if(sl){const r=sl.getBoundingClientRect();o.fx=(r.left+r.width/2)/VW;o.cy=r.top-rb.top+r.height/2;o.h=r.height}
+    return o});
+  {const c=document.querySelector('.cierre').getBoundingClientRect(),h=document.querySelector('.pegado').getBoundingClientRect();topeCierre=c.top-h.top}
+  /* dónde se escribe la palabra */
+  uP.uPalabra.value.set(0,wy(angosto?.40:VH<=500?.45:.40),ANCHO*(angosto?.84:.86),angosto?2.3:1.3);
+  uP.uGoteo.value=angosto?.028:.05;
+  sucio=true;
+}
+const BH=4.4;
+function pose(i,y){ /* pose de reposo de cada sección */
+  const s=secciones[i],angosto=P.angosto(),vis=innerHeight;
+  let fy=s.cy/VH,fx=s.fx,h=s.h,giro=0,esPacks=0;
+  if(i===2){ esPacks=1;
+    if(angosto)fy=(s.top+s.cy-y)/VH;
+    else{fx=.88;fy=.58*vis/VH;h=vis*.5}
+  }
+  if(i===3){fx=.5;fy=(angosto?.49:.52)*vis/VH;h=vis*(angosto?.3:.44)}
+  const e=Math.min(h/VH*ALTO/BH, ANCHO*(angosto?.6:.26)/1.63);
+  return {x:wx(fx),y:wy(fy)-.07*e,e,packs:esPacks,cual:i};
+}
+const mezcla=(a,b,t)=>({x:lerp(a.x,b.x,t),y:lerp(a.y,b.y,t),e:lerp(a.e,b.e,t),packs:lerp(a.packs,b.packs,t),cual:lerp(a.cual,b.cual,t)});
+function poseScroll(y){
+  const vis=innerHeight,s=secciones;
+  if(y<s[1].top)return mezcla(pose(0,y),pose(1,y),sm(0,1,y/s[1].top));
+  if(y<s[2].top){ /* en PC se aparta y se achica antes de que suban las tarjetas */
+    const t=(y-s[1].top)/(s[2].top-s[1].top),a=pose(1,y),b=pose(2,y),m=mezcla(a,b,sm(0,1,t));
+    if(!P.angosto()){const q=sm(0,.5,t);m.x=lerp(a.x,b.x,q);m.e=lerp(a.e,b.e,q)}
+    return m;
+  }
+  const ini=s[3].top-vis;
+  if(y<ini)return pose(2,y);
+  return mezcla(pose(2,y),pose(3,y),sm(0,1,(y-ini)/vis));
+}
+const progreso4=y=>Math.min(1,Math.max(0,(y-secciones[3].top)/Math.max(1,secciones[3].alto-innerHeight)));
+
+/* puntero */
+const raton={x:0,y:0,sx:0,sy:0,px:99,py:99,hay:false,t:0};
+addEventListener('pointermove',e=>{raton.x=e.clientX/innerWidth*2-1;raton.y=e.clientY/innerHeight*2-1;raton.px=wx(e.clientX/VW);raton.py=wy(e.clientY/VH);raton.hay=true;raton.t=performance.now();
+  if(e.pointerType==='mouse')document.body.style.cursor=!e.target.closest('a,button')&&sobreBotella(e.clientX,e.clientY)&&uP.uFinale.value<.05?'pointer':''},{passive:true});
+document.addEventListener('pointerleave',()=>{raton.hay=false;raton.x=raton.y=0});
+let ultima=null;
+function sobreBotella(cx,cy){if(!ultima)return false;const ux=wx(cx/VW),uy=wy(cy/VH);return Math.abs(ux-ultima.x)<.9*ultima.e&&Math.abs(uy-ultima.y)<2.3*ultima.e}
+addEventListener('click',e=>{
+  if(e.target.closest('a,button,input,label,.tarjeta'))return;
+  if(uP.uFinale.value>.9){const uy=wy(e.clientY/VH),w=uP.uPalabra.value;if(Math.abs(uy-w.y)<w.z*.12*w.w)gsap.timeline().to(S,{disolver:1,duration:.55,ease:'power2.out'}).to(S,{disolver:0,duration:1.1,ease:'elastic.out(1,.55)'});return}
+  if(sobreBotella(e.clientX,e.clientY))derramar();
+});
+$('derramar').addEventListener('click',()=>derramar());
+
+/* ---- animaciones ---- */
+let linea=null;
+const parar=()=>{if(linea){linea.kill();linea=null}P.pendiente=false};
+function derramar(){
+  if(calma){return}
+  if(P.pendiente){P.aplicar(P.destino);aplicar3d(P.destino,false)}
+  parar();
+  linea=gsap.timeline()
+    .to(S,{form:0,duration:1.15,ease:'power2.inOut'})
+    .to(S,{form:1,duration:2.7,ease:'sine.inOut'},'+=.6');
+}
+function aplicar3d(i,ya){
+  fijarColor(i,ya);pintarEtiqueta(i);pintarChapa(i);ponerIngredientes(i);sucio=true;
+}
+function cambiar(i){
+  if(linea){linea.kill();linea=null}
+  P.pendiente=true;
+  const listo=()=>{P.pendiente=false;P.aplicar(i);aplicar3d(i,calma);flotantes.forEach((m,k)=>{if(calma)return;m.userData.pop.v=0;gsap.to(m.userData.pop,{v:1,duration:.9,delay:.15+k*.06,ease:'back.out(2.4)'})})};
+  if(calma){listo();S.form=1;return}
+  linea=gsap.timeline()
+    .to(S,{form:.25,duration:.45,ease:'power2.in'})
+    .add(listo)
+    .add(()=>{S.anillo=0;gsap.fromTo(S,{anillo:.001},{anillo:1,duration:1.25,ease:'power2.out'})},'+=.05')
+    .fromTo(S,{ola:.22},{ola:0,duration:1.6,ease:'power2.out',immediateRender:false},'>')
+    .to(S,{form:1,duration:1.15,ease:'power3.out'},'<-.02');
+}
+P.gl={cambiar,derramar};
+
+/* =================== 6. CUADRO =================== */
+let antes=performance.now(),tiempo=0,pos=null,fin=0,yPrev=-1,fijoY=null;
+function cuadro(ahora){
+  const dt=Math.min(.05,Math.max(0,(ahora-antes)/1000));antes=ahora;
+  const y=scrollY;
+  if(calma){if(y===yPrev&&!sucio)return;}
+  else tiempo+=dt;
+  yPrev=y;sucio=false;
+  if(fijoY!==null&&Math.abs(y-fijoY)>2){fijoY=null;S.finaleFijo=null}
+
+  for(const k in col)col[k].lerp(colMeta[k],calma?1:1-Math.exp(-dt*11));
+
+  const meta=poseScroll(y);
+  const kk=calma?1:1-Math.exp(-dt*9);
+  if(!pos)pos=meta;else pos={x:lerp(pos.x,meta.x,kk),y:lerp(pos.y,meta.y,P.angosto()&&meta.packs>.5?1:kk),e:lerp(pos.e,meta.e,kk),packs:meta.packs,cual:meta.cual};
+  const p4=progreso4(y);
+  const metaFin=S.finaleFijo!==null?S.finaleFijo:calma?(p4>.15?1:0):sm(.02,.82,p4);
+  fin=S.finaleFijo!==null||calma?metaFin:lerp(fin,metaFin,1-Math.exp(-dt*8));
+  if(Math.abs(fin-metaFin)<.002)fin=metaFin;
+
+  const angosto=P.angosto();
+  raton.sx=lerp(raton.sx,raton.x,calma?0:1-Math.exp(-dt*5));raton.sy=lerp(raton.sy,raton.y,calma?0:1-Math.exp(-dt*5));
+  /* al final la botella vacía se hace a un lado, sin chapa */
+  const fuera=sm(.3,.74,fin);
+  let bx=pos.x,by=pos.y,e=pos.e,rz=-raton.sx*.11+Math.sin(tiempo*.9)*.018;
+  if(fuera>0){
+    const vis=innerHeight;
+    let tx=wx(.885),ty=wy(.73*vis/VH),te=vis*.34/VH*ALTO/BH;
+    if(angosto){ /* cabe justo en el hueco entre la palabra y el texto */
+      const w=uP.uPalabra.value,pie=(.5-(w.y-w.z*w.w*altoLetra*.5)/ALTO)*VH+14,hueco=Math.max(60,topeCierre-pie-8);
+      tx=wx(.74);ty=wy((pie+hueco*.5)/VH);te=Math.min(hueco*.98,vis*.22)/VH*ALTO/BH;
+    }
+    bx=lerp(bx,tx,fuera);by=lerp(by,ty,fuera);e=lerp(e,te,fuera);rz=lerp(rz,angosto?.52:.42,fuera);
+  }
+  const flota=calma?0:Math.sin(tiempo*1.25)*.025*e*sm(.9,1,S.form);
+  botella.position.set(bx,by+flota,0);botella.scale.setScalar(e);
+  botella.rotation.set(raton.sy*.07+.035, raton.sx*.38*(1-Math.min(1,pos.packs+fin*2)) + Math.sin(tiempo*(.55+.3*pos.packs))*lerp(.12,.21,pos.packs), rz);
+  botella.updateMatrixWorld();
+  ultima={x:bx,y:by,e};
+
+  /* derrame: en portada bajo el titular; en lo demás, al pie de la botella */
+  const hero=1-sm(0,.6,pos.cual);
+  const pie=by-2.12*e;
+  const vis=innerHeight;
+  if(angosto){
+    uP.uCharco.value.set(lerp(bx,0,hero),lerp(pie,wy(.545*vis/VH),hero),lerp(1.7*e,ANCHO*.42,hero),lerp(.28*e,.2,hero));
+    uP.uC0.value.set(wx(.13),wy(.47*vis/VH),0);uP.uC1.value.set(wx(.02),wy(.1*vis/VH),0);uP.uC2.value.set(wx(.86),wy(.2*vis/VH),0);uP.uC3.value.set(bx,pie+.1,0);
+    uP.uGrosor.value=.1;
+  }else{
+    uP.uCharco.value.set(lerp(bx,wx(.33),hero),lerp(pie,wy(.885*vis/VH),hero),lerp(2.0*e,ANCHO*.235,hero),lerp(.3*e,.42,hero));
+    uP.uC0.value.set(wx(.40),wy(.875*vis/VH),0);uP.uC1.value.set(wx(.515),wy(.19*vis/VH),-.2);uP.uC2.value.set(wx(.70),wy(-.02),.2);uP.uC3.value.set(bx,pie+.12,0);
+    uP.uGrosor.value=.19;
+  }
+  if(hero<.5){ /* fuera de portada el chorro se recoge en el charco */
+    const ch=uP.uCharco.value;uP.uC0.value.set(ch.x-ch.z*.8,ch.y,0);uP.uC1.value.set(ch.x-ch.z*.4,ch.y+.9*e,0);uP.uC2.value.set(ch.x+ch.z*.2,ch.y+1.1*e,0);uP.uC3.value.set(ch.x+ch.z*.5,ch.y,0);uP.uGrosor.value=.12*e;
+  }
+
+  const vidrioOp=sm(.8,.99,S.form);
+  uL.uMezcla.value=lerp(.55,angosto?.14:.34,sm(.5,.9,fin));
+  uL.uUmbral.value=lerp(.27,angosto?.28:.27,sm(.6,.95,fin));
+  uP.uModelo.value.copy(botella.matrixWorld);uP.uEje.value.set(bx,by,0);uP.uEsc.value=e;
+  uP.uForm.value=S.form;uP.uSplash.value=S.splash;uP.uFinale.value=fin;uP.uTime.value=tiempo;uP.uDisolver.value=S.disolver;
+  if(raton.hay&&!calma&&ahora-raton.t<2200)uP.uPuntero.value.set(raton.px,raton.py);else uP.uPuntero.value.set(99,99);
+  /* la boca queda donde estaba la botella antes de irse */
+  {const b=pose(3,y),eB=fin>.3?b.e:e,xB=fin>.3?b.x:bx,yB=fin>.3?b.y:by;uP.uBoca.value.set(xB,yB+2.3*eB,0)}
+
+  const llenado=Math.min(1,Math.max(0,(S.form-.55)/.4)),vaciado=Math.min(1,fin/.46);
+  const nivel=NIVEL0+(NIVEL1-NIVEL0)*llenado*(1-vaciado);
+  uP.uNivelY.value=by+nivel*e;
+  uI.uOnda.value=calma?0:.13*(1-sm(.9,1,S.form))+S.ola*.25;
+  uP.uRadioN.value=R(nivel)*.925;
+  uI.uNivel.value=nivel;uI.uOla.value=calma?0:.012+S.ola*.6+(1-sm(.9,1,S.form))*.12+vaciado*(1-vaciado)*.4;
+  liquido.visible=nivel>NIVEL0+.01;
+  uE.uOp.value=vidrioOp;etiqueta.visible=vidrioOp>.01;
+  uV.uOp.value=vidrioOp;vidrio.visible=collar.visible=vidrioOp>.01;
+  uG.uOp.value=sm(.92,1,S.form)*(1-sm(.5,.9,fin)*.4);frio.visible=uG.uOp.value>.01;
+  burbujas.visible=liquido.visible;
+
+  /* chapa: se asienta al final de la formación y sale volando */
+  const puesta=sm(.86,1,S.form),vuelo=Math.min(1,fin/.34),v=vuelo*vuelo*(3-2*vuelo);
+  const boca=new THREE.Vector3(0,2.17+(1-puesta)*.42,0).applyMatrix4(botella.matrixWorld);
+  if(vuelo>0){
+    const b=pose(3,y),sale=new THREE.Vector3(b.x,b.y+2.17*b.e,0);
+    const destino=angosto?new THREE.Vector3(wx(.84),wy(.3),1):new THREE.Vector3(wx(.905),wy(.2),1);
+    chapa.position.lerpVectors(sale,destino,v);chapa.position.y+=Math.sin(v*Math.PI)*1.6;
+    chapa.rotation.set(v*13+.55*v,v*5,-v*8.9);
+    if(v<.04)chapa.position.lerpVectors(boca,chapa.position,v/.04);
+  }else{chapa.position.copy(boca);chapa.quaternion.copy(botella.quaternion)}
+  chapa.scale.setScalar(e*(vuelo>0?lerp(pose(3,y).e/Math.max(e,.01),angosto?1:1.25,v):1));
+  uC.uOp.value=puesta*(angosto?1-sm(.55,.8,fin):1);chapa.visible=uC.uOp.value>.01;
+
+  sombra.position.set(bx,by-2.16*e,-.4);sombra.scale.setScalar(e);sombra.material.opacity=sm(.6,1,S.form)*(1-sm(.1,.4,fin));
+
+  const aparece=sm(.78,1,S.form)*(1-sm(0,.3,fin));
+  const estallido=sm(0,.35,fin);
+  flotantes.forEach((m,i)=>{
+    const u=m.userData,kx=(angosto?.76:1-.2*Math.max(0,1-Math.abs(pos.cual-1)))*(1-.24*pos.packs);
+    const esc=e*1.14*u.s*u.pop.v*aparece*(1-pos.packs*.38)*(angosto?.82:1);
+    m.visible=esc>.01;
+    m.position.set(bx+(u.x*kx*(1+estallido*1.8)-raton.sx*u.z*.14)*e+Math.cos(tiempo*.7+u.f)*.05*e,
+                   by+(u.y*(1+estallido)+Math.sin(tiempo*.95+u.f)*.11+raton.sy*u.z*.1)*e, u.z*e);
+    m.rotation.set(0,Math.sin(tiempo*.6+u.f)*.3,u.r+Math.sin(tiempo*.45+u.f*2)*.22);
+    m.scale.setScalar(esc);
+  });
+  uLl.uMas.value=sm(.18,.7,fin);
+  uA.uT.value=S.anillo>=1?0:S.anillo;uA.uC.value.set(bx,by,0);anillo.visible=uA.uT.value>0;
+  $('invita').style.opacity=sm(-innerHeight*.12,0,y-secciones[3].top)*(1-sm(0,.09,fin));
+
+  const campo=(capa,destino,suave)=>{
+    uP.uCapa.value=capa;render.setRenderTarget(destino);render.setClearColor(0,0);render.clear();render.render(escenaP,cam);
+    matBlur.uniforms.t.value=destino.texture;matBlur.uniforms.alt.value=1;const ab=1.05+fin*(P.angosto()?.15:.45);matBlur.uniforms.d.value.set(ab/rtA.width,0);
+    render.setRenderTarget(rtA);render.render(escenaBlur,cam);
+    matBlur.uniforms.t.value=rtA.texture;matBlur.uniforms.alt.value=0;matBlur.uniforms.d.value.set(0,ab/rtA.height);
+    render.setRenderTarget(suave);render.render(escenaBlur,cam);
+  };
+  campo(0,rtCampo,rtB);
+  delante.visible=S.form>.01&&S.form<.995&&fin<.01;
+  if(delante.visible)campo(1,rtF,rtFB);
+  render.setRenderTarget(null);render.render(escena,cam);
+}
+let rafId=0,visible=true;
+function bucle(t){cuadro(t);rafId=visible&&!document.hidden?requestAnimationFrame(bucle):0}
+function arrancar(){if(!rafId&&visible&&!document.hidden){antes=performance.now();sucio=true;rafId=requestAnimationFrame(bucle)}}
+document.addEventListener('visibilitychange',arrancar);
+new IntersectionObserver(en=>{visible=en[0].isIntersecting;arrancar()}).observe($('gl'));
+
+let tmo;addEventListener('resize',()=>{clearTimeout(tmo);medir();tmo=setTimeout(medir,250)});
+medir();aplicar3d(P.sabor,true);arrancar();
+new ResizeObserver(()=>medir()).observe(document.body);
+
+/* entrada: salpica, se derrama y se junta */
+if(!calma){
+  linea=gsap.timeline()
+    .to(S,{splash:1,duration:.55,ease:'power3.out'},0)
+    .to(S,{form:1,duration:2.8,ease:'sine.inOut'},.95);
+}
+Promise.all([document.fonts.load('900 100px Unbounded'),document.fonts.load("600 30px 'Instrument Sans'"),document.fonts.load('700 30px Unbounded')])
+  .catch(()=>{}).then(()=>document.fonts.ready).then(()=>{muestrearPalabra();pintarEtiqueta(P.sabor);sucio=true;medir()});
+
+/* ---- estados fijos para las capturas ---- */
+const quieto=()=>{parar();S.splash=1;S.disolver=0;S.anillo=0;S.ola=0;sucio=true};
+window.__demo={
+  derrame(){quieto();S.form=0},
+  botella(){quieto();S.form=1},
+  formar(p){quieto();S.form=p},
+  sabor(i){quieto();raiz.classList.add('al-instante');S.form=Math.max(S.form,0);P.aplicar(i);aplicar3d(i,true);flotantes.forEach(m=>m.userData.pop.v=1)},
+  final(p=1){quieto();S.form=1;raiz.classList.add('al-instante');medir();
+    const y=secciones[3].top+(secciones[3].alto-innerHeight)*(p>=1?1:p*.82);
+    if(P.lenis)P.lenis.scrollTo(y,{immediate:true,force:true});scrollTo(0,y);
+    fijoY=scrollY;S.finaleFijo=p;pos=null;fin=p},
+  estado:()=>({form:S.form,finale:fin,sabor:P.sabor})
+};
+</script>
+<div id="ah-demo" style="position:fixed;left:12px;bottom:12px;z-index:2147483000;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px;border-radius:999px;background:rgba(3,9,15,.9);border:1px solid rgba(44,245,200,.45);box-shadow:0 6px 24px -8px rgba(0,0,0,.6);font:500 12px/1.2 system-ui,sans-serif;color:#eefcf8;max-width:calc(100vw - 24px)"><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Concepto de web · Aurora Hub Perú</span><a href="https://www.aurorahubperu.com/#proyectos" style="flex:none;color:#03140f;background:linear-gradient(90deg,#2cf5c8,#7cf9e0);border-radius:999px;padding:6px 11px;text-decoration:none;font-weight:700">Ver portafolio</a></div>
+</body>
+</html>

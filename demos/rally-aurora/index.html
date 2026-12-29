@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico">
+<title>Rally Aurora · Demo de Aurora Hub Perú</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+</head>
+<body data-state="load">
+<canvas id="gl" tabindex="0" aria-label="Rally Aurora, vista del juego"></canvas>
+<div id="bars" aria-hidden="true"></div>
+
+<section id="load" class="screen"><img src="assets/aurora-hub-horizontal-fondo-oscuro.svg" alt="Aurora Hub" width="360"><p id="loadMsg" role="status">Cargando el motor…</p><div class="meter"><i id="loadBar"></i></div></section>
+
+<header id="brand"><img src="assets/aurora-hub-horizontal-fondo-oscuro.svg" alt="Aurora Hub" height="42"></header>
+
+<section id="menu" class="screen">
+  <h1>Rally Aurora</h1>
+  <p class="lead">Una etapa de 2,9 km entre bosque y lago helado. Sales al atardecer y llegas con la aurora encima.</p>
+  <nav>
+    <button id="bRace" class="go">Correr la etapa</button>
+    <button id="bGarage">Taller</button>
+    <button id="bMaking">Cómo se hizo</button>
+    <button id="bOpts">Opciones</button>
+  </nav>
+  <p class="best" id="best"></p>
+</section>
+
+<section id="garage" class="panel" aria-label="Taller">
+  <h2>Taller</h2>
+  <div class="tabs" role="tablist"><button role="tab" id="tLook" aria-selected="true">Diseño</button><button role="tab" id="tMech" aria-selected="false">Mecánica</button></div>
+  <div id="look"></div><div id="mech" hidden></div>
+  <div class="row"><button id="gBack">Volver</button><button id="gGo" class="go">Correr</button></div>
+</section>
+
+<section id="opts" class="panel" aria-label="Opciones" hidden>
+  <h2>Opciones</h2><div id="optBody"></div>
+  <h3>Controles</h3>
+  <dl class="keys"><dt>W A S D / flechas</dt><dd>Acelerar, frenar, girar</dd><dt>Espacio</dt><dd>Freno de mano</dd><dt>C</dt><dd>Cambiar cámara</dd><dt>E / Q</dt><dd>Subir y bajar marcha (caja manual)</dd><dt>R</dt><dd>Volver a la ruta (+5 s)</dd><dt>L</dt><dd>Capas del render</dd><dt>H</dt><dd>Ocultar el tablero</dd><dt>Esc</dt><dd>Pausa</dd></dl>
+  <p class="note">También funciona con mando: gatillos, palanca izquierda y botón A para el freno de mano.</p>
+  <div class="row"><button id="oBack" class="go">Listo</button></div>
+</section>
+
+<section id="hud" aria-hidden="true">
+  <div id="time"><b id="clock">0:00.00</b><span id="delta"></span></div>
+  <div id="note"><svg id="noteIco" viewBox="0 0 64 64" width="64" height="64"></svg><div><b id="noteT"></b><span id="noteD"></span></div></div>
+  <canvas id="map" width="360" height="300"></canvas>
+  <div id="dash"><canvas id="tach" width="520" height="520"></canvas><b id="kmh">0</b><span>km/h</span><i id="gear">N</i></div>
+  <div id="msg"></div>
+</section>
+<div id="count" aria-live="assertive"></div>
+
+<section id="caption"><p id="capN"></p><h2 id="capT"></h2><p id="capS"></p><div id="capDots"></div></section>
+<button id="exitMaking">Salir</button>
+
+<section id="layers" class="panel small" hidden><h2>Capas del render</h2><div id="layerList"></div></section>
+
+<section id="pause" class="screen center" hidden><h2>Pausa</h2><nav><button id="pGo" class="go">Seguir</button><button id="pRe">Reiniciar la etapa</button><button id="pOpt">Opciones</button><button id="pMenu">Salir al menú</button></nav></section>
+<section id="finish" class="screen center" hidden><p id="fMedal"></p><h2 id="fTime"></h2><div id="fRows"></div><nav><button id="fRe" class="go">Correr otra vez</button><button id="fGar">Ajustar el auto</button><button id="fMenu">Menú</button></nav></section>
+
+<div id="touch"><button id="tPause" aria-label="Pausa">II</button><div><button data-k="left" aria-label="Izquierda">◀</button><button data-k="right" aria-label="Derecha">▶</button></div><div><button data-k="hand" aria-label="Freno de mano">Mano</button><button data-k="brk" aria-label="Freno">Freno</button><button data-k="thr" aria-label="Acelerar" class="go">Gas</button></div></div>
+<div id="fade"></div>
+<script type="module" src="src/main.js"></script>
+<div id="ah-demo" style="position:fixed;right:12px;top:12px;z-index:2147483000;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px;border-radius:999px;background:rgba(3,9,15,.9);border:1px solid rgba(44,245,200,.45);box-shadow:0 6px 24px -8px rgba(0,0,0,.6);font:500 12px/1.2 system-ui,sans-serif;color:#eefcf8;max-width:calc(100vw - 24px)"><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Demo · Aurora Hub Perú</span><a href="https://www.aurorahubperu.com/#proyectos" style="flex:none;color:#03140f;background:linear-gradient(90deg,#2cf5c8,#7cf9e0);border-radius:999px;padding:6px 11px;text-decoration:none;font-weight:700">Ver portafolio</a></div><style>#ah-demo{display:none!important}[data-state=menu] #ah-demo{display:flex!important}@media(max-width:700px){#ah-demo{top:auto!important;right:auto!important;left:12px;bottom:12px}}</style>
+</body>
+</html>
