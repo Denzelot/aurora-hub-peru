@@ -21,6 +21,11 @@
       "source": "/demos/corazon-de-dragon/",
       "destination": "/proyectos/",
       "permanent": false
+    },
+    {
+      "source": "/demos/mimitos/",
+      "destination": "/proyectos/",
+      "permanent": false
     }
   ]
 }

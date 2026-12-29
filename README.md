@@ -66,5 +66,4 @@ python -m http.server 8000
 
 - `/privacidad/`: falta revisión de un abogado (y RUC y dirección cuando existan).
 - Guía de tipo de cambio: falta revisión de un contador. Para quitarla: revertir su commit y el de su enlace en Pulse, y sacar `TIPO_CAMBIO` de la lista `GUIAS` en `guias/generar.py`.
-- `/demos/mimitos/`: las ilustraciones `p0.jpg`–`p4.jpg` son provisionales.
 - Comisiones de la guía de cobros: revisar cada tres meses (consultadas el 13/12/2026).
